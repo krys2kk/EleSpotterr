@@ -1,0 +1,56 @@
+## Python / backend
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+## Virtual environments
+venv/
+env/
+.venv/
+
+## Environment / secrets
+.env
+.env.*
+!.env.example
+
+## Logs & runtime files
+*.log
+*.tmp
+*.swp
+*.swo
+
+## Build / dist
+dist/
+build/
+
+## Flutter / frontend
+frontend/.dart_tool/
+frontend/.packages
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.flutter-plugins-dependencies
+frontend/build/
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/Flutter.framework/
+frontend/ios/Flutter/Flutter.podspec
+frontend/.idea/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/.idea/
+
+## IDE / editor
+.vscode/
+.idea/
+*.iml
+
+## OS-specific
+.DS_Store
+Thumbs.db
