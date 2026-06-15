@@ -10,24 +10,28 @@ Decodes resistor color bands according to EIA color code:
 from dataclasses import dataclass
 from typing import Optional
 import math
+import colorsys
+from collections import Counter
+
+from PIL import Image
 #zmiana
 # EIA resistor color code: (digit, multiplier, tolerance%)
 # Gold and silver are multipliers only in 4/5-band; gold=0.1, silver=0.01
+# HUE SHIFT: -3 (odsuwamy od H=60 w stronę H=57)
 RESISTOR_COLORS = {
-    "black": {"digit": 0, "multiplier": 1, "tolerance": None, "temp_coeff": 250, "rgb": (30, 30, 30)},
-    "brown": {"digit": 1, "multiplier": 10, "tolerance": 1, "temp_coeff": 100, "rgb": (139, 69, 19)},
-    "red": {"digit": 2, "multiplier": 100, "tolerance": 2, "temp_coeff": 50, "rgb": (180, 30, 30)},
-    "orange": {"digit": 3, "multiplier": 1_000, "tolerance": None, "temp_coeff": 15, "rgb": (255, 140, 0)},
-    "yellow": {"digit": 4, "multiplier": 10_000, "tolerance": None, "temp_coeff": 25, "rgb": (255, 220, 0)},
-    "green": {"digit": 5, "multiplier": 100_000, "tolerance": 0.5, "temp_coeff": 20, "rgb": (0, 128, 0)},
-    "blue": {"digit": 6, "multiplier": 1_000_000, "tolerance": 0.25, "temp_coeff": 10, "rgb": (0, 0, 180)},
-    "violet": {"digit": 7, "multiplier": 10_000_000, "tolerance": 0.1, "temp_coeff": 5, "rgb": (138, 43, 226)},
-    "gray": {"digit": 8, "multiplier": 100_000_000, "tolerance": 0.05, "temp_coeff": 1, "rgb": (128, 128, 128)},
-    "white": {"digit": 9, "multiplier": 1_000_000_000, "tolerance": None, "temp_coeff": None, "rgb": (245, 245, 245)},
-    "gold": {"digit": None, "multiplier": 0.1, "tolerance": 5, "temp_coeff": None, "rgb": (218, 165, 32)},
-    "silver": {"digit": None, "multiplier": 0.01, "tolerance": 10, "temp_coeff": None, "rgb": (192, 192, 192)},
+   "black": {"digit": 0, "multiplier": 1, "tolerance": None, "temp_coeff": 250, "rgb": (0, 0, 0), "hsv": (0, 0, 0)},
+    "brown": {"digit": 1, "multiplier": 10, "tolerance": 1, "temp_coeff": 100, "rgb": (139, 69, 19), "hsv": (5, 220, 139)}, # 12 -> 5
+    "red": {"digit": 2, "multiplier": 100, "tolerance": 2, "temp_coeff": 50, "rgb": (180, 30, 30), "hsv": (173, 212, 180)}, # 0 -> 173
+    "orange": {"digit": 3, "multiplier": 1_000, "tolerance": None, "temp_coeff": 15, "rgb": (255, 140, 0), "hsv": (9, 255, 255)}, # 16 -> 9
+    "yellow": {"digit": 4, "multiplier": 10_000, "tolerance": None, "temp_coeff": 25, "rgb": (255, 220, 0), "hsv": (19, 255, 255)}, # 26 -> 19
+    "green": {"digit": 5, "multiplier": 100_000, "tolerance": 0.5, "temp_coeff": 20, "rgb": (0, 128, 0), "hsv": (53, 255, 128)}, # 60 -> 53 (zielony jest bardzo "żółty")
+    "blue": {"digit": 6, "multiplier": 1_000_000, "tolerance": 0.25, "temp_coeff": 10, "rgb": (0, 0, 180), "hsv": (113, 255, 180)}, # 120 -> 113
+    "violet": {"digit": 7, "multiplier": 10_000_000, "tolerance": 0.1, "temp_coeff": 5, "rgb": (138, 43, 226), "hsv": (128, 206, 226)}, # 135 -> 128
+    "gray": {"digit": 8, "multiplier": 100_000_000, "tolerance": 0.05, "temp_coeff": 1, "rgb": (128, 128, 128), "hsv": (0, 0, 128)},
+    "white": {"digit": 9, "multiplier": 1_000_000_000, "tolerance": None, "temp_coeff": None, "rgb": (245, 245, 245), "hsv": (0, 0, 245)},
+    "gold": {"digit": None, "multiplier": 0.1, "tolerance": 5, "temp_coeff": None, "rgb": (218, 165, 32), "hsv": (14, 217, 218)}, # 21 -> 14
+    "silver": {"digit": None, "multiplier": 0.01, "tolerance": 10, "temp_coeff": None, "rgb": (192, 192, 192), "hsv": (0, 0, 192)},
 }
-
 
 @dataclass
 class ResistorValue:
@@ -38,25 +42,24 @@ class ResistorValue:
     bands: list[str]
 
 
-def _color_distance(rgb1: tuple[int, int, int], rgb2: tuple[int, int, int]) -> float:
+def _color_distance_hsv(hsv1: tuple[int, int, int], hsv2: tuple[int, int, int]) -> float:
     """Euclidean distance in RGB space (simple color matching)."""
-    return math.sqrt(
-        (rgb1[0] - rgb2[0]) ** 2 +
-        (rgb1[1] - rgb2[1]) ** 2 +
-        (rgb1[2] - rgb2[2]) ** 2
-    )
+
+    dh = min(abs(hsv2[0]-hsv1[0]), 255-abs(hsv2[0]-hsv1[0]))
+    ds = hsv2[1] - hsv1[1]
+    return math.sqrt((dh * 10) ** 2 + ds ** 2)/10
 
 
-def rgb_to_band_color(r: int, g: int, b: int) -> str:
+def hsv_to_band_color(h: int, s: int, v: int) -> str:
     """
     Map RGB triple to nearest resistor band color.
     Uses Euclidean distance in RGB space.
     """
     best = None
     best_dist = float("inf")
-    rgb = (r, g, b)
+    hsv = [h, s, v]
     for name, data in RESISTOR_COLORS.items():
-        d = _color_distance(rgb, data["rgb"])
+        d = _color_distance_hsv(hsv, data["hsv"])
         if d < best_dist:
             best_dist = d
             best = name
@@ -70,6 +73,17 @@ def decode_bands(band_colors: list[str]) -> Optional[ResistorValue]:
     Supports 4-, 5-, and 6-band resistors.
     Returns None if invalid band count or colors.
     """
+    # Heuristic cleanup: remove the most frequent color as the resistor body color
+    # (background of the bands), not a functional band color.
+    #
+    # We only accept this cleanup if it yields a valid band count (4/5/6),
+    # otherwise we keep the original list to avoid breaking already-correct cases.
+    if band_colors:
+        most_common_color, _ = Counter(band_colors).most_common(1)[0]
+        cleaned = [c for c in band_colors if c != most_common_color]
+        if len(cleaned) in (4, 5, 6):
+            band_colors = cleaned
+
     n = len(band_colors)
     if n not in (4, 5, 6):
         return None
@@ -146,35 +160,39 @@ def detect_bands_from_pixels(pixels: list[tuple[int, int, int]]) -> list[str]:
     Groups consecutive similar colors and returns the list of band names.
     """
     if not pixels:
+        print("[detect_bands_from_pixels] Empty pixel list.")
         return []
 
     min_band_width = max(2, len(pixels) // 10)  # minimum pixels per band
-    bands_rgb: list[tuple[int, int, int]] = []
+    print(f"[detect_bands_from_pixels] pixels={len(pixels)}, min_band_width={min_band_width}")
+    bands_hsv: list[tuple[int, int, int]] = []
     current = list(pixels[0])
     count = 1
 #########################################
     for i in range(1, len(pixels)):
-        r, g, b = pixels[i]
-        avg_r = (current[0] * count + r) / (count + 1)
-        avg_g = (current[1] * count + g) / (count + 1)
-        avg_b = (current[2] * count + b) / (count + 1)
-        dist = _color_distance((int(avg_r), int(avg_g), int(avg_b)), (r, g, b))
-#zmiana
-        if dist < 50 and count < min_band_width * 2:
-            current[0] = int((current[0] * count + r) / (count + 1))
-            current[1] = int((current[1] * count + g) / (count + 1))
-            current[2] = int((current[2] * count + b) / (count + 1))
+        hue, s, v = pixels[i]
+        avg_h = (current[0] * count + hue) / (count + 1)
+        avg_s = (current[1] * count + s) / (count + 1)
+        avg_v = (current[2] * count + v) / (count + 1)
+        dist = _color_distance_hsv((avg_h, avg_s, avg_v), (hue, s, v))
+
+        if dist < 100 and count < min_band_width * 2:
+            current[0] = int((current[0] * count + hue) / (count + 1))
+            current[1] = int((current[1] * count + s) / (count + 1))
+            current[2] = int((current[2] * count + v) / (count + 1))
             count += 1
         else:
             if count >= max(1, min_band_width // 2):
-                bands_rgb.append(tuple(current))
-            current = [r, g, b]
+                bands_hsv.append(tuple(current))
+            current = [hue, s, v]
             count = 1
 
     if count >= max(1, min_band_width // 2):
-        bands_rgb.append(tuple(current))
+        bands_hsv.append(tuple(current))
 
-    return [rgb_to_band_color(r, g, b) for r, g, b in bands_rgb]
+    band_colors = [hsv_to_band_color(h, s, v) for h, s, v in bands_hsv]
+    print(f"[detect_bands_from_pixels] bands_hsv={bands_hsv}, band_colors={band_colors}")
+    return band_colors
 
 
 def _apply_vertical_blur(image) -> list[tuple[int, int, int]]:
@@ -189,23 +207,23 @@ def _apply_vertical_blur(image) -> list[tuple[int, int, int]]:
         from PIL import Image
         if hasattr(image, "load"):
             pix = image.load()
-            w, h = image.size
+            w, height = image.size
         else:
             return []
         pixels = []
         for x in range(w):
-            r, g, b = 0, 0, 0
+            h, s, v = 0, 0, 0
             for y in range(h):
                 px = pix[x, y]
                 if isinstance(px, int):
-                    r += px
-                    g += px
-                    b += px
+                    h += px
+                    s += px
+                    v += px
                 else:
-                    r += px[0]
-                    g += px[1]
-                    b += px[2]
-            pixels.append((r // h, g // h, b // h))
+                    h += px[0]
+                    s += px[1]
+                    v += px[2]
+            pixels.append((h // height, s // height, v // height))
         return pixels
 
     arr = np.array(image)
@@ -213,16 +231,16 @@ def _apply_vertical_blur(image) -> list[tuple[int, int, int]]:
         col_avg = np.mean(arr, axis=0).astype(np.uint8)
         return [(int(c), int(c), int(c)) for c in col_avg]
     # RGB: shape (h, w, 3) -> mean axis=0 -> (w, 3)
-    col_avg = np.mean(arr, axis=0).astype(np.uint8)
-    return [tuple(int(col_avg[x, c]) for c in range(3)) for x in range(col_avg.shape[0])]
+    col_avg = np.mean(arr, axis=0).astype(np.float64)
+    return [tuple(float(col_avg[x, c]) for c in range(3)) for x in range(col_avg.shape[0])]
 
-
+"""
 def detect_resistor_from_image_region(
     image,
     is_reversed: bool = False,
     num_samples: int = 200,
 ) -> Optional[ResistorValue]:
-    """
+
     Process a cropped, oriented resistor image: apply vertical blur, detect bands, decode.
 
     Expects image to be already cropped to the resistor and rotated so bands run left-to-right.
@@ -234,7 +252,7 @@ def detect_resistor_from_image_region(
 
     Returns:
         ResistorValue if bands decode successfully, else None.
-    """
+
     try:
         from PIL import Image
         import numpy as np
@@ -272,3 +290,5 @@ def detect_resistor_from_image_region(
     if is_reversed:
         bands = bands[::-1]
     return decode_bands(bands)
+"""
+

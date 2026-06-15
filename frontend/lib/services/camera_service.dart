@@ -1,8 +1,3 @@
-// Camera and compression handling for the Flutter frontend.
-//
-// Remember to add the following packages to `pubspec.yaml`:
-//   image_picker
-//   flutter_image_compress
 
 import 'dart:io';
 import 'dart:typed_data';

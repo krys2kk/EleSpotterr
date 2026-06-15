@@ -1,10 +1,3 @@
-// Main screen with scan button.
-//
-// Likely: class HomeScreen (StatefulWidget / StatelessWidget)
-// Likely: build()
-// Likely: _onScanButtonPressed()
-// Likely: initState()
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -241,7 +234,7 @@ class DiagonalLinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
     paint.color = Colors.white;
-    paint.strokeWidth = 3.0;
+    paint.strokeWidth = 15.0;
     paint.style = PaintingStyle.stroke;
     
     canvas.drawLine(

@@ -3,6 +3,9 @@
 import io
 import math
 from typing import Tuple
+import cv2
+from cv2.gapi import BGR2RGB
+import numpy as np
 
 try:
     from PIL import Image
@@ -74,7 +77,6 @@ def crop_to_region(image, x1: int, y1: int, x2: int, y2: int):
     y2 = min(h, max(y1, y2))
     return image.crop((x1, y1, x2, y2))
 
-
 def rotate_for_resistor(
     image,
     box: tuple[int, int, int, int],
@@ -103,37 +105,40 @@ def rotate_for_resistor(
     """
     if not _HAS_IMAGE_DEPS:
         raise ImportError("PIL is required for image rotation")
-
     x1, y1, x2, y2 = box
     cropped = crop_to_region(image, x1, y1, x2, y2)
-    w, h = cropped.size
+    image_cv = np.array(cropped)
+    blurred = cv2.GaussianBlur(image_cv, (7, 7), 0)
+    gray = cv2.cvtColor(blurred, cv2.COLOR_RGB2GRAY)
+    thresh, _ = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    _, mask = cv2.threshold(gray, thresh + 10, 255, cv2.THRESH_BINARY_INV)
+    edges = cv2.Canny(blurred, 50, 150)
+    # Opcjonalnie: Dylatacja (pogrubienie krawędzi)
+    # Czasami obwód z Canny'ego ma luki. Dylatacja pomaga je "skleić" w jedną, ciągłą linię.
+    kernel = np.ones((3,3), np.uint8)
+    edges_dilated = cv2.dilate(edges, kernel, iterations=2)
 
-    # If we have an estimated axis, use it to compute exact rotation angle
-    if axis_start is not None and axis_end is not None:
-        sx, sy = axis_start
-        ex, ey = axis_end
-        dx = ex - sx
-        dy = ey - sy
+    cv2.imshow("Maska Otsu", mask)
+    cv2.imshow("Krawedzie Canny", edges_dilated)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
-        # Avoid degenerate axis (zero length) and obviously bad data
-        if abs(dx) + abs(dy) > 1e-3:
-            angle_rad = math.atan2(dy, dx)
-            angle_deg = math.degrees(angle_rad)
-            # Rotate so that the resistor axis becomes perfectly horizontal (left -> right)
-            cropped = cropped.rotate(-angle_deg, expand=True)
-            # With this convention, the "start" of the resistor is on the left,
-            # so we read bands left-to-right and don't need to reverse.
-            return cropped, False
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if contours:
+        c = max(contours, key = cv2.contourArea)
+        rect = cv2.minAreaRect(c)
+    else:
+        print("Brak konturów")
+        return cropped, False
+    c, s, a = rect
+    cropped_fin = get_horizontal_crop(cv2.cvtColor(image_cv, cv2.COLOR_RGB2BGR), rect)
+    print(a)
+    cropped_fin = cv2.cvtColor(cropped_fin, cv2.COLOR_BGR2RGB)
+    fin = Image.fromarray(cropped_fin)
 
-    # Fallback: simple orientation heuristic based on bounding box
-    # If taller than wide, resistor body is vertical -> rotate 90° CW
-    if h > w:
-        cropped = cropped.rotate(-90, expand=True)
-        w, h = cropped.size
-
+    fin.show()
     # Assume bands read left-to-right; is_reversed can be tried both ways if decode fails
-    return cropped, False
-
+    return fin, False
 
 def load_image_from_bytes(data: bytes):
     """Load PIL Image from bytes, ensure RGB."""
@@ -155,3 +160,39 @@ def get_file_extension_for_mime(mime_type: str) -> str:
         "image/webp": ".webp",
     }
     return m.get(mime_type, "")
+
+def get_horizontal_crop(image, rect):
+    center, s, angle = rect
+    w, h = s
+    if h > w:
+        angle += 90
+        new_w, new_h = int(h), int(w)
+    else:
+        new_w, new_h = int(w), int(h)
+    
+    M = cv2.getRotationMatrix2D(center, angle, 1.0)
+    h_orig, w_orig = image.shape[:2]
+    rotated = cv2.warpAffine(image, M, (w_orig, h_orig))
+    out = cv2.getRectSubPix(rotated, (new_w, new_h), center)
+    return out
+"""
+def get_stripes(image, ang_tolerance=15, length_tolerance=0.4):
+    blurred = cv2.GaussianBlur(image, (5, 5), 0)
+    gray = cv2.cvtColor(blurred, cv2.COLOR_RGB2GRAY)
+    thresh, _ = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    _, mask = cv2.threshold(gray, thresh + 10, 255, cv2.THRESH_BINARY_INV)
+    edges = cv2.Canny(blurred, 50, 150)
+    # Opcjonalnie: Dylatacja (pogrubienie krawędzi)
+    # Czasami obwód z Canny'ego ma luki. Dylatacja pomaga je "skleić" w jedną, ciągłą linię.
+    kernel = np.ones((3,3), np.uint8)
+    edges_dilated = cv2.dilate(edges, kernel, iterations=1)
+
+    cv2.imshow("Oryginal", image)
+    cv2.imshow("Maska Otsu", mask)
+    cv2.imshow("Krawedzie Canny", edges_dilated)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+    result = cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)
+    
+    return result
+"""

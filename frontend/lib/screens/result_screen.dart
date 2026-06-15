@@ -146,7 +146,14 @@ class _ResultScreenState extends State<ResultScreen> {
                       ),
                       for (final c in widget.components)
                         _ComponentBox(
-                          rect: _scaleRect(c.location.toRect(), fitted, scale),
+                          rect: _scaleRect(
+                            _denormalizeRect(
+                              c.location.toRect(),
+                              imageSize,
+                            ),
+                            fitted,
+                            scale,
+                          ),
                           color: _colorFor(c),
                           onTap: () => _showDetails(c),
                         ),
@@ -160,6 +167,16 @@ class _ResultScreenState extends State<ResultScreen> {
       ),
     );
   }
+}
+
+Rect _denormalizeRect(Rect normalized, Size imageSize) {
+  // Backend zwraca współrzędne znormalizowane 0–1000 względem oryginalnego obrazu.
+  return Rect.fromLTRB(
+    normalized.left / 1000 * imageSize.width,
+    normalized.top / 1000 * imageSize.height,
+    normalized.right / 1000 * imageSize.width,
+    normalized.bottom / 1000 * imageSize.height,
+  );
 }
 
 Rect _scaleRect(Rect original, Rect fitted, double scale) {
