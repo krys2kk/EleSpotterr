@@ -6,6 +6,7 @@ from typing import Tuple
 import cv2
 from cv2.gapi import BGR2RGB
 import numpy as np
+from config import SEGMENTATION_CONFIG as config
 
 try:
     from PIL import Image
@@ -77,6 +78,76 @@ def crop_to_region(image, x1: int, y1: int, x2: int, y2: int):
     y2 = min(h, max(y1, y2))
     return image.crop((x1, y1, x2, y2))
 
+def preprocess_crop(image_cv):
+    """Blur, threshold (Otsu) and edge-detect the cropped resistor image.
+
+    Returns:
+        (mask, edges) - binary Otsu mask and Canny edge map.
+    """
+    blurred = cv2.GaussianBlur(image_cv, (7, 7), 0)
+    gray = cv2.cvtColor(blurred, cv2.COLOR_RGB2GRAY)
+    thresh, _ = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    _, mask = cv2.threshold(gray, thresh + 10, 255, cv2.THRESH_BINARY_INV)
+    edges = cv2.Canny(blurred, 50, 150)
+    return mask, edges
+
+
+def build_resistor_mask(
+    edges,
+    kernel_shape: str,
+    kernel_size: int,
+    open_iterations: int,
+    close_iterations: int,
+    image_width: int,
+):
+    """Build the resistor body mask from an edge map using morphology.
+
+    All segmentation config values (see ``Config`` in config.py) are taken
+    as explicit arguments so the function can be tested in isolation.
+
+    Returns:
+        Binary mask of the biggest connected component, or ``edges`` as fallback.
+    """
+    normalized = normalize_size(edges, image_width)
+    if kernel_shape == "ellipse":
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel_size, kernel_size))
+    elif kernel_shape == "rect":
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_size, kernel_size))
+    elif kernel_shape == "cross":
+        kernel = cv2.getStructuringElement(cv2.MORPH_CROSS, (kernel_size, kernel_size))
+    else:
+        raise ValueError(f"Invalid kernel shape: {kernel_shape}")
+    b_mask = cv2.morphologyEx(edges, cv2.MORPH_OPEN, kernel, iterations=open_iterations)
+    b_mask = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel, iterations=close_iterations)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(b_mask)
+    if n > 1:
+        biggest = max(stats, key=lambda x: x[cv2.CC_STAT_AREA])
+        mask = np.where(labels == biggest, 255, 0).astype(np.uint8)
+    else:
+        mask = edges
+    return mask
+
+
+def fit_resistor_axis(mask):
+    """Fit the resistor's main axis to the mask via PCA.
+
+    Returns:
+        (ang, long_half, short_half, elongation)
+    """
+    ys, xs = np.nonzero(mask)
+    points = np.column_stack((xs, ys)).astype(np.float32)
+    mean, eigvecs, eigvals = cv2.PCACompute2(points, mean=None)
+    ang = math.degrees(math.atan2(eigvecs[0][1], eigvecs[0][0]))
+    if ang < 0:
+        ang += 360
+    long_half = math.sqrt(eigvals[0][0])
+    short_half = math.sqrt(eigvals[1][0])
+    elongation = long_half / short_half
+    if elongation > 4 and elongation < 1:
+        print("Elongation is too high or too low")
+    return ang, long_half, short_half, elongation
+
+
 def rotate_for_resistor(
     image,
     box: tuple[int, int, int, int],
@@ -108,16 +179,31 @@ def rotate_for_resistor(
     x1, y1, x2, y2 = box
     cropped = crop_to_region(image, x1, y1, x2, y2)
     image_cv = np.array(cropped)
-    blurred = cv2.GaussianBlur(image_cv, (7, 7), 0)
-    gray = cv2.cvtColor(blurred, cv2.COLOR_RGB2GRAY)
-    thresh, _ = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-    _, mask = cv2.threshold(gray, thresh + 10, 255, cv2.THRESH_BINARY_INV)
-    edges = cv2.Canny(blurred, 50, 150)
-    # Opcjonalnie: Dylatacja (pogrubienie krawędzi)
-    # Czasami obwód z Canny'ego ma luki. Dylatacja pomaga je "skleić" w jedną, ciągłą linię.
+
+    mask, edges = preprocess_crop(image_cv)
+
+    """
     kernel = np.ones((3,3), np.uint8)
     edges_dilated = cv2.dilate(edges, kernel, iterations=2)
+    """
+    mask = build_resistor_mask(
+        edges,
+        config.kernel_shape,
+        config.kernel_size,
+        config.open_iterations,
+        config.close_iterations,
+        config.image_width,
+    )
 
+    cv2.imshow("Maska", mask)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+    #EXP - MATH BEST AXIS FITTING
+
+    ang, long_half, short_half, elongation = fit_resistor_axis(mask)
+
+    """
     cv2.imshow("Maska Otsu", mask)
     cv2.imshow("Krawedzie Canny", edges_dilated)
     cv2.waitKey(0)
@@ -130,6 +216,7 @@ def rotate_for_resistor(
     else:
         print("Brak konturów")
         return cropped, False
+    """
     c, s, a = rect
     cropped_fin = get_horizontal_crop(cv2.cvtColor(image_cv, cv2.COLOR_RGB2BGR), rect)
     print(a)
@@ -196,3 +283,7 @@ def get_stripes(image, ang_tolerance=15, length_tolerance=0.4):
     
     return result
 """
+def normalize_size(image, width: int = 200):
+    h, w = image.shape[:2]
+    scale = w / width
+    return cv2.resize(image, (width, int(h / scale)))
