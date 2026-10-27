@@ -170,44 +170,21 @@ def _parse_lines(text: str) -> list[_RawItem]:
     return items or _parse_json(text)
 
 
-# Gemini reports geometry on a 0-1000 grid, but which grid varies: sometimes each axis is
-# normalised on its own (1000x1000), sometimes one scale 1000/max(W, H) is used for both, so the
-# short side never reaches 1000. The frame is detected once per response from all coordinates,
-# because a single component near the far edge of the short axis is what tells them apart.
+# Gemini reports geometry on a 0-1000 grid with each axis normalised on its own (all 800
+# unambiguous gemini-3.5-flash archive answers; a single 1000/max(W, H) scale put 97 of 897 archive
+# axes about half a body length off). Values above the grid mean the model answered in pixels.
 MODEL_GRID_MAX = 1000.0
-FRAME_DETECT_TOLERANCE = 0.05
-# Used when no coordinate disambiguates the two grids. gemini-3.5-flash with this prompt used the
-# per-axis grid in all 800 unambiguous archive answers; the long-side default (measured earlier on
-# gemini-3.8-flash with the old prompt) put 97 of 897 archive axes about half a body length off.
-AMBIGUOUS_FRAME_DEFAULT = "per_axis_1000"
 
 
 def detect_frame(xs: list[float], ys: list[float], width: int, height: int) -> tuple[float, float]:
     """(frame_w, frame_h): the box the model's numbers live in."""
-    values = xs + ys
-    if not values:
-        return MODEL_GRID_MAX, MODEL_GRID_MAX
-    if max(values) > MODEL_GRID_MAX + 0.5:
-        return float(width), float(height)  # the model answered in pixels
-    long_side, short_side = max(width, height), min(width, height)
-    short_axis = xs if width < height else ys
-    short_bound = MODEL_GRID_MAX * short_side / long_side
-    if short_axis and max(short_axis) > short_bound * (1 + FRAME_DETECT_TOLERANCE):
-        return MODEL_GRID_MAX, MODEL_GRID_MAX
-    if AMBIGUOUS_FRAME_DEFAULT == "per_axis_1000":
-        return MODEL_GRID_MAX, MODEL_GRID_MAX
-    return width * MODEL_GRID_MAX / long_side, height * MODEL_GRID_MAX / long_side
+    if xs + ys and max(xs + ys) > MODEL_GRID_MAX + 0.5:
+        return float(width), float(height)
+    return MODEL_GRID_MAX, MODEL_GRID_MAX
 
 
 def _to_px(x: float, y: float, frame, width: int, height: int) -> tuple[int, int]:
     return int(round(x * width / frame[0])), int(round(y * height / frame[1]))
-
-
-def _inside(point, box, tolerance: float = AXIS_BOX_TOLERANCE) -> bool:
-    x, y = point
-    x1, y1, x2, y2 = box
-    pad_x, pad_y = max(2.0, (x2 - x1) * tolerance), max(2.0, (y2 - y1) * tolerance)
-    return x1 - pad_x <= x <= x2 + pad_x and y1 - pad_y <= y <= y2 + pad_y
 
 
 def parse(text: str, width: int, height: int) -> list[Detection]:
@@ -229,7 +206,7 @@ def parse(text: str, width: int, height: int) -> list[Detection]:
         if it.axis is not None:
             start = _to_px(it.axis[0], it.axis[1], frame, width, height)
             end = _to_px(it.axis[2], it.axis[3], frame, width, height)
-            if _inside(start, box) and _inside(end, box) and start != end:
+            if _contains(box, start + end) and start != end:
                 axis = (start, end)
         detections.append(Detection(it.type, it.value, it.technology, box, axis))
     return detections

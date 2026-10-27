@@ -26,11 +26,6 @@ class _ResultScreenState extends State<ResultScreen> {
     _imageSizeFuture = _readImageSize(widget.file);
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   Future<Size> _readImageSize(File file) async {
     final bytes = await file.readAsBytes();
     final codec = await ui.instantiateImageCodec(bytes);
@@ -65,10 +60,6 @@ class _ResultScreenState extends State<ResultScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if ((c.description ?? '').trim().isNotEmpty) ...[
-              Text((c.description ?? '').trim()),
-              const SizedBox(height: 12),
-            ],
             if (value.isNotEmpty) Text('Wartość: $value'),
             if (c.bands != null && c.bands!.isNotEmpty)
               Text('Paski: ${c.bands!.map(_bandName).join(', ')}'),
@@ -124,7 +115,6 @@ class _ResultScreenState extends State<ResultScreen> {
           ),
         ),
       ),
-      
       body: SafeArea(
         child: FutureBuilder<Size>(
           future: _imageSizeFuture,
@@ -149,12 +139,9 @@ class _ResultScreenState extends State<ResultScreen> {
                   if (c.axis == null) continue;
                   final s = _scalePoint(c.axis!.start, fitted, scale);
                   final e = _scalePoint(c.axis!.end, fitted, scale);
-                  debugPrint('${c.name}: px=${c.axis} -> screen=($s, $e)');
                   axes.add((s, e));
                 }
-                debugPrint('osie=${axes.length}/${widget.components.length} '
-                    'fitted=$fitted scale=$scale imageSize=$imageSize');
-                
+
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {},
@@ -178,7 +165,6 @@ class _ResultScreenState extends State<ResultScreen> {
                           color: _colorFor(c),
                           onTap: () => _showDetails(c),
                         ),
-                        
                       Positioned.fill(
                         child: IgnorePointer(
                           child: CustomPaint(
@@ -250,7 +236,6 @@ class _ComponentBox extends StatelessWidget {
     );
   }
 }
-
 
 class _AxisPainter extends CustomPainter {
   final List<(Offset, Offset)> axis;

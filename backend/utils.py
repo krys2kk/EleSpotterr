@@ -3,13 +3,7 @@
 import io
 from typing import Tuple
 
-try:
-    from PIL import Image, ImageOps
-    _HAS_IMAGE_DEPS = True
-except ImportError:
-    Image = None  # type: ignore[assignment]
-    ImageOps = None  # type: ignore[assignment]
-    _HAS_IMAGE_DEPS = False
+from PIL import Image, ImageOps
 
 ALLOWED_MIME_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
 MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB
@@ -17,7 +11,6 @@ MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB
 
 def validate_image(
     content: bytes,
-    filename: str | None = None,
     content_type: str | None = None,
 ) -> Tuple[bool, str, str]:
     """
@@ -25,7 +18,6 @@ def validate_image(
 
     Args:
         content: Raw file bytes.
-        filename: Original filename (optional, used for extension hints).
         content_type: Declared MIME type (optional).
 
     Returns:
@@ -64,26 +56,11 @@ def _detect_mime_from_bytes(data: bytes) -> str | None:
 
 def load_image_from_bytes(data: bytes):
     """Load PIL Image from bytes, ensure RGB."""
-    if not _HAS_IMAGE_DEPS:
-        raise ImportError("PIL is required")
     img = Image.open(io.BytesIO(data))
     # Phone photos carry an EXIF orientation flag that PIL does not apply on its own,
     # while the Flutter decoder does. Without this the backend would compute geometry
     # on a differently oriented image than the one the user sees on screen.
     img = ImageOps.exif_transpose(img)
-    if img.mode not in ("RGB", "RGBA", "L"):
-        img = img.convert("RGB")
-    elif img.mode in ("RGBA", "L"):
+    if img.mode != "RGB":
         img = img.convert("RGB")
     return img
-
-
-# NIEUZYWANE: nigdzie nie wywolywane
-# def get_file_extension_for_mime(mime_type: str) -> str:
-#     """Return common file extension for a MIME type."""
-#     m = {
-#         "image/jpeg": ".jpg",
-#         "image/png": ".png",
-#         "image/webp": ".webp",
-#     }
-#     return m.get(mime_type, "")
