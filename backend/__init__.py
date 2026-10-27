@@ -1,7 +1,7 @@
 """
 EleSpotter backend package.
 Odpala API i zarządza żądaniami z frontendu.
-Serwer startuje przy uruchomieniu modułu (python -m backend) lub w tle przy imporcie.
+Serwer uruchamia run_server() / run_full_stack() albo bezpośrednio uvicorn backend.api:app.
 """
 
 import os
@@ -11,10 +11,10 @@ import subprocess
 
 from backend.api import app
 
-__all__ = ["app", "run_server", "ensure_server_running", "run_full_stack"]
+__all__ = ["app", "run_server", "run_full_stack"]
 
-# Wątek serwera w tle (gdy wymagana jest funkcja backendu)
-_server_thread: threading.Thread | None = None
+# NIEUZYWANE: stan dla ensure_server_running (zakomentowane nizej)
+# _server_thread: threading.Thread | None = None
 
 
 def run_server(
@@ -37,31 +37,32 @@ def run_server(
     )
 
 
-def ensure_server_running(
-    host: str = "0.0.0.0",
-    port: int | None = None,
-) -> None:
-    """
-    Uruchom serwer API w tle, jeśli jeszcze nie działa.
-    Wywołaj gdy potrzebna jest jakakolwiek funkcja backendu (np. żądania z frontendu).
-    """
-    global _server_thread
-    if _server_thread is not None and _server_thread.is_alive():
-        return
-    port = port or int(os.getenv("PORT", 8000))
-
-    def _run() -> None:
-        import uvicorn
-        uvicorn.run(
-            "backend.api:app",
-            host=host,
-            port=port,
-            reload=False,
-        )
-
-    _server_thread = threading.Thread(target=_run, daemon=True)
-    _server_thread.start()
-    time.sleep(1)  # chwila na podniesienie serwera
+# NIEUZYWANE: wywolywane tylko z _auto_start_if_requested (tez nieuzywanej)
+# def ensure_server_running(
+#     host: str = "0.0.0.0",
+#     port: int | None = None,
+# ) -> None:
+#     """
+#     Uruchom serwer API w tle, jeśli jeszcze nie działa.
+#     Wywołaj gdy potrzebna jest jakakolwiek funkcja backendu (np. żądania z frontendu).
+#     """
+#     global _server_thread
+#     if _server_thread is not None and _server_thread.is_alive():
+#         return
+#     port = port or int(os.getenv("PORT", 8000))
+#
+#     def _run() -> None:
+#         import uvicorn
+#         uvicorn.run(
+#             "backend.api:app",
+#             host=host,
+#             port=port,
+#             reload=False,
+#         )
+#
+#     _server_thread = threading.Thread(target=_run, daemon=True)
+#     _server_thread.start()
+#     time.sleep(1)  # chwila na podniesienie serwera
 
 
 def run_full_stack(
@@ -102,7 +103,7 @@ def run_full_stack(
     subprocess.run(cmd, cwd=frontend_dir, check=False)
 
 
-# Przy imporcie pakietu backend uruchom serwer w tle, gdy wymagana jest funkcja backendu
-def _auto_start_if_requested() -> None:
-    if os.getenv("BACKEND_AUTO_START", "1").lower() in ("1", "true", "yes"):
-        ensure_server_running()
+# NIEUZYWANE: zdefiniowane, ale nigdy nie wywolywane - autostart nigdy nie dzialal
+# def _auto_start_if_requested() -> None:
+#     if os.getenv("BACKEND_AUTO_START", "1").lower() in ("1", "true", "yes"):
+#         ensure_server_running()

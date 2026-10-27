@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:frontend/models/component.dart';
 import 'package:frontend/screens/home_screen.dart';
 
@@ -69,8 +70,17 @@ class _ResultScreenState extends State<ResultScreen> {
               const SizedBox(height: 12),
             ],
             if (value.isNotEmpty) Text('Wartość: $value'),
+            if (c.bands != null && c.bands!.isNotEmpty)
+              Text('Paski: ${c.bands!.map(_bandName).join(', ')}'),
             if ((c.technology ?? '').trim().isNotEmpty)
               Text('Technologia: ${(c.technology ?? '').trim()}'),
+            if ((c.valueWarning ?? '').trim().isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                c.valueWarning!.trim(),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
           ],
         ),
         actions: [
@@ -114,6 +124,7 @@ class _ResultScreenState extends State<ResultScreen> {
           ),
         ),
       ),
+      
       body: SafeArea(
         child: FutureBuilder<Size>(
           future: _imageSizeFuture,
@@ -131,6 +142,19 @@ class _ResultScreenState extends State<ResultScreen> {
                     _containRect(input: imageSize, output: available);
                 final scale = fitted.width / imageSize.width;
 
+                // Backend zwraca współrzędne w pikselach oryginalnego obrazu,
+                // więc wystarczy je przeskalować do rozmiaru wyświetlanego kadru.
+                final axes = <(Offset, Offset)>[];
+                for (final c in widget.components) {
+                  if (c.axis == null) continue;
+                  final s = _scalePoint(c.axis!.start, fitted, scale);
+                  final e = _scalePoint(c.axis!.end, fitted, scale);
+                  debugPrint('${c.name}: px=${c.axis} -> screen=($s, $e)');
+                  axes.add((s, e));
+                }
+                debugPrint('osie=${axes.length}/${widget.components.length} '
+                    'fitted=$fitted scale=$scale imageSize=$imageSize');
+                
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {},
@@ -147,16 +171,21 @@ class _ResultScreenState extends State<ResultScreen> {
                       for (final c in widget.components)
                         _ComponentBox(
                           rect: _scaleRect(
-                            _denormalizeRect(
-                              c.location.toRect(),
-                              imageSize,
-                            ),
+                            c.location.toRect(),
                             fitted,
                             scale,
                           ),
                           color: _colorFor(c),
                           onTap: () => _showDetails(c),
                         ),
+                        
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: CustomPaint(
+                            painter: _AxisPainter(axes, Colors.red),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 );
@@ -169,15 +198,13 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 }
 
-Rect _denormalizeRect(Rect normalized, Size imageSize) {
-  // Backend zwraca współrzędne znormalizowane 0–1000 względem oryginalnego obrazu.
-  return Rect.fromLTRB(
-    normalized.left / 1000 * imageSize.width,
-    normalized.top / 1000 * imageSize.height,
-    normalized.right / 1000 * imageSize.width,
-    normalized.bottom / 1000 * imageSize.height,
-  );
-}
+const _bandNames = {
+  'black': 'czarny', 'brown': 'brązowy', 'red': 'czerwony', 'orange': 'pomarańczowy',
+  'yellow': 'żółty', 'green': 'zielony', 'blue': 'niebieski', 'violet': 'fioletowy',
+  'gray': 'szary', 'white': 'biały', 'gold': 'złoty', 'silver': 'srebrny',
+};
+
+String _bandName(String colour) => _bandNames[colour] ?? colour;
 
 Rect _scaleRect(Rect original, Rect fitted, double scale) {
   final left = fitted.left + original.left * scale;
@@ -223,3 +250,22 @@ class _ComponentBox extends StatelessWidget {
     );
   }
 }
+
+
+class _AxisPainter extends CustomPainter {
+  final List<(Offset, Offset)> axis;
+  final Color color;
+  const _AxisPainter(this.axis, this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..color = color..strokeWidth = 2;
+    for (final (a, b) in axis) canvas.drawLine(a, b, p); 
+  }
+
+  @override
+  bool shouldRepaint(_AxisPainter old) => !listEquals(old.axis, axis);
+}
+
+Offset _scalePoint(Offset p, Rect fitted, double scale) =>
+  Offset(fitted.left + p.dx * scale, fitted.top + p.dy * scale);

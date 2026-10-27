@@ -1,7 +1,5 @@
 """EleSpotter API - Electronic component identification from photos."""
 
-import os
-
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
 from backend.ai_service import identify_components
@@ -19,7 +17,7 @@ except Exception:
 
 app = FastAPI(
     title="EleSpotter",
-    description="Identify electronic components from uploaded photos using AI",
+    description="Identify electronic components on taken or uploaded photos using AI",
     version="0.1.0",
 )
 
@@ -28,13 +26,10 @@ def health():
     """Health check endpoint."""
     return {"status": "ok"}
 
-
 @app.post("/identify", response_model=list[IdResponse])
 async def identify_from_image(file: UploadFile = File(...)):
     """
-    Upload an image and get identified electronic components.
-
-    Accepts JPEG, PNG, or WebP images up to 10 MB.
+    Upload an image and get identified electronic components. Accepts JPEG, PNG, or WebP images up to 10 MB. Also accepts images taken with a camera.
     """
     content = await file.read()
 
@@ -56,9 +51,8 @@ async def identify_from_image(file: UploadFile = File(...)):
             )
         raise HTTPException(status_code=500, detail=f"AI processing failed: {e!s}")
     except ValueError as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Invalid file type:{str(e)}")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"AI processing failed: {e!s}")
 
     return components
-

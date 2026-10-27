@@ -13,8 +13,9 @@ class BoundingBox {
     required this.yEnd,
   });
 
-  int get width => (xEnd - xStart).abs();
-  int get height => (yEnd - yStart).abs();
+  // NIEUZYWANE: ekran wynikow liczy rozmiar z toRect()
+  // int get width => (xEnd - xStart).abs();
+  // int get height => (yEnd - yStart).abs();
 
   Rect toRect() {
     final left = (xStart < xEnd ? xStart : xEnd).toDouble();
@@ -44,12 +45,23 @@ class BoundingBox {
     throw const FormatException('Invalid bounding box JSON');
   }
 
-  Map<String, dynamic> toJson() => {
-        'xStart': xStart,
-        'yStart': yStart,
-        'xEnd': xEnd,
-        'yEnd': yEnd,
-      };
+  // NIEUZYWANE: aplikacja tylko parsuje odpowiedz API, nigdy nie serializuje
+  // Map<String, dynamic> toJson() => {
+  //       'xStart': xStart,
+  //       'yStart': yStart,
+  //       'xEnd': xEnd,
+  //       'yEnd': yEnd,
+  //     };
+}
+
+({Offset start, Offset end})? _axisFromJson(dynamic raw) {
+  if (raw is! List || raw.length != 2) return null;
+  final a=raw[0], b=raw[1];
+  if (a is! List || b is! List || a.length != 2 || b.length != 2 || a == (null, null) || b == (null, null)) return null;
+  return (
+    start: Offset((a[0] as num).toDouble(), (a[1] as num).toDouble()),
+    end: Offset((b[0] as num).toDouble(), (b[1] as num).toDouble()),
+  );
 }
 
 class Component {
@@ -59,6 +71,9 @@ class Component {
   final String? value;
   final String? technology;
   final BoundingBox location;
+  final ({Offset start, Offset end})? axis;
+  final List<String>? bands;
+  final String? valueWarning;
 
   const Component({
     required this.name,
@@ -67,6 +82,9 @@ class Component {
     this.description,
     this.value,
     this.technology,
+    this.axis,
+    this.bands,
+    this.valueWarning,
   });
 
   factory Component.fromJson(Map<String, dynamic> json) => Component(
@@ -76,14 +94,18 @@ class Component {
         value: json['value'] as String?,
         technology: json['technology'] as String?,
         location: BoundingBox.fromJson(json['location']),
+        axis: _axisFromJson(json['axis']),
+        bands: (json['bands'] as List?)?.whereType<String>().toList(),
+        valueWarning: json['value_warning'] as String?,
       );
 
-  Map<String, dynamic> toJson() => {
-        'name': name,
-        'description': description,
-        'type': type,
-        'value': value,
-        'technology': technology,
-        'location': location.toJson(),
-      };
+  // NIEUZYWANE: aplikacja tylko parsuje odpowiedz API, nigdy nie serializuje
+  // Map<String, dynamic> toJson() => {
+  //       'name': name,
+  //       'description': description,
+  //       'type': type,
+  //       'value': value,
+  //       'technology': technology,
+  //       'location': location.toJson(),
+  //     };
 }

@@ -54,3 +54,10 @@ frontend/android/.idea/
 ## OS-specific
 .DS_Store
 Thumbs.db
+
+## Training caches (rebuilt by the scripts in training/)
+training/profiles/
+training/crops/
+training/labels/
+training/runs/stage1_cache/
+node_modules/
