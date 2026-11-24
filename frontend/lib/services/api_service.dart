@@ -1,4 +1,5 @@
 // Logic for sending photos to EleSpotter backend.
+// Remote JSON data over HTTP: R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6.
 
 import 'dart:convert';
 import 'dart:io';

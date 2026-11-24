@@ -11,6 +11,9 @@ class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
+
+// Stateful widget (recipe 9.2), navigation between pages with routes (recipe 12.1) and a SnackBar
+// for errors (recipe 11.6): R. Rose, Flutter i Dart. Receptury, Helion 2024.
 class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _topRightSlideAnimation;
@@ -231,6 +234,7 @@ class TopRightClipper extends CustomClipper<Path> {
 }
 
 class DiagonalLinePainter extends CustomPainter {
+  @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
     paint.color = Colors.white;

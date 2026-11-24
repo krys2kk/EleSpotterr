@@ -24,6 +24,15 @@ def test_json_answer_is_accepted():
     assert d.value == "270" and d.axis == ((624, 640), (237, 532))
 
 
+def test_marking_or_package_in_value_field():
+    text = "IC|LM358|THT|500 200 640 300\nTransistor|TO-92|SMD|700 420 740 470\nIC|DIP-8|THT|10 20 110 60"
+    ic, tr, pkg = parse(text, 1000, 1000)
+    assert ic.value == "LM358" and ic.axis is None and not ic.is_banded_resistor
+    assert tr.value == "TO-92" and tr.technology == "SMD" and tr.box == (700, 420, 740, 470)
+    # digits in the marking must not leak into the geometry
+    assert pkg.value == "DIP-8" and pkg.box == (10, 20, 110, 60)
+
+
 def test_axis_far_outside_its_box_is_dropped():
     (d,) = parse("Resistor|220|THT|100 100 200 150|100 120 400 130", 1000, 1000)
     assert d.axis is None

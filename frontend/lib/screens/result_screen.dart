@@ -45,7 +45,7 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 
   Color _colorFor(Component c) {
-    final seed = Object.hash(c.name, c.type, c.technology ?? '');
+    final seed = Object.hash(c.type, c.technology ?? '');
     final hue = (seed % 360).toDouble();
     return HSVColor.fromAHSV(1, hue, 0.75, 0.95).toColor();
   }
@@ -55,12 +55,13 @@ class _ResultScreenState extends State<ResultScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(c.name.isNotEmpty ? c.name : c.type),
+        title: Text(c.type),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (value.isNotEmpty) Text('Wartość: $value'),
+            if (value.isNotEmpty)
+              Text('${_looksLikeValue(value) ? 'Wartość' : 'Oznaczenie'}: $value'),
             if (c.bands != null && c.bands!.isNotEmpty)
               Text('Paski: ${c.bands!.map(_bandName).join(', ')}'),
             if ((c.technology ?? '').trim().isNotEmpty)
@@ -124,6 +125,7 @@ class _ResultScreenState extends State<ResultScreen> {
             }
             final imageSize = snapshot.data!;
 
+            // LayoutBuilder: R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 10.5.
             return LayoutBuilder(
               builder: (context, constraints) {
                 final available =
@@ -132,8 +134,8 @@ class _ResultScreenState extends State<ResultScreen> {
                     _containRect(input: imageSize, output: available);
                 final scale = fitted.width / imageSize.width;
 
-                // Backend zwraca współrzędne w pikselach oryginalnego obrazu,
-                // więc wystarczy je przeskalować do rozmiaru wyświetlanego kadru.
+                // The backend returns coordinates in pixels of the original image,
+                // so they only need scaling to the size of the displayed frame.
                 final axes = <(Offset, Offset)>[];
                 for (final c in widget.components) {
                   if (c.axis == null) continue;
@@ -191,6 +193,12 @@ const _bandNames = {
 };
 
 String _bandName(String colour) => _bandNames[colour] ?? colour;
+
+// A nominal value ("4700", "0.0001", "4.7k", "1M") as opposed to a part number or package
+// ("LM358", "TO-92") that the backend puts in the same field for parts without a value.
+final _valuePattern = RegExp(r'^[0-9]+(\.[0-9]+)?[kMGmunp]?$');
+
+bool _looksLikeValue(String value) => _valuePattern.hasMatch(value);
 
 Rect _scaleRect(Rect original, Rect fitted, double scale) {
   final left = fitted.left + original.left * scale;

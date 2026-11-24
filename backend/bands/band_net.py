@@ -5,6 +5,9 @@ Decoding is the best-path rule of CTC (Graves et al., ICML 2006,
 https://www.cs.toronto.edu/~graves/icml_2006.pdf): take the most likely class in every column,
 merge runs of the same class, drop the blank. Each surviving run is one band; its columns are the
 band's extent along the profile and the run's peak probability its confidence.
+Taking the most likely class at every step is greedy decoding (S. Pai, Projektowanie aplikacji LLM,
+Helion 2026, ch. 5 "Dekodowanie zachłanne", p. 149), which the book finds adequate for very short
+outputs such as a classification; a resistor has 3-6 bands.
 """
 
 from __future__ import annotations

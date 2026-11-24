@@ -42,6 +42,10 @@ def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generato
         target = rng.uniform(40, 150)
         if target < length:
             s = target / length
+            # cv2.resize is the counterpart of cvResize
+            # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania
+            # obrazów i wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki
+            # Wrocławskiej, 2009, p. 61)
             img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
             start, end, length = (start[0] * s, start[1] * s), (end[0] * s, end[1] * s), target
     if rng.random() < 0.4 and p.blur_sigma > 0:

@@ -9,6 +9,10 @@ Projecting the resistor onto its long axis to read the bands is also how HiRes d
 classes, here it is of colour, and the axis comes from the vision model.
 Unsharp masking: image + amount * (image - GaussianBlur(image)), the standard textbook sharpening.
 CIE L*u*v* (CIE 1976) via OpenCV: https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html
+OpenCV functions are also referred to by their C API names (OpenCV 1.x) from Ewaryst Rafajłowicz,
+Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i wstęp do pracy
+z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009; cv2 exposes
+their counterparts under the names used here.
 This module is shared by training and the backend, so both see exactly the same features.
 """
 
@@ -41,10 +45,24 @@ def extend_axis(start: Point, end: Point, fraction: float) -> tuple[Point, Point
 
 
 def straighten(image_rgb: np.ndarray, start: Point, end: Point, half_width: int) -> np.ndarray:
-    """(2*half_width+1, length, 3) strip: column 0 is `start`, rows run across the axis."""
+    """
+    (2*half_width+1, length, 3) strip: column 0 is `start`, rows run across the axis.
+
+    Each row holds the pixels along one segment parallel to the axis, the job cvSampleLine does for
+    a single segment (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy
+    przetwarzania obrazów i wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki
+    Wrocławskiej, 2009, p. 53). Python's cv2 has no such function (it went with the C API), and one
+    segment would not be enough anyway: rotating the image samples the whole ribbon at once with
+    bilinear interpolation, and profile() takes the median across it, which suppresses glare and
+    noise that a single line of pixels would pass on.
+    """
     length = max(2, int(round(math.dist(start, end))))
     angle = math.degrees(math.atan2(end[1] - start[1], end[0] - start[0]))
-    # rotating by +angle about `start` lays the axis along +x; then move `start` to (0, half_width)
+    # rotating by +angle about `start` lays the axis along +x; then move `start` to (0, half_width).
+    # getRotationMatrix2D is the counterpart of cv2DRotationMatrix
+    # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
+    # wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
+    # p. 68).
     matrix = cv2.getRotationMatrix2D((float(start[0]), float(start[1])), angle, 1.0)
     matrix[0, 2] -= start[0]
     matrix[1, 2] += half_width - start[1]
@@ -71,6 +89,10 @@ def profile(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: P
     luv = cv2.cvtColor(strip.astype(np.float32) / 255.0, cv2.COLOR_RGB2Luv)  # L 0..100, u, v ~ -134..220
     columns = np.median(luv, axis=0)                                         # (strip length, 3)
     interpolation = cv2.INTER_AREA if columns.shape[0] > params.length else cv2.INTER_LINEAR
+    # cv2.resize is the counterpart of cvResize
+    # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
+    # wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
+    # p. 61)
     columns = cv2.resize(columns[None, :, :], (params.length, 1), interpolation=interpolation)[0]
 
     lightness = columns[:, 0] / max(1.0, float(np.median(columns[:, 0])))

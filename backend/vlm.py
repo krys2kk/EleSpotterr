@@ -5,7 +5,11 @@ original-image pixels.
 Output format, one line per component (no JSON, to keep the response short):
     type|value|tech|x1 y1 x2 y2[|ax1 ay1 ax2 ay2]
 The fifth field (the body axis, starting at the end the bands are read from) is present only for
-THT resistors with colour bands.
+THT resistors with colour bands. For parts without a nominal value (ICs, transistors, diodes, ...)
+the value field carries the part number printed on the part or, failing that, its package.
+S. Pai (Projektowanie aplikacji LLM, Helion 2026, ch. 5 "Wyniki ustrukturyzowane", p. 153) asks
+for output that follows a JSON schema; the line format needs fewer output tokens, and answers that
+come back as JSON anyway are still parsed (_parse_json).
 """
 
 from __future__ import annotations
@@ -19,19 +23,22 @@ from typing import Optional
 from google import genai
 from google.genai import types
 
-PROMPT_VERSION = "v2-lines"
+PROMPT_VERSION = "v3-lines"
 
-PROMPT = """List every electronic component in the image, one line each, no other text:
+# Ends with worked examples of the answer: few-shot prompting (Pai, ch. 1, p. 35).
+PROMPT = """List every electronic component in the image, one line each, no other text. make sure you list them all:
 type|value|tech|box|axis
 type: Resistor, Capacitor, LED, Diode, Transistor, IC, Potentiometer, ...
-value: in base units (4700, 0.0001, 3.3), empty if unreadable
+value: in base units (4700, 0.0001, 3.3); for parts without a value (IC, transistor, diode, ...) the part number printed on it (LM358, BC547, 1N4007), or the package (TO-92, DIP-8, SOT-23) if the marking is unreadable; empty only if nothing can be told
 tech: THT or SMD
 box: x1 y1 x2 y2 around the body, leads excluded
 axis: only for THT resistors with colour bands: x1 y1 x2 y2 of the body's centre line, starting at the end the bands are read from; omit the field otherwise
 Coordinates are integers 0-1000, origin top-left.
 Example:
 Resistor|4700|THT|120 340 260 395|125 368 255 366
-Capacitor|0.0001|THT|400 300 450 380"""
+Capacitor|0.0001|THT|400 300 450 380
+IC|LM358|THT|500 200 640 300
+Transistor|TO-92|THT|700 420 740 470"""
 
 
 @dataclass(frozen=True)
@@ -41,10 +48,11 @@ class VlmConfig:
     # answered in 8.6 s median vs 1.6 s for gemini-3.5-flash (training/bench/report.md).
     model: str = "gemini-3.8-flash"
     thinking_level: Optional[str] = "LOW"        # None = model default
-    media_resolution: Optional[str] = None       # "LOW" / "MEDIUM" / "HIGH", None = default
+    media_resolution: Optional[str] = "HIGH"       # "LOW" / "MEDIUM" / "HIGH", None = default
     prompt: str = PROMPT
 
     def generate_config(self) -> types.GenerateContentConfig:
+        # temperature 0 makes the answers as deterministic as the API allows (Pai, ch. 5, p. 152)
         kwargs = {"temperature": 0, "max_output_tokens": 2048}
         if self.thinking_level:
             kwargs["thinking_config"] = types.ThinkingConfig(
@@ -55,7 +63,8 @@ class VlmConfig:
 
 
 DEFAULT_CONFIG = VlmConfig()
-# tried in order when the previous one fails
+# tried in order when the previous one fails: redundancy (R. Avila, I. Ahmad, Architektura systemów AI,
+# Helion 2026, ch. 1, p. 33)
 FALLBACK_CONFIGS = (DEFAULT_CONFIG, VlmConfig(model="gemini-3.5-flash", thinking_level="MINIMAL"))
 
 
@@ -188,7 +197,10 @@ def _to_px(x: float, y: float, frame, width: int, height: int) -> tuple[int, int
 
 
 def parse(text: str, width: int, height: int) -> list[Detection]:
-    """Model text -> detections in original-image pixels. An axis outside its own box is dropped."""
+    """
+    Model text -> detections in original-image pixels. An axis outside its own box is dropped:
+    a deterministic check of the model's answer, cf. verifiers in Pai, ch. 10, p. 251.
+    """
     items = _parse_lines(text)
     xs, ys = [], []
     for it in items:

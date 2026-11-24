@@ -35,7 +35,6 @@ frontend/.dart_tool/
 frontend/.packages
 frontend/.flutter-plugins
 frontend/.flutter-plugins-dependencies
-frontend/.flutter-plugins-dependencies
 frontend/build/
 frontend/ios/Pods/
 frontend/ios/.symlinks/
@@ -46,10 +45,18 @@ frontend/android/.gradle/
 frontend/android/local.properties
 frontend/android/.idea/
 
-## IDE / editor
+## IDE / editor and code tooling (not part of the thesis material)
 .vscode/
 .idea/
+.vs/
 *.iml
+*.code-workspace
+.history/
+.claude/
+pyrightconfig.json
+frontend/android/.kotlin/
+
+
 
 ## OS-specific
 .DS_Store

@@ -1,6 +1,8 @@
 """
 Classical checks that say when a band reading may be inaccurate. They never change the reading,
-they only add a warning for the user.
+they only add a warning for the user. R. Avila and I. Ahmad call such mechanisms guardrails
+("barierki ochronne": quality control of the input data, ways of handling unexpected errors;
+Architektura systemów AI, Helion 2026, ch. 1, p. 17).
 
 - size: the body is shorter than MIN_AXIS_PX pixels along its axis in the original photo;
 - viewing angle: a resistor photographed at an angle looks shorter relative to its diameter.
@@ -72,6 +74,10 @@ def sharpness(image_rgb: np.ndarray, start, end) -> float:
     length = math.dist(start, end)
     ribbon = straighten(image_rgb, start, end, max(2, int(0.15 * length)))
     scale = SHARPNESS_LENGTH / max(1.0, length)
+    # cv2.resize is the counterpart of cvResize
+    # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
+    # wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
+    # p. 61)
     ribbon = cv2.resize(ribbon, None, fx=scale, fy=scale,
                         interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR)
     gray = cv2.cvtColor(ribbon, cv2.COLOR_RGB2GRAY).astype(np.float32)

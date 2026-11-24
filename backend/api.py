@@ -1,10 +1,15 @@
 """EleSpotter API - Electronic component identification from photos."""
 
+import logging
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
-from backend.ai_service import identify_components
+from backend.pipeline import identify_components
 from backend.schemas import IdResponse
 from backend.utils import validate_image
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+log = logging.getLogger(__name__)
 
 app = FastAPI(
     title="EleSpotter",
@@ -34,6 +39,7 @@ async def identify_from_image(file: UploadFile = File(...)):
     try:
         components = identify_components(content, mime_type=mime_type)
     except Exception as e:
+        log.exception("identify failed for %s", file.filename)
         raise HTTPException(status_code=500, detail=f"AI processing failed: {e!s}")
 
     return components

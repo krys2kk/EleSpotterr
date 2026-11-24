@@ -4,7 +4,10 @@ Read a banded THT resistor given the body axis from the vision model:
     profile along the axis (features) -> band network (band_net) -> colour code (color_code)
     + classical guardrails (guardrails)
 
-Used by the API (backend/ai_service.py) and by training/evaluate.py, so evaluation measures
+In the terms of the production pipeline of R. Avila, I. Ahmad (Architektura systemów AI, Helion
+2026, ch. 5, pp. 109-112): data transformation, model execution, result.
+
+Used by the API (backend/pipeline.py) and by training/evaluate.py, so evaluation measures
 exactly what the app does.
 """
 

@@ -1,7 +1,7 @@
 """
 EleSpotter backend package.
-Odpala API i zarządza żądaniami z frontendu.
-Serwer uruchamia run_server() / run_full_stack() albo bezpośrednio uvicorn backend.api:app.
+Exposes the API that serves the frontend's requests.
+Start the server with run_server() / run_full_stack(), or directly with uvicorn backend.api:app.
 """
 
 import os
@@ -20,7 +20,7 @@ def run_server(
     reload: bool = True,
 ) -> None:
     """
-    Uruchom serwer API (blokujące).
+    Run the API server (blocking).
     """
     import uvicorn
 
@@ -39,26 +39,26 @@ def run_full_stack(
     frontend_device: str | None = None,
 ) -> None:
     """
-    Uruchom jednocześnie:
-    - backend (FastAPI/uvicorn)
-    - frontend (Flutter) w katalogu `frontend/`
+    Run at the same time:
+    - the backend (FastAPI/uvicorn)
+    - the frontend (Flutter) from the `frontend/` directory
 
-    Użycie:
+    Usage:
         python -c "from backend import run_full_stack; run_full_stack()"
     """
 
-    # 1) Start backend w tle
+    # 1) start the backend in the background
     def _run_backend() -> None:
-        # bez reload – w wątku
+        # no reload: it runs in a thread
         run_server(host=backend_host, port=backend_port, reload=False)
 
     t = threading.Thread(target=_run_backend, daemon=True)
     t.start()
 
-    # chwila na podniesienie serwera (prosto, bez pingowania /health)
+    # give the server a moment to start (simple, without polling /health)
     time.sleep(1.0)
 
-    # 2) Start frontendu (Flutter)
+    # 2) start the frontend (Flutter)
     project_root = os.path.dirname(os.path.dirname(__file__))
     frontend_dir = os.path.join(project_root, "frontend")
 
@@ -66,5 +66,5 @@ def run_full_stack(
     if frontend_device:
         cmd.extend(["-d", frontend_device])
 
-    # Ten call jest blokujący – kończy się razem z frontendem
+    # blocking: returns when the frontend exits
     subprocess.run(cmd, cwd=frontend_dir, check=False)
