@@ -1,10 +1,12 @@
 """
 Labelled photos used for training and evaluation.
 
-archive/ (see archive/README.md): one resistor per photo, band colours in reading order in
-archive/train.csv. The split is identical to the one the old pipeline was evaluated on
-(seed 20261012, per class 6 photos "dev" and 4 "test"), so results stay comparable. Dev is further
-divided: 1 photo per class -> "val" (model selection), the other 5 -> "train". "test" is scored once.
+archive/: the Kaggle dataset "Resistors" by barrettotte (MIT license,
+https://www.kaggle.com/datasets/barrettotte/resistors; see archive/README.md). One resistor per
+photo, band colours in reading order in archive/train.csv. The split is identical to the one the
+old pipeline was evaluated on (seed 20261012, per class 6 photos "dev" and 4 "test"), so results
+stay comparable. Dev is further divided: 1 photo per class -> "val" (model selection), the other
+5 -> "train". "test" is scored once.
 
 Emulator photos (training/data/emulator/): several resistors per photo, labels per VLM detection
 in training/emulator_labels.csv.
