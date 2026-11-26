@@ -5,8 +5,10 @@ End-to-end evaluation of the exported pipeline, exactly as the backend runs it: 
     python training/evaluate.py --split val
     python training/evaluate.py --split test        # once, at the very end
     python training/evaluate.py --split emulator
+    python training/evaluate.py --split val --source ozcan
 
-Writes training/runs/eval_<split>.md. "old127" is the subset of 127 test photos (one per class)
+Writes training/runs/eval_<split>.md (eval_<split>_ozcan.md for the ozcan photos, which count only
+once their bands are confirmed in the hand review). "old127" is the subset of 127 test photos (one per class)
 the old pipeline was measured on, for a like-for-like comparison; with 4B-1R-T5 excluded from the
 data (training/datasets.py) it has 126.
 
@@ -32,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 from backend.bands.band_net import BandNetModel  # noqa: E402
 from backend.bands.reader import read  # noqa: E402
 from training import vlm_cache  # noqa: E402
-from training.datasets import ARCHIVE, EMULATOR, archive_samples  # noqa: E402
+from training.datasets import archive_samples, photo_path  # noqa: E402
 from training.profiles import Item, labelled_items  # noqa: E402
 
 RUNS = ROOT / "training" / "runs"
@@ -78,7 +80,7 @@ def evaluate_item(it: Item, model: BandNetModel, images: dict) -> dict:
         row.update(net_ok=False, app_ok=False, seq_ok=False, count_ok=False, warnings=[], confidence=0.0,
                    predicted=None, vlm_ok=False)
         return row
-    path = (ARCHIVE if it.record.source == "archive" else EMULATOR) / it.record.photo
+    path = photo_path(it.record.source, it.record.photo)
     if path not in images:
         with Image.open(path) as im:
             images.clear()  # keep one photo in memory; emulator photos hold several resistors
@@ -156,13 +158,17 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["val", "test", "old127", "emulator", "train"], required=True)
+    parser.add_argument("--source", choices=["archive", "ozcan"], default="archive",
+                        help="photo set of the train / val / test splits (ignored for old127 and emulator)")
     args = parser.parse_args()
-    items = labelled_items()
+    items = [it for it in labelled_items() if it.bands]  # ozcan photos count once their bands are reviewed
     if args.split == "old127":
         keys = old127_keys()
         items = [it for it in items if it.record.source == "archive" and it.record.photo in keys]
+    elif args.split == "emulator":
+        items = [it for it in items if it.split == "emulator"]
     else:
-        items = [it for it in items if it.split == args.split]
+        items = [it for it in items if it.split == args.split and it.record.source == args.source]
     flagged_out = 0
     if args.split in ("val", "train"):
         flagged_out = sum(it.flagged for it in items)
@@ -171,9 +177,10 @@ def main() -> None:
     images: dict = {}
     rows = [evaluate_item(it, model, images) for it in sorted(items, key=lambda it: it.record.key)]
     RUNS.mkdir(parents=True, exist_ok=True)
-    text = report(rows, args.split, model, flagged_out)
-    (RUNS / f"eval_{args.split}.md").write_text(text, encoding="utf-8")
-    (RUNS / f"eval_{args.split}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    name = args.split if args.source == "archive" or args.split in ("old127", "emulator") else f"{args.split}_{args.source}"
+    text = report(rows, name, model, flagged_out)
+    (RUNS / f"eval_{name}.md").write_text(text, encoding="utf-8")
+    (RUNS / f"eval_{name}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     print(text)
 
 

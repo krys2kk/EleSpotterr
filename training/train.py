@@ -119,8 +119,11 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
 
 
 def split_items(items: list[Item], use_emulator: bool = True) -> tuple[list[Item], list[Item]]:
-    """Training and validation resistors; undetected and flagged (bad axis, unclear) ones left out."""
-    usable = [it for it in items if it.detected and not it.flagged]
+    """
+    Training and validation resistors; undetected, flagged (bad axis, unclear) and unlabelled ones
+    (ozcan photos not yet reviewed) left out.
+    """
+    usable = [it for it in items if it.detected and not it.flagged and it.bands]
     train = [it for it in usable if it.split == "train" or (use_emulator and it.split == "emulator")]
     val = [it for it in usable if it.split == "val"]
     return train, val

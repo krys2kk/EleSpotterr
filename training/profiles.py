@@ -26,7 +26,7 @@ from backend.bands.color_code import CLASSES, GRAY_SILVER  # noqa: E402
 from backend.bands.features import ProfileParams, column_of, profile  # noqa: E402
 from training.augment import AugParams, augment  # noqa: E402
 from training.crops import CropRecord, load_index, read_crop  # noqa: E402
-from training.datasets import archive_samples, emulator_labels  # noqa: E402
+from training.datasets import archive_samples, emulator_labels, ozcan_samples  # noqa: E402
 from training.positions import FLAGGED, Span, load_positions, reproject, spans, spans_array  # noqa: E402
 
 BANKS = ROOT / "training" / "profiles"
@@ -40,8 +40,8 @@ class Item:
     record: CropRecord
     bands: tuple[str, ...]   # label, reading order, real colour names
     ohms: Optional[float]
-    split: str               # train / val / test (archive) or emulator
-    group: str               # archive class or emulator board, for grouped splits
+    split: str               # train / val / test (archive, ozcan) or emulator
+    group: str               # archive class, ozcan folder or emulator board, for grouped splits
     body: str                # tan / blue / other
     background: str
     mark: Optional[dict] = None  # hand-marked band positions, only if made on the current axis
@@ -68,14 +68,21 @@ class Item:
 
 def labelled_items() -> list[Item]:
     """
-    Every labelled resistor with its crop record (archive misses included, crop = None) and its
-    hand-marked band positions. Flagged ones (bad axis, unclear) are included; callers that train
-    or select models leave them out.
+    Every labelled resistor with its crop record (archive and ozcan misses included, crop = None) and
+    its hand-marked band positions. Flagged ones (bad axis, unclear) are included; callers that
+    train or select models leave them out.
+    An ozcan photo's label is the band sequence confirmed in the hand review (empty until then) and
+    its value is read from that sequence; without a review it is the value in the folder name.
     """
     from backend.bands.color_code import decode
 
+    def value(bands) -> Optional[float]:
+        reading = decode([GRAY_SILVER if c in ("gray", "silver") else c for c in bands]) if bands else None
+        return reading.ohms if reading else None
+
     archive = {s.rel: s for s in archive_samples()}
     emulator = {(lab.photo, lab.detection): lab for lab in emulator_labels()}
+    ozcan = {s.rel: s for s in ozcan_samples()}
     marks = load_positions()
     items = []
     for rec in load_index():
@@ -87,12 +94,17 @@ def labelled_items() -> list[Item]:
                 continue
             s = archive[rec.photo]
             items.append(Item(rec, s.bands, s.ohms, s.split, s.cls, s.body, s.background, mark))
+        elif rec.source == "ozcan":
+            if rec.photo not in ozcan:  # no longer in the sample
+                continue
+            s = ozcan[rec.photo]
+            physical = [b["colour"] for b in mark["bands"]] if mark and mark.get("status") == "ok" else []
+            bands = tuple(physical[::-1] if mark and mark.get("reversed") else physical)
+            ohms = value(bands) if bands else s.ohms
+            items.append(Item(rec, bands, ohms, s.split, s.cls, "other", "ozcan", mark))
         elif (rec.photo, rec.detection) in emulator:
             lab = emulator[(rec.photo, rec.detection)]
-            merged = [GRAY_SILVER if c in ("gray", "silver") else c for c in lab.bands]
-            reading = decode(merged)
-            items.append(Item(rec, lab.bands, reading.ohms if reading else None, "emulator", lab.group,
-                              "other", "board", mark))
+            items.append(Item(rec, lab.bands, value(lab.bands), "emulator", lab.group, "other", "board", mark))
     return items
 
 

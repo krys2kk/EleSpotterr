@@ -42,7 +42,7 @@ def calibrate(model_dir: Path = MODEL_DIR) -> dict:
     model = BandNetModel(model_dir)
     images: dict = {}
     rows = [evaluate_item(it, model, images) for it in labelled_items()
-            if it.split == "val" and it.detected and not it.flagged]
+            if it.split == "val" and it.record.source == "archive" and it.detected and not it.flagged]
     conf = np.array([r["confidence"] for r in rows])
     correct = np.array([r["net_ok"] for r in rows])
     ratios = [r["axis_px"] / r["diameter_px"] for r in rows if r.get("diameter_px")]

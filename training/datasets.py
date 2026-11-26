@@ -13,6 +13,17 @@ drawn, so the other classes keep exactly the photos they had in each split.
 
 Emulator photos (training/data/emulator/): several resistors per photo, labels per VLM detection
 in training/emulator_labels.csv.
+
+training/data/ozcan/ ("ozcan"): the Kaggle dataset "Resistor Dataset" by Eralp Özcan, İlker Önalan
+and the Artificial Intelligence and Deep Learning Laboratory of Karabük University,
+https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. License: "Database: Open Database
+(ODbL 1.0), Contents: © Original Authors", so the photos are not redistributed with this repository
+(training/data/ozcan/ is in .gitignore): download the zip from the page above and unpack it there.
+The authors ask to be cited when the data is used in academic work. 700x700 px photos, one
+resistor each, in one folder per value and power rating; the folder name is the only label, so the
+band colours come from the hand review (training/annotate_bands.py). The authors note that many
+photos are alike (the same resistors photographed repeatedly); the split below is random within a
+value, as in archive/, so test photos may closely resemble training ones.
 """
 
 from __future__ import annotations
@@ -27,6 +38,23 @@ ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
 EMULATOR = ROOT / "training" / "data" / "emulator"
 EMULATOR_LABELS = ROOT / "training" / "emulator_labels.csv"
+OZCAN = ROOT / "training" / "data" / "ozcan"
+
+# Folder name -> resistance in ohms. Written out because the names do not follow one pattern
+# ("10_1-4W", "3R9K_1-4W" for 3.9 k, "5K61-4W" for 5.6 k 1/4 W). "4700Mohm" does not say which
+# value it is (4.7 GOhm is not a part one buys): None, decided from the photos in the hand review.
+OZCAN_VALUES: dict[str, float | None] = {
+    "100R_1-4W": 100, "10R_1W": 10, "10R_2W": 10, "10_1-4W": 10, "11M_1-2W": 11e6,
+    "150R_1-4W": 150, "150R_1-8W": 150, "15R_1-4W": 15, "180K_1-2W": 180e3, "1K_1-4W": 1e3,
+    "1K_2W": 1e3, "1M_1-4W": 1e6, "20K_1-4W": 20e3, "220K_1-4W": 220e3, "220R_2W": 220,
+    "22R_1-4W": 22, "24K_1-2W": 24e3, "270K_1-4W": 270e3, "27R_1W": 27, "2K2_1-4W": 2.2e3,
+    "2R_1W": 2, "330R_1-4W": 330, "33K_2W": 33e3, "3R9K_1-4W": 3.9e3, "4700Mohm": None,
+    "470R_1-4W": 470, "470R_1W": 470, "4K7_1-4W": 4.7e3, "56K_1W": 56e3, "5K1_1-4W": 5.1e3,
+    "5K61-4W": 5.6e3, "620R_1-4W": 620, "68K_1W": 68e3, "6R8_1-4W": 6.8, "7K5_1-4W": 7.5e3,
+    "820R_1-4W": 820, "8K2_1-4W": 8.2e3,
+}
+OZCAN_PER_CLASS = 20             # photos drawn per folder
+OZCAN_SPLIT = (10, 2, 8)         # train / val / test of them, the proportions of archive/ (5 / 1 / 4)
 
 SPLIT_SEED = 20261012
 DEV_PER_CLASS = 6
@@ -102,6 +130,61 @@ def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUD
 
 def emulator_photos() -> list[Path]:
     return sorted(p for p in EMULATOR.rglob("*.jpg"))
+
+
+@dataclass(frozen=True)
+class OzcanSample:
+    path: Path
+    rel: str                  # "<folder>/<file>", forward slashes; also the cache key
+    cls: str                  # folder name, e.g. "4K7_1-4W"
+    ohms: float | None        # from the folder name (None: not known from the name)
+    split: str                # "train" | "val" | "test"
+
+
+def ozcan_root(base: Path = OZCAN) -> Path:
+    """The directory holding the value folders: `base` itself or the single folder the zip unpacked to."""
+    if any((base / name).is_dir() for name in OZCAN_VALUES):
+        return base
+    inner = [d for d in base.iterdir() if d.is_dir() and any((d / name).is_dir() for name in OZCAN_VALUES)] \
+        if base.is_dir() else []
+    if len(inner) != 1:
+        raise FileNotFoundError(f"unpack https://www.kaggle.com/datasets/eralpozcan/resistor-dataset into {base}")
+    return inner[0]
+
+
+def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSample]:
+    """
+    OZCAN_PER_CLASS photos per value folder, drawn with SPLIT_SEED from the sorted file names and
+    divided OZCAN_SPLIT into train / val / test. Empty if the dataset is not unpacked.
+    """
+    try:
+        root = ozcan_root(base)
+    except FileNotFoundError:
+        return []
+    unknown = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in OZCAN_VALUES)
+    if unknown:
+        raise ValueError(f"folders missing from OZCAN_VALUES: {unknown}")
+    rng = random.Random(SPLIT_SEED)
+    names = ("train",) * OZCAN_SPLIT[0] + ("val",) * OZCAN_SPLIT[1] + ("test",) * OZCAN_SPLIT[2]
+    samples = []
+    for cls in sorted(OZCAN_VALUES):
+        folder = root / cls
+        if not folder.is_dir():
+            continue
+        photos = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
+        picked = rng.sample(photos, min(OZCAN_PER_CLASS, len(photos)))
+        for name, part in zip(picked, names):
+            samples.append(OzcanSample(folder / name, f"{cls}/{name}", cls, OZCAN_VALUES[cls], part))
+    return [s for s in samples if split is None or s.split == split]
+
+
+def photo_path(source: str, rel: str) -> Path:
+    """Full path of a photo given its source and its path relative to that source."""
+    if source == "archive":
+        return ARCHIVE / rel
+    if source == "ozcan":
+        return ozcan_root() / rel
+    return EMULATOR / rel
 
 
 @dataclass(frozen=True)
