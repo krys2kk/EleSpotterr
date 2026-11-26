@@ -18,10 +18,11 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Optional, Any
 
 from google import genai
 from google.genai import types
+from collections.abc import Sequence
 
 PROMPT_VERSION = "v3-lines"
 
@@ -47,19 +48,18 @@ class VlmConfig:
     # (checked by hand on the emulator photos). It does not accept MINIMAL thinking; with LOW it
     # answered in 8.6 s median vs 1.6 s for gemini-3.5-flash (training/bench/report.md).
     model: str = "gemini-3.8-flash"
-    thinking_level: Optional[str] = "LOW"        # None = model default
+    thinking_level: Optional[str] = "HIGH"        # None = model default
     media_resolution: Optional[str] = "HIGH"       # "LOW" / "MEDIUM" / "HIGH", None = default
     prompt: str = PROMPT
 
     def generate_config(self) -> types.GenerateContentConfig:
         # temperature 0 makes the answers as deterministic as the API allows (Pai, ch. 5, p. 152)
-        kwargs = {"temperature": 0, "max_output_tokens": 2048}
+        kwargs: dict[str, Any] = {"temperature": 0, "max_output_tokens": 65536}
         if self.thinking_level:
-            kwargs["thinking_config"] = types.ThinkingConfig(
-                thinking_level=getattr(types.ThinkingLevel, self.thinking_level))
+            kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=getattr(types.ThinkingLevel, self.thinking_level))
         if self.media_resolution:
             kwargs["media_resolution"] = getattr(types.MediaResolution, f"MEDIA_RESOLUTION_{self.media_resolution}")
-        return types.GenerateContentConfig(**kwargs)
+        return types.GenerateContentConfig(temperature=0, max_output_tokens=65536, thinking_config=types.ThinkingConfig(thinking_level=getattr(types.ThinkingLevel, self.thinking_level)) if self.thinking_level else None, media_resolution=getattr(types.MediaResolution, f"MEDIA_RESOLUTION_{self.media_resolution}") if self.media_resolution else None)
 
 
 DEFAULT_CONFIG = VlmConfig()
@@ -123,7 +123,7 @@ class _RawItem:
     axis: Optional[list[float]]
 
 
-def _contains(box: list[float], axis: list[float], tolerance: float = AXIS_BOX_TOLERANCE) -> bool:
+def _contains(box: Sequence[float], axis: Sequence[float], tolerance: float = AXIS_BOX_TOLERANCE) -> bool:
     x1, x2 = sorted(box[0::2])
     y1, y2 = sorted(box[1::2])
     pad_x, pad_y = max(2.0, (x2 - x1) * tolerance), max(2.0, (y2 - y1) * tolerance)
