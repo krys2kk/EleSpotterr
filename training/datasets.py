@@ -8,6 +8,9 @@ old pipeline was evaluated on (seed 20261012, per class 6 photos "dev" and 4 "te
 stay comparable. Dev is further divided: 1 photo per class -> "val" (model selection), the other
 5 -> "train". "test" is scored once.
 
+The classes in EXCLUDED_CLASSES are dropped from every split. They are removed after the split is
+drawn, so the other classes keep exactly the photos they had in each split.
+
 Emulator photos (training/data/emulator/): several resistors per photo, labels per VLM detection
 in training/emulator_labels.csv.
 """
@@ -28,6 +31,9 @@ EMULATOR_LABELS = ROOT / "training" / "emulator_labels.csv"
 SPLIT_SEED = 20261012
 DEV_PER_CLASS = 6
 BACKGROUNDS = ("wood", "paper", "notepad", "glossy cover", "printed page")  # photo index % 5
+# Left unmarked in the hand review of band positions (training/annotate_bands.py) and taken out of
+# the data altogether, test photos included.
+EXCLUDED_CLASSES = ("4B-1R-T5",)
 
 _NAME_MAP = {"grey": "gray"}
 _INDEX_RE = re.compile(r"-(\d+)\.jpg$", re.IGNORECASE)
@@ -52,7 +58,7 @@ class ArchiveSample:
         return BACKGROUNDS[self.index % 5]
 
 
-def archive_samples(split: str | None = None) -> list[ArchiveSample]:
+def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUDED_CLASSES) -> list[ArchiveSample]:
     """All archive photos, or one split: "train", "val", "dev" (= train + val) or "test"."""
     with open(ARCHIVE / "train.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -74,6 +80,8 @@ def archive_samples(split: str | None = None) -> list[ArchiveSample]:
     samples = []
     for r in rows:
         rel = r["rel"]
+        if rel.split("/")[1] in excluded:  # only now, so the draw above is the same as without exclusions
+            continue
         match = _INDEX_RE.search(rel)
         samples.append(ArchiveSample(
             path=ARCHIVE / rel,

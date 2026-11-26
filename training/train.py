@@ -3,10 +3,15 @@ Train BandNet on cached profile banks and export it for the backend.
 
     python training/train.py                  # train the default config, print validation metrics
     python training/train.py --export         # ... and write backend/models/band_net.onnx + band_net.json
-    python training/train.py --config training/runs/best.json --export
+    python training/train.py --config training/runs/frames.json --export
 
 Model selection uses only the "val" split (1 archive photo per class); "test" is for
-training/evaluate.py, once, at the end.
+training/evaluate.py, once, at the end. Resistors marked as a bad axis or unclear in the band
+position review are used for neither.
+
+With loss = "frames" (the default) the network learns the hand-marked band positions column by
+column and the epoch kept is the one whose output agrees best with the marks on validation;
+loss = "ctc" is the earlier training from the colour sequence alone.
 """
 
 from __future__ import annotations
@@ -30,7 +35,8 @@ from backend.bands.band_net import MODEL_DIR, greedy_decode  # noqa: E402
 from backend.bands.color_code import CLASSES, choose_direction  # noqa: E402
 from backend.bands.features import ProfileParams  # noqa: E402
 from training.augment import AugParams  # noqa: E402
-from training.model import BandNet, ModelParams, ctc_loss_either_direction  # noqa: E402
+from training.model import BandNet, ModelParams, ctc_loss_either_direction, frame_loss  # noqa: E402
+from training.positions import frame_targets  # noqa: E402
 from training.profiles import Item, bank, labelled_items  # noqa: E402
 
 
@@ -46,7 +52,10 @@ class TrainParams:
     finetune_epochs: int = 60
     finetune_lr: float = 5e-4
     emulator_weight: int = 2      # each labelled emulator resistor is drawn this many times per epoch
-    direction_loss: str = "mixture"  # "mixture" or "min", see training.model.ctc_loss_either_direction
+    # "frames": per-column cross entropy against the hand-marked band positions (training.model.frame_loss);
+    # "ctc": the colour sequence only, as before the positions were marked
+    loss: str = "frames"
+    direction_loss: str = "mixture"  # "ctc" only: "mixture" or "min", see training.model.ctc_loss_either_direction
     seed: int = 0                 # weight init, dropout, batch order
     bank_seed: int | None = None  # which augmented profiles are drawn; None = same as seed
     # Draw resistors with rare colours more often: weight = mean over its bands of
@@ -66,15 +75,22 @@ class RunConfig:
 
     @staticmethod
     def from_dict(d: dict) -> "RunConfig":
-        # runs logged before these options existed used "min" and raw inputs
-        train = {"direction_loss": "min", **d["train"]}
+        # runs logged before these options existed used CTC with "min", and raw inputs
+        train = {"loss": "ctc", "direction_loss": "min", **d["train"]}
         model = {"standardise_inputs": False, "zero_init_head": False, **d["model"]}
         return RunConfig(ModelParams(**model), ProfileParams(**d["profile"]),
                          AugParams(**d["aug"]), TrainParams(**train))
 
 
-def score(log_probs: np.ndarray, items: list[Item]) -> dict:
-    """Value / exact sequence / band count accuracy of decoded network outputs."""
+def score(log_probs: np.ndarray, items: list[Item], spans: np.ndarray | None = None) -> dict:
+    """
+    Value / exact sequence / band count accuracy of decoded network outputs, and, for the
+    resistors with marked band positions (spans: (N, MAX_BANDS, 3) in profile columns), how well
+    the per-column output agrees with the marks:
+      agreement - mean over columns of the probability the network gives to the marked class,
+                  sum_k p_k t_k (t: the marked share of each class in the column);
+      frame_acc - share of columns whose most likely class is the marked one.
+    """
     value = sequence = count = 0
     for lp, it in zip(log_probs, items):
         bands = greedy_decode(lp, CLASSES)
@@ -84,7 +100,16 @@ def score(log_probs: np.ndarray, items: list[Item]) -> dict:
             value += it.ohms is not None and abs(reading.ohms - it.ohms) <= 1e-6 * max(it.ohms, 1e-9)
             sequence += tuple(reading.bands) == it.bands
     n = max(1, len(items))
-    return {"value": value / n, "sequence": sequence / n, "count": count / n, "n": len(items)}
+    out = {"value": value / n, "sequence": sequence / n, "count": count / n, "n": len(items)}
+    if spans is not None:
+        marked = spans[:, :, 0].max(axis=1) > 0
+        if marked.any():
+            targets = frame_targets(spans[marked], log_probs.shape[1], log_probs.shape[2])
+            probs = np.exp(log_probs[marked])
+            out["agreement"] = float((probs * targets).sum(-1).mean())
+            out["frame_acc"] = float((probs.argmax(-1) == targets.argmax(-1)).mean())
+            out["n_marked"] = int(marked.sum())
+    return out
 
 
 def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
@@ -94,8 +119,10 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
 
 
 def split_items(items: list[Item], use_emulator: bool = True) -> tuple[list[Item], list[Item]]:
-    train = [it for it in items if it.detected and (it.split == "train" or (use_emulator and it.split == "emulator"))]
-    val = [it for it in items if it.detected and it.split == "val"]
+    """Training and validation resistors; undetected and flagged (bad axis, unclear) ones left out."""
+    usable = [it for it in items if it.detected and not it.flagged]
+    train = [it for it in usable if it.split == "train" or (use_emulator and it.split == "emulator")]
+    val = [it for it in usable if it.split == "val"]
     return train, val
 
 
@@ -109,8 +136,8 @@ def colour_weights(items: list[Item], exponent: float) -> np.ndarray:
     return w / w.sum()
 
 
-def _epoch(model: BandNet, x_train: np.ndarray, targets: list, draws: np.ndarray, optimiser, schedule,
-           rng: np.random.Generator, batch: int, freeze_batchnorm: bool, direction_loss: str,
+def _epoch(model: BandNet, x_train: np.ndarray, spans: np.ndarray, targets: list, draws: np.ndarray, optimiser,
+           schedule, rng: np.random.Generator, batch: int, freeze_batchnorm: bool, tp: "TrainParams",
            probabilities: np.ndarray | None = None) -> float:
     model.train()
     if freeze_batchnorm:  # keep the statistics learned on archive; board photos are a different domain
@@ -122,8 +149,12 @@ def _epoch(model: BandNet, x_train: np.ndarray, targets: list, draws: np.ndarray
     for i in range(0, len(order), batch):
         idx = order[i:i + batch]
         variant = rng.integers(0, x_train.shape[1], size=len(idx))
-        loss = ctc_loss_either_direction(model(torch.from_numpy(x_train[idx, variant])), [targets[j] for j in idx],
-                                         direction_loss)
+        log_probs = model(torch.from_numpy(x_train[idx, variant]))
+        if tp.loss == "frames":
+            frames = frame_targets(spans[idx, variant], log_probs.shape[1], log_probs.shape[2])
+            loss = frame_loss(log_probs, torch.from_numpy(frames))
+        else:
+            loss = ctc_loss_either_direction(log_probs, [targets[j] for j in idx], tp.direction_loss)
         optimiser.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -140,8 +171,15 @@ def _stage1_key(config: RunConfig, archive: list[Item], val_items: list[Item]) -
     settings = config.to_dict()
     for name in ("finetune_epochs", "finetune_lr", "emulator_weight"):  # stage 2 only
         settings["train"].pop(name)
-    items = [[it.record.key, it.record.crop, it.record.axis] for it in archive + val_items]
-    return hashlib.sha1(json.dumps({"v": 1, "config": settings, "items": items}, sort_keys=True).encode()).hexdigest()[:16]
+    items = [[it.record.key, it.record.crop, it.record.axis, it.spans] for it in archive + val_items]
+    return hashlib.sha1(json.dumps({"v": 2, "config": settings, "items": items}, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def _selection_key(metrics: dict, loss: float, kind: str) -> tuple:
+    """Which epoch of stage 1 to keep: agreement with the marks for "frames", the value read for "ctc"."""
+    if kind == "frames":
+        return metrics.get("agreement", 0.0), metrics["value"], metrics["sequence"]
+    return metrics["value"], metrics["sequence"], -loss
 
 
 def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbose: bool = True):
@@ -149,28 +187,37 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
     Stage 1: archive resistors, one-cycle schedule, the epoch with the best validation is kept.
     Stage 2 (if there are emulator resistors): fine-tuning on archive + emulator with a small
     constant-then-cosine learning rate and frozen batch-norm statistics; its last epoch is kept.
+    With loss = "frames" only resistors with marked band positions are trained on.
     Returns (model, validation metrics of the returned weights, per-epoch history).
     """
     tp = config.train
     torch.manual_seed(tp.seed)
     rng = np.random.default_rng(tp.seed)
+    if tp.loss == "frames":
+        unmarked = [it for it in train_items if it.spans is None]
+        if unmarked and verbose:
+            print(f"  {len(unmarked)} training resistors have no marked bands and are left out", flush=True)
+        train_items = [it for it in train_items if it.spans is not None]
     archive = [it for it in train_items if it.split != "emulator"]
     emulator = [it for it in train_items if it.split == "emulator"]
-    x_val = bank(val_items, config.profile, None)[:, 0]
+    x_val, s_val = bank(val_items, config.profile, None)
+    x_val, s_val = x_val[:, 0], s_val[:, 0]
 
     def log(stage, epoch, loss, last):
-        metrics = score(predict(model, x_val), val_items)
+        metrics = score(predict(model, x_val), val_items, s_val)
         metrics.update(stage=stage, epoch=epoch, loss=loss)
         history.append(metrics)
         if verbose and (epoch % 10 == 0 or last):
-            print(f"  [{stage}] epoch {epoch:3d} loss {loss:.3f}  val value {metrics['value']:.1%} "
+            marks = (f"agree {metrics['agreement']:.3f} frame {metrics['frame_acc']:.1%}  "
+                     if "agreement" in metrics else "")
+            print(f"  [{stage}] epoch {epoch:3d} loss {loss:.3f}  val {marks}value {metrics['value']:.1%} "
                   f"seq {metrics['sequence']:.1%} count {metrics['count']:.1%}", flush=True)
         return metrics
 
     model = BandNet(config.model)
     history: list[dict] = []
     bank_seed = tp.seed if tp.bank_seed is None else tp.bank_seed
-    x_train = bank(archive, config.profile, config.aug, tp.variants, seed=bank_seed)
+    x_train, s_train = bank(archive, config.profile, config.aug, tp.variants, seed=bank_seed)
     if config.model.standardise_inputs:
         model.set_input_scaling(x_train)
     targets = [torch.tensor(it.target, dtype=torch.long) for it in archive]
@@ -194,10 +241,10 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
             optimiser, max_lr=tp.lr, total_steps=tp.epochs * int(np.ceil(len(draws) / tp.batch)))
         best, best_key = None, None
         for epoch in range(tp.epochs):
-            loss = _epoch(model, x_train, targets, draws, optimiser, schedule, rng, tp.batch, False, tp.direction_loss,
+            loss = _epoch(model, x_train, s_train, targets, draws, optimiser, schedule, rng, tp.batch, False, tp,
                           colour_weights(archive, tp.colour_balance) if tp.colour_balance > 0 else None)
             metrics = log("archive", epoch, loss, epoch == tp.epochs - 1)
-            key = (metrics["value"], metrics["sequence"], -loss)
+            key = _selection_key(metrics, loss, tp.loss)
             if best_key is None or key > best_key:
                 best_key, best = key, (copy.deepcopy(model.state_dict()), metrics)
         model.load_state_dict(best[0])
@@ -207,7 +254,8 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
                     "numpy_rng": rng.bit_generator.state, "torch_rng": torch.get_rng_state()}, cache)
 
     if emulator and tp.finetune_epochs > 0:
-        x_train = np.concatenate([x_train, bank(emulator, config.profile, config.aug, tp.variants, seed=bank_seed)])
+        x_emulator, s_emulator = bank(emulator, config.profile, config.aug, tp.variants, seed=bank_seed)
+        x_train, s_train = np.concatenate([x_train, x_emulator]), np.concatenate([s_train, s_emulator])
         targets += [torch.tensor(it.target, dtype=torch.long) for it in emulator]
         draws = np.concatenate([np.arange(len(archive))] +
                                [np.full(tp.emulator_weight, len(archive) + i) for i in range(len(emulator))])
@@ -215,7 +263,7 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
         schedule = torch.optim.lr_scheduler.CosineAnnealingLR(
             optimiser, T_max=tp.finetune_epochs * int(np.ceil(len(draws) / tp.batch)))
         for epoch in range(tp.finetune_epochs):
-            loss = _epoch(model, x_train, targets, draws, optimiser, schedule, rng, tp.batch, True, tp.direction_loss)
+            loss = _epoch(model, x_train, s_train, targets, draws, optimiser, schedule, rng, tp.batch, True, tp)
             final_metrics = log("finetune", epoch, loss, epoch == tp.finetune_epochs - 1)
     return model, final_metrics, history
 
@@ -239,11 +287,15 @@ def main() -> None:
     parser.add_argument("--no-emulator", action="store_true")
     args = parser.parse_args()
     config = RunConfig.from_dict(json.loads(args.config.read_text(encoding="utf-8"))) if args.config else RunConfig()
-    train_items, val_items = split_items(labelled_items(), use_emulator=not args.no_emulator)
-    print(f"train {len(train_items)} resistors, val {len(val_items)}")
+    items = labelled_items()
+    train_items, val_items = split_items(items, use_emulator=not args.no_emulator)
+    flagged = sum(it.detected and it.flagged and it.split != "test" for it in items)
+    print(f"train {len(train_items)} resistors, val {len(val_items)} ({flagged} flagged as bad axis / unclear "
+          f"left out), loss {config.train.loss}")
     t0 = time.time()
     model, metrics, _ = fit(config, train_items, val_items)
-    print(f"best epoch {metrics['epoch']}: val value {metrics['value']:.1%}, sequence {metrics['sequence']:.1%}, "
+    marks = f"agreement {metrics['agreement']:.3f}, frames {metrics['frame_acc']:.1%}, " if "agreement" in metrics else ""
+    print(f"best epoch {metrics['epoch']}: val {marks}value {metrics['value']:.1%}, sequence {metrics['sequence']:.1%}, "
           f"count {metrics['count']:.1%} ({time.time() - t0:.0f} s)")
     if args.export:
         from training.calibrate import calibrate

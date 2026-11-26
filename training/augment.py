@@ -34,9 +34,14 @@ class AugParams:
 
 
 def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generator,
-            p: AugParams) -> tuple[np.ndarray, Point, Point]:
+            p: AugParams) -> tuple[np.ndarray, Point, Point, float]:
+    """
+    (image, new axis start, new axis end, scale): a point (x, y) of the input crop is at
+    (x * scale, y * scale) in the returned image (scale = 1 unless the resistor was shrunk).
+    """
     img = image.astype(np.float32)
     length = math.dist(start, end)
+    scale = 1.0
 
     if rng.random() < p.small and length > 40:
         target = rng.uniform(40, 150)
@@ -48,6 +53,7 @@ def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generato
             # Wrocławskiej, 2009, p. 61)
             img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
             start, end, length = (start[0] * s, start[1] * s), (end[0] * s, end[1] * s), target
+            scale = s
     if rng.random() < 0.4 and p.blur_sigma > 0:
         img = cv2.GaussianBlur(img, (0, 0), rng.uniform(0.3, p.blur_sigma))
 
@@ -68,4 +74,4 @@ def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generato
     start, end = jitter(start), jitter(end)
     if rng.random() < p.flip:
         start, end = end, start
-    return img, start, end
+    return img, start, end, scale

@@ -1,6 +1,6 @@
 """
 Thresholds stored with the exported model (backend/models/band_net.json -> "thresholds"), chosen on
-the validation split through the production path: the exported ONNX model, the full original
+the validation split (without the resistors flagged as a bad axis or unclear) through the production path: the exported ONNX model, the full original
 photos and backend.bands.reader, exactly as the app runs them.
 
     python training/calibrate.py          # recalibrate backend/models without re-training
@@ -41,7 +41,8 @@ def calibrate(model_dir: Path = MODEL_DIR) -> dict:
     """Compute the thresholds for the model in `model_dir` and write them into its band_net.json."""
     model = BandNetModel(model_dir)
     images: dict = {}
-    rows = [evaluate_item(it, model, images) for it in labelled_items() if it.split == "val" and it.detected]
+    rows = [evaluate_item(it, model, images) for it in labelled_items()
+            if it.split == "val" and it.detected and not it.flagged]
     conf = np.array([r["confidence"] for r in rows])
     correct = np.array([r["net_ok"] for r in rows])
     ratios = [r["axis_px"] / r["diameter_px"] for r in rows if r.get("diameter_px")]

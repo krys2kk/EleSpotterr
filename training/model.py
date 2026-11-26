@@ -2,13 +2,19 @@
 BandNet: a small 1-D network over the axial colour profile of a resistor.
 
 Input (batch, 3, T): L*/median, u*/100, v*/100 along the body (backend/bands/features.py).
-Output (batch, T, 12): per-column log-probabilities of 11 band colours + the CTC blank
+Output (batch, T, 12): per-column log-probabilities of 11 band colours + the blank
 ("no band here": body, gap or background).
 
-Trained with Connectionist Temporal Classification, so only the colour sequence is needed as a
-label, not where the bands are: Graves et al., "Connectionist Temporal Classification", ICML 2006,
+Trained per column (frame_loss): the band edges were marked by hand (training/positions.py), so
+every column has a known share of each band colour and of the blank, and the loss is the cross
+entropy between that and what the network outputs. The model is thus judged by how well the
+probability it gives each column of belonging to a band agrees with the marks.
+Earlier models were trained with Connectionist Temporal Classification, which needs only the
+colour sequence, not where the bands are (still available as TrainParams.loss = "ctc"):
+Graves et al., "Connectionist Temporal Classification", ICML 2006,
 https://www.cs.toronto.edu/~graves/icml_2006.pdf (loss: torch.nn.CTCLoss,
-https://pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html).
+https://pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html). The output is decoded the same
+way either way (backend/bands/band_net.greedy_decode).
 Convolutional feature extractor + optional bidirectional recurrent layer + CTC follows CRNN
 (Shi, Bai, Yao, 2015, https://arxiv.org/abs/1507.05717); the residual blocks with growing dilation
 follow temporal convolutional networks (Bai, Kolter, Koltun, 2018, https://arxiv.org/abs/1803.01271).
@@ -92,6 +98,16 @@ class BandNet(nn.Module):
             h, _ = self.gru(h.transpose(1, 2))
             h = h.transpose(1, 2)
         return torch.log_softmax(self.head(h), dim=1).transpose(1, 2)
+
+
+def frame_loss(log_probs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+    """
+    Cross entropy with soft targets, -sum_k t_k log p_k, averaged over columns and resistors.
+    log_probs and targets are (batch, T, classes); every target row sums to 1
+    (training.positions.frame_targets). The marks give the colours in their physical order along
+    the axis, so unlike CTC there is no reading direction to guess.
+    """
+    return -(targets * log_probs).sum(-1).mean()
 
 
 def ctc_loss_either_direction(log_probs: torch.Tensor, targets: list[torch.Tensor], mode: str = "mixture") -> torch.Tensor:

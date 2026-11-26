@@ -78,8 +78,21 @@ def unsharp_mask(image: np.ndarray, sigma: float, amount: float) -> np.ndarray:
     return np.clip(img + amount * (img - blurred), 0, 255)
 
 
-def profile(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
-    """(3, params.length) float32 profile from axis_start (column 0) to axis_end."""
+def column_of(fraction: float, params: ProfileParams) -> float:
+    """
+    Position along the profile, in columns (0 .. params.length), of the point at `fraction` of the
+    axis (0 = axis start, 1 = axis end; the profile also covers params.extend beyond both ends).
+    """
+    return (fraction + params.extend) / (1 + 2 * params.extend) * params.length
+
+
+def fraction_of(column: float, params: ProfileParams) -> float:
+    """Inverse of column_of."""
+    return column / params.length * (1 + 2 * params.extend) - params.extend
+
+
+def ribbon_luv(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
+    """(ribbon length in px, 3) L*u*v* medians across the ribbon, along the extended axis, before resampling."""
     start, end = extend_axis(axis_start, axis_end, params.extend)
     half_width = max(1, int(round(params.ribbon * math.dist(axis_start, axis_end))))
     pad = int(math.ceil(3 * params.sharpen_sigma))  # context for the blur, cut off afterwards
@@ -87,13 +100,22 @@ def profile(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: P
     strip = unsharp_mask(strip, params.sharpen_sigma, params.sharpen_amount)[pad:pad + 2 * half_width + 1]
 
     luv = cv2.cvtColor(strip.astype(np.float32) / 255.0, cv2.COLOR_RGB2Luv)  # L 0..100, u, v ~ -134..220
-    columns = np.median(luv, axis=0)                                         # (strip length, 3)
+    return np.median(luv, axis=0)
+
+
+def profile_luv(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
+    """(params.length, 3) L*u*v* columns: the ribbon resampled to a fixed length, not yet normalised."""
+    columns = ribbon_luv(image_rgb, axis_start, axis_end, params)
     interpolation = cv2.INTER_AREA if columns.shape[0] > params.length else cv2.INTER_LINEAR
     # cv2.resize is the counterpart of cvResize
     # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
     # wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
     # p. 61)
-    columns = cv2.resize(columns[None, :, :], (params.length, 1), interpolation=interpolation)[0]
+    return cv2.resize(columns[None, :, :], (params.length, 1), interpolation=interpolation)[0]
 
+
+def profile(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
+    """(3, params.length) float32 profile from axis_start (column 0) to axis_end."""
+    columns = profile_luv(image_rgb, axis_start, axis_end, params)
     lightness = columns[:, 0] / max(1.0, float(np.median(columns[:, 0])))
     return np.stack([lightness, columns[:, 1] / 100.0, columns[:, 2] / 100.0]).astype(np.float32)

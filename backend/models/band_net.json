@@ -57,6 +57,7 @@
    "finetune_epochs": 60,
    "finetune_lr": 0.0005,
    "emulator_weight": 2,
+   "loss": "frames",
    "direction_loss": "mixture",
    "seed": 1,
    "bank_seed": null,
@@ -65,19 +66,22 @@
  },
  "thresholds": {
   "low_confidence": 0.5,
-  "body_ratio": 3.588558412411583,
-  "min_sharpness": 0.18986730337142943,
-  "n_ratio": 103,
-  "n_sharpness": 127
+  "body_ratio": 3.5865207218102544,
+  "min_sharpness": 0.18968592524528505,
+  "n_ratio": 102,
+  "n_sharpness": 125
  },
  "validation": {
-  "value": 0.937007874015748,
-  "sequence": 0.937007874015748,
-  "count": 0.9921259842519685,
-  "n": 127,
+  "value": 0.992,
+  "sequence": 0.992,
+  "count": 0.992,
+  "n": 125,
+  "agreement": 0.9603070616722107,
+  "frame_acc": 0.9838125,
+  "n_marked": 125,
   "stage": "finetune",
   "epoch": 59,
-  "loss": 0.30493909617265064
+  "loss": 0.1029410461584727
  },
- "trained": "2026-10-22"
+ "trained": "2026-11-24"
 }

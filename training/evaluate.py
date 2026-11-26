@@ -7,7 +7,12 @@ End-to-end evaluation of the exported pipeline, exactly as the backend runs it: 
     python training/evaluate.py --split emulator
 
 Writes training/runs/eval_<split>.md. "old127" is the subset of 127 test photos (one per class)
-the old pipeline was measured on, for a like-for-like comparison.
+the old pipeline was measured on, for a like-for-like comparison; with 4B-1R-T5 excluded from the
+data (training/datasets.py) it has 126.
+
+Resistors flagged in the band position review (bad axis, unclear) are left out of "val" and
+"train", which take part in training and model selection. "test", "old127" and "emulator" keep
+them: a bad axis is a real error of the vision model that the app makes too.
 """
 
 from __future__ import annotations
@@ -108,11 +113,13 @@ def _rate(rows, key) -> str:
     return f"{np.mean([r[key] for r in rows]):.1%}" if rows else "-"
 
 
-def report(rows: list[dict], split: str, model: BandNetModel) -> str:
+def report(rows: list[dict], split: str, model: BandNetModel, flagged_out: int = 0) -> str:
     lines = [f"# Evaluation — split `{split}`", "",
              f"Model trained {model.meta.get('trained')}, validation at export: "
-             f"{model.meta.get('validation', {}).get('value', float('nan')):.1%} value.", "",
-             "| measure | value |", "|---|---|",
+             f"{model.meta.get('validation', {}).get('value', float('nan')):.1%} value.", ""]
+    if flagged_out:
+        lines += [f"{flagged_out} resistors flagged as a bad axis or unclear are left out.", ""]
+    lines += ["| measure | value |", "|---|---|",
              f"| resistors | {len(rows)} |",
              f"| VLM gave a usable axis | {_rate(rows, 'detected')} |",
              f"| **value correct — band network** | **{_rate(rows, 'net_ok')}** |",
@@ -125,7 +132,8 @@ def report(rows: list[dict], split: str, model: BandNetModel) -> str:
     lines += [f"| readings with a warning | {len(warned)} ({len(warned) / max(1, len(rows)):.0%}) |",
               f"| value correct without / with a warning | {_rate(clean, 'net_ok')} / {_rate(warned, 'net_ok')} |", ""]
     if split in ("test", "old127"):
-        lines += ["Old pipeline on the 127-photo subset: " + ", ".join(f"{k} {v:.1%}" for k, v in OLD_PIPELINE.items()), ""]
+        lines += ["Old pipeline on the 127-photo subset (incl. the now excluded 4B-1R-T5): "
+                  + ", ".join(f"{k} {v:.1%}" for k, v in OLD_PIPELINE.items()), ""]
     for group in ("body", "background"):
         lines += [f"## By {group}", "", "| group | n | value (network) | sequence |", "|---|---|---|---|"]
         for g in sorted({r[group] for r in rows}):
@@ -155,11 +163,15 @@ def main() -> None:
         items = [it for it in items if it.record.source == "archive" and it.record.photo in keys]
     else:
         items = [it for it in items if it.split == args.split]
+    flagged_out = 0
+    if args.split in ("val", "train"):
+        flagged_out = sum(it.flagged for it in items)
+        items = [it for it in items if not it.flagged]
     model = BandNetModel()
     images: dict = {}
     rows = [evaluate_item(it, model, images) for it in sorted(items, key=lambda it: it.record.key)]
     RUNS.mkdir(parents=True, exist_ok=True)
-    text = report(rows, args.split, model)
+    text = report(rows, args.split, model, flagged_out)
     (RUNS / f"eval_{args.split}.md").write_text(text, encoding="utf-8")
     (RUNS / f"eval_{args.split}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     print(text)
