@@ -6,6 +6,7 @@ End-to-end evaluation of the exported pipeline, exactly as the backend runs it: 
     python training/evaluate.py --split test        # once, at the very end
     python training/evaluate.py --split emulator
     python training/evaluate.py --split val --source ozcan
+    python training/evaluate.py --split val --model-dir DIR   # another exported model, reports go to DIR
 
 Writes training/runs/eval_<split>.md (eval_<split>_ozcan.md for the ozcan photos, which count only
 once their bands are confirmed in the hand review). "old127" is the subset of 127 test photos (one per class)
@@ -163,6 +164,8 @@ def main() -> None:
     parser.add_argument("--split", choices=["val", "test", "old127", "emulator", "train"], required=True)
     parser.add_argument("--source", choices=["archive", "ozcan"], default="archive",
                         help="photo set of the train / val / test splits (ignored for old127 and emulator)")
+    parser.add_argument("--model-dir", type=Path, default=None,
+                        help="evaluate the model exported there instead of backend/models; reports are written there too")
     args = parser.parse_args()
     items = [it for it in labelled_items() if it.bands]  # ozcan photos count once their bands are reviewed
     if args.split == "old127":
@@ -176,14 +179,15 @@ def main() -> None:
     if args.split in ("val", "train"):
         flagged_out = sum(it.flagged for it in items)
         items = [it for it in items if not it.flagged]
-    model = BandNetModel()
+    model = BandNetModel(args.model_dir) if args.model_dir else BandNetModel()
     images: dict = {}
     rows = [evaluate_item(it, model, images) for it in sorted(items, key=lambda it: it.record.key)]
-    RUNS.mkdir(parents=True, exist_ok=True)
+    out = args.model_dir or RUNS
+    out.mkdir(parents=True, exist_ok=True)
     name = args.split if args.source == "archive" or args.split in ("old127", "emulator") else f"{args.split}_{args.source}"
     text = report(rows, name, model, flagged_out)
-    (RUNS / f"eval_{name}.md").write_text(text, encoding="utf-8")
-    (RUNS / f"eval_{name}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    (out / f"eval_{name}.md").write_text(text, encoding="utf-8")
+    (out / f"eval_{name}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     print(text)
 
 

@@ -1,0 +1,87 @@
+{
+ "classes": [
+  "black",
+  "brown",
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "blue",
+  "violet",
+  "gray/silver",
+  "white",
+  "gold"
+ ],
+ "profile": {
+  "length": 128,
+  "extend": 0.1,
+  "ribbon": 0.1,
+  "sharpen_sigma": 1.0,
+  "sharpen_amount": 1.0
+ },
+ "config": {
+  "model": {
+   "channels": 48,
+   "blocks": 4,
+   "kernel": 7,
+   "gru": 32,
+   "dropout": 0.3,
+   "in_channels": 3,
+   "classes": 12,
+   "standardise_inputs": true,
+   "zero_init_head": true
+  },
+  "profile": {
+   "length": 128,
+   "extend": 0.1,
+   "ribbon": 0.1,
+   "sharpen_sigma": 1.0,
+   "sharpen_amount": 1.0
+  },
+  "aug": {
+   "endpoint_jitter": 0.1,
+   "normal_jitter": 0.05,
+   "flip": 0.5,
+   "gain": 0.12,
+   "brightness": 0.3,
+   "blur_sigma": 1.5,
+   "small": 0.4,
+   "noise": 4.0
+  },
+  "train": {
+   "epochs": 150,
+   "batch": 64,
+   "lr": 0.006,
+   "weight_decay": 0.0001,
+   "variants": 32,
+   "finetune_epochs": 60,
+   "finetune_lr": 0.0005,
+   "emulator_weight": 2,
+   "loss": "frames",
+   "direction_loss": "mixture",
+   "seed": 1,
+   "bank_seed": null,
+   "colour_balance": 0.0
+  }
+ },
+ "thresholds": {
+  "low_confidence": 0.992,
+  "body_ratio": 3.5865207218102544,
+  "min_sharpness": 0.006512743886560202,
+  "n_ratio": 102,
+  "n_sharpness": 199
+ },
+ "validation": {
+  "value": 0.9864864864864865,
+  "sequence": 0.9594594594594594,
+  "count": 1.0,
+  "n": 74,
+  "agreement": 0.9259396195411682,
+  "frame_acc": 0.9481630067567568,
+  "n_marked": 74,
+  "stage": "archive",
+  "epoch": 122,
+  "loss": 0.12027662353856224
+ },
+ "trained": "2026-11-29"
+}

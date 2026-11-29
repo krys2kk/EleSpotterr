@@ -118,14 +118,17 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
         return model(torch.from_numpy(profiles)).numpy()
 
 
-def split_items(items: list[Item], use_emulator: bool = True) -> tuple[list[Item], list[Item]]:
+def split_items(items: list[Item], use_emulator: bool = True,
+                sources: tuple[str, ...] = ("archive", "ozcan")) -> tuple[list[Item], list[Item]]:
     """
-    Training and validation resistors; undetected, flagged (bad axis, unclear) and unlabelled ones
-    (ozcan photos not yet reviewed) left out.
+    Training and validation resistors of the photo sets in `sources` (plus the emulator photos when
+    use_emulator); undetected, flagged (bad axis, unclear) and unlabelled ones (ozcan photos not yet
+    reviewed) left out.
     """
     usable = [it for it in items if it.detected and not it.flagged and it.bands]
-    train = [it for it in usable if it.split == "train" or (use_emulator and it.split == "emulator")]
-    val = [it for it in usable if it.split == "val"]
+    train = [it for it in usable if (it.split == "train" and it.record.source in sources)
+             or (use_emulator and it.split == "emulator")]
+    val = [it for it in usable if it.split == "val" and it.record.source in sources]
     return train, val
 
 
@@ -289,10 +292,15 @@ def main() -> None:
     parser.add_argument("--export", action="store_true")
     parser.add_argument("--no-emulator", action="store_true")
     parser.add_argument("--history", type=Path, help="write the per-epoch validation metrics to this JSON file")
+    parser.add_argument("--sources", default="archive,ozcan",
+                        help="photo sets to train and select the epoch on, comma separated (archive = barrettotte-mikroskop)")
+    parser.add_argument("--model-dir", type=Path, default=MODEL_DIR, help="where --export writes the model")
     args = parser.parse_args()
     config = RunConfig.from_dict(json.loads(args.config.read_text(encoding="utf-8"))) if args.config else RunConfig()
     items = labelled_items()
-    train_items, val_items = split_items(items, use_emulator=not args.no_emulator)
+    sources = tuple(s.strip() for s in args.sources.split(","))
+    train_items, val_items = split_items(items, use_emulator=not args.no_emulator, sources=sources)
+    print(f"sources {', '.join(sources)}" + ("" if args.no_emulator else " + emulator (stage 2)"))
     flagged = sum(it.detected and it.flagged and it.split != "test" for it in items)
     print(f"train {len(train_items)} resistors, val {len(val_items)} ({flagged} flagged as bad axis / unclear "
           f"left out), loss {config.train.loss}")
@@ -306,8 +314,8 @@ def main() -> None:
     if args.export:
         from training.calibrate import calibrate
 
-        export(model, config, metrics, thresholds={})
-        print(f"exported to {MODEL_DIR}, thresholds {calibrate(MODEL_DIR)}")
+        export(model, config, metrics, thresholds={}, model_dir=args.model_dir)
+        print(f"exported to {args.model_dir}, thresholds {calibrate(args.model_dir)}")
 
 
 if __name__ == "__main__":
