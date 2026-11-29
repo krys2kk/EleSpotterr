@@ -64,7 +64,7 @@ Thumbs.db
 
 ## Third-party photos that may not be redistributed (ODbL database, contents (c) the authors);
 ## download from https://www.kaggle.com/datasets/eralpozcan/resistor-dataset, see training/datasets.py
-training/data/ozcan/
+datasets/ozcan/
 
 ## Training caches (rebuilt by the scripts in training/)
 training/profiles/

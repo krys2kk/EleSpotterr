@@ -48,7 +48,7 @@ class VlmConfig:
     # (checked by hand on the emulator photos). It does not accept MINIMAL thinking; with LOW it
     # answered in 8.6 s median vs 1.6 s for gemini-3.5-flash (training/bench/report.md).
     model: str = "gemini-3.8-flash"
-    thinking_level: Optional[str] = "HIGH"        # None = model default
+    thinking_level: Optional[str] = "LOW"        # None = model default
     media_resolution: Optional[str] = "HIGH"       # "LOW" / "MEDIUM" / "HIGH", None = default
     prompt: str = PROMPT
 

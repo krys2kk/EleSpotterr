@@ -67,21 +67,21 @@
  "thresholds": {
   "low_confidence": 0.5,
   "body_ratio": 3.5865207218102544,
-  "min_sharpness": 0.18968592524528505,
+  "min_sharpness": 0.006512743886560202,
   "n_ratio": 102,
-  "n_sharpness": 125
+  "n_sharpness": 199
  },
  "validation": {
-  "value": 0.992,
-  "sequence": 0.992,
-  "count": 0.992,
-  "n": 125,
-  "agreement": 0.9603070616722107,
-  "frame_acc": 0.9838125,
-  "n_marked": 125,
+  "value": 0.9698492462311558,
+  "sequence": 0.9547738693467337,
+  "count": 0.9798994974874372,
+  "n": 199,
+  "agreement": 0.9467043280601501,
+  "frame_acc": 0.9703988693467337,
+  "n_marked": 199,
   "stage": "finetune",
   "epoch": 59,
-  "loss": 0.1029410461584727
+  "loss": 0.1115938800573349
  },
- "trained": "2026-11-24"
+ "trained": "2026-11-27"
 }

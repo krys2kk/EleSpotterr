@@ -1,9 +1,13 @@
 """
 Labelled photos used for training and evaluation.
 
-archive/: the Kaggle dataset "Resistors" by barrettotte (MIT license,
-https://www.kaggle.com/datasets/barrettotte/resistors; see archive/README.md). One resistor per
-photo, band colours in reading order in archive/train.csv. The split is identical to the one the
+Both photo datasets live in datasets/; the source names ("archive", "ozcan") used in keys, caches and
+--source options are kept from before the folders moved there.
+
+datasets/barrettotte-mikroskop/ ("archive"): the Kaggle dataset "Resistors" by barrettotte (MIT
+license, https://www.kaggle.com/datasets/barrettotte/resistors; see its README.md), photographed
+with a USB microscope. One resistor per photo, band colours in reading order in its train.csv.
+The split is identical to the one the
 old pipeline was evaluated on (seed 20261012, per class 6 photos "dev" and 4 "test"), so results
 stay comparable. Dev is further divided: 1 photo per class -> "val" (model selection), the other
 5 -> "train". "test" is scored once.
@@ -14,16 +18,16 @@ drawn, so the other classes keep exactly the photos they had in each split.
 Emulator photos (training/data/emulator/): several resistors per photo, labels per VLM detection
 in training/emulator_labels.csv.
 
-training/data/ozcan/ ("ozcan"): the Kaggle dataset "Resistor Dataset" by Eralp Özcan, İlker Önalan
+datasets/ozcan/ ("ozcan"): the Kaggle dataset "Resistor Dataset" by Eralp Özcan, İlker Önalan
 and the Artificial Intelligence and Deep Learning Laboratory of Karabük University,
 https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. License: "Database: Open Database
 (ODbL 1.0), Contents: © Original Authors", so the photos are not redistributed with this repository
-(training/data/ozcan/ is in .gitignore): download the zip from the page above and unpack it there.
+(datasets/ozcan/ is in .gitignore): download the zip from the page above and unpack it there.
 The authors ask to be cited when the data is used in academic work. 700x700 px photos, one
 resistor each, in one folder per value and power rating; the folder name is the only label, so the
 band colours come from the hand review (training/annotate_bands.py). The authors note that many
 photos are alike (the same resistors photographed repeatedly); the split below is random within a
-value, as in archive/, so test photos may closely resemble training ones.
+value, as in barrettotte-mikroskop/, so test photos may closely resemble training ones.
 """
 
 from __future__ import annotations
@@ -35,10 +39,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE = ROOT / "archive"
+DATASETS = ROOT / "datasets"
+ARCHIVE = DATASETS / "barrettotte-mikroskop"
 EMULATOR = ROOT / "training" / "data" / "emulator"
 EMULATOR_LABELS = ROOT / "training" / "emulator_labels.csv"
-OZCAN = ROOT / "training" / "data" / "ozcan"
+OZCAN = DATASETS / "ozcan"
 
 # Folder name -> resistance in ohms. Written out because the names do not follow one pattern
 # ("10_1-4W", "3R9K_1-4W" for 3.9 k, "5K61-4W" for 5.6 k 1/4 W). "4700Mohm" does not say which
@@ -55,6 +60,9 @@ OZCAN_VALUES: dict[str, float | None] = {
 }
 OZCAN_PER_CLASS = 20             # photos drawn per folder
 OZCAN_SPLIT = (10, 2, 8)         # train / val / test of them, the proportions of archive/ (5 / 1 / 4)
+# A second draw from the photos left over, all of them for training. Drawn separately so the first
+# OZCAN_PER_CLASS photos of every folder, and their split, stay as they were.
+OZCAN_EXTRA_PER_CLASS = 14
 
 SPLIT_SEED = 20261012
 DEV_PER_CLASS = 6
@@ -155,7 +163,8 @@ def ozcan_root(base: Path = OZCAN) -> Path:
 def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSample]:
     """
     OZCAN_PER_CLASS photos per value folder, drawn with SPLIT_SEED from the sorted file names and
-    divided OZCAN_SPLIT into train / val / test. Empty if the dataset is not unpacked.
+    divided OZCAN_SPLIT into train / val / test, then up to OZCAN_EXTRA_PER_CLASS more of the remaining
+    photos (their own generator, SPLIT_SEED + 1) for train only. Empty if the dataset is not unpacked.
     """
     try:
         root = ozcan_root(base)
@@ -164,7 +173,7 @@ def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSam
     unknown = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in OZCAN_VALUES)
     if unknown:
         raise ValueError(f"folders missing from OZCAN_VALUES: {unknown}")
-    rng = random.Random(SPLIT_SEED)
+    rng, extra_rng = random.Random(SPLIT_SEED), random.Random(SPLIT_SEED + 1)
     names = ("train",) * OZCAN_SPLIT[0] + ("val",) * OZCAN_SPLIT[1] + ("test",) * OZCAN_SPLIT[2]
     samples = []
     for cls in sorted(OZCAN_VALUES):
@@ -173,7 +182,9 @@ def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSam
             continue
         photos = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
         picked = rng.sample(photos, min(OZCAN_PER_CLASS, len(photos)))
-        for name, part in zip(picked, names):
+        rest = [p for p in photos if p not in picked]
+        extra = extra_rng.sample(rest, min(OZCAN_EXTRA_PER_CLASS, len(rest)))
+        for name, part in list(zip(picked, names)) + [(name, "train") for name in extra]:
             samples.append(OzcanSample(folder / name, f"{cls}/{name}", cls, OZCAN_VALUES[cls], part))
     return [s for s in samples if split is None or s.split == split]
 

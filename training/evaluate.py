@@ -121,6 +121,9 @@ def report(rows: list[dict], split: str, model: BandNetModel, flagged_out: int =
              f"{model.meta.get('validation', {}).get('value', float('nan')):.1%} value.", ""]
     if flagged_out:
         lines += [f"{flagged_out} resistors flagged as a bad axis or unclear are left out.", ""]
+    if split == "emulator":
+        lines += ["The exported model was fine-tuned on these photos, so this is its fit to training data; "
+                  "the held-out estimate is emulator_cv.md.", ""]
     lines += ["| measure | value |", "|---|---|",
              f"| resistors | {len(rows)} |",
              f"| VLM gave a usable axis | {_rate(rows, 'detected')} |",

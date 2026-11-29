@@ -288,6 +288,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, help="JSON with a RunConfig (e.g. from search.py)")
     parser.add_argument("--export", action="store_true")
     parser.add_argument("--no-emulator", action="store_true")
+    parser.add_argument("--history", type=Path, help="write the per-epoch validation metrics to this JSON file")
     args = parser.parse_args()
     config = RunConfig.from_dict(json.loads(args.config.read_text(encoding="utf-8"))) if args.config else RunConfig()
     items = labelled_items()
@@ -296,7 +297,9 @@ def main() -> None:
     print(f"train {len(train_items)} resistors, val {len(val_items)} ({flagged} flagged as bad axis / unclear "
           f"left out), loss {config.train.loss}")
     t0 = time.time()
-    model, metrics, _ = fit(config, train_items, val_items)
+    model, metrics, history = fit(config, train_items, val_items)
+    if args.history:
+        args.history.write_text(json.dumps(history, indent=1), encoding="utf-8")
     marks = f"agreement {metrics['agreement']:.3f}, frames {metrics['frame_acc']:.1%}, " if "agreement" in metrics else ""
     print(f"best epoch {metrics['epoch']}: val {marks}value {metrics['value']:.1%}, sequence {metrics['sequence']:.1%}, "
           f"count {metrics['count']:.1%} ({time.time() - t0:.0f} s)")

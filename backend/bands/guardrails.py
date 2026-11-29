@@ -7,7 +7,7 @@ Architektura systemów AI, Helion 2026, ch. 1, p. 17).
 - size: the body is shorter than MIN_AXIS_PX pixels along its axis in the original photo;
 - viewing angle: a resistor photographed at an angle looks shorter relative to its diameter.
   With R = length / diameter and R0 the typical ratio of a body seen from above (calibrated on
-  archive/), the tilt is about arccos(R / R0). Rotation around the long axis does not change R,
+  datasets/barrettotte-mikroskop/), the tilt is about arccos(R / R0). Rotation around the long axis does not change R,
   so that kind of tilt is not detected;
 - sharpness: variance of the Laplacian of the body, normalised by its contrast;
 - confidence: the network's weakest band is below a threshold chosen on validation data.

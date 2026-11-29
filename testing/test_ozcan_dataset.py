@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from backend.bands.color_code import decode  # noqa: E402
 from training.annotate_bands import candidate_codes, validate, value_only_label  # noqa: E402
 from training.crops import CropRecord  # noqa: E402
+from training import datasets  # noqa: E402
 from training.datasets import OZCAN_PER_CLASS, OZCAN_SPLIT, OZCAN_VALUES, ozcan_samples  # noqa: E402
 from training.profiles import Item  # noqa: E402
 
@@ -51,13 +52,19 @@ def test_validate_accepts_any_valid_code_for_ozcan_and_rejects_invalid_ones():
         validate(_ozcan_item(), {"status": "ok", "reversed": False, "bands": bands(["gold", "gold"])}, 0.1)
 
 
-def test_ozcan_sample_is_fixed_and_split_10_2_8():
+def test_ozcan_sample_is_fixed_and_split_10_2_8(monkeypatch):
     samples = ozcan_samples()
     if not samples:
-        pytest.skip("training/data/ozcan/ is not unpacked")
+        pytest.skip("datasets/ozcan/ is not unpacked")
     assert samples == ozcan_samples()
-    per_folder = Counter(s.cls for s in samples)
+    assert len({s.rel for s in samples}) == len(samples)
+    monkeypatch.setattr(datasets, "OZCAN_EXTRA_PER_CLASS", 0)
+    first = datasets.ozcan_samples()
+    # the extra draw leaves the first sample and its split untouched and only adds training photos
+    assert set(first) <= set(samples)
+    assert all(s.split == "train" for s in set(samples) - set(first))
+    per_folder = Counter(s.cls for s in first)
     assert set(per_folder.values()) == {OZCAN_PER_CLASS}
     for cls in per_folder:
-        parts = Counter(s.split for s in samples if s.cls == cls)
+        parts = Counter(s.split for s in first if s.cls == cls)
         assert (parts["train"], parts["val"], parts["test"]) == OZCAN_SPLIT

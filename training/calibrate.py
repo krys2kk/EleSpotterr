@@ -7,8 +7,11 @@ photos and backend.bands.reader, exactly as the app runs them.
 
 - low_confidence: below it a reading is more often wrong than right;
 - body_ratio: typical length / diameter of a body photographed from above (R0 of the tilt check);
-- min_sharpness: the 2nd percentile of archive sharpness - archive photos are sharp macro shots,
-  so anything blurrier than almost all of them is flagged.
+- min_sharpness: the 2nd percentile of sharpness over the validation resistors of both datasets the
+  network is trained on (barrettotte-mikroskop and ozcan). Sharpness is measured on the body resampled
+  to 160 px, so the small ozcan bodies (median axis 63 px) are enlarged and score far lower than the
+  microscope photos; with both in the sample only photos blurrier than almost all training photos are
+  flagged. low_confidence and body_ratio stay on the barrettotte-mikroskop resistors.
 """
 
 from __future__ import annotations
@@ -41,12 +44,14 @@ def calibrate(model_dir: Path = MODEL_DIR) -> dict:
     """Compute the thresholds for the model in `model_dir` and write them into its band_net.json."""
     model = BandNetModel(model_dir)
     images: dict = {}
-    rows = [evaluate_item(it, model, images) for it in labelled_items()
-            if it.split == "val" and it.record.source == "archive" and it.detected and not it.flagged]
+    val = [it for it in labelled_items()
+           if it.split == "val" and it.record.source in ("archive", "ozcan") and it.detected and not it.flagged]
+    both = [(it.record.source, evaluate_item(it, model, images)) for it in val]
+    rows = [r for source, r in both if source == "archive"]
     conf = np.array([r["confidence"] for r in rows])
     correct = np.array([r["net_ok"] for r in rows])
     ratios = [r["axis_px"] / r["diameter_px"] for r in rows if r.get("diameter_px")]
-    sharp = [r["sharpness"] for r in rows if r.get("sharpness") is not None]
+    sharp = [r["sharpness"] for _, r in both if r.get("sharpness") is not None]
     thresholds = {
         "low_confidence": low_confidence_threshold(conf, correct),
         "body_ratio": float(np.median(ratios)) if ratios else guardrails.DEFAULT_THRESHOLDS["body_ratio"],
