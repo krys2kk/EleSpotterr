@@ -1,9 +1,6 @@
 """
-Identify electronic components on a photo.
-
-    vision model (backend/vlm.py): type, value, THT/SMD, box, and the body axis of banded resistors
-    -> banded THT resistors: band reading (backend/bands/reader.py) replaces the model's value
-    -> classical guardrails add a warning when the reading may be inaccurate
+Components on a photo: VLM (type, value, THT/SMD, box, resistor axis)
+-> banded THT resistors: band reading replaces the VLM value, guardrails add warnings.
 """
 
 from __future__ import annotations
@@ -37,30 +34,21 @@ def _get_client():
 
 
 def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
-    """
-    Redundancy (a second model when the first fails) and error logging for later analysis, as in
-    R. Avila, I. Ahmad, Architektura systemów AI, Helion 2026, ch. 1 "Niezawodność", pp. 32-33.
-    """
+    """Fallback model + error logging (Avila, Ahmad, Architektura systemów AI, pp. 32-33)."""
     error = None
     for config in vlm.FALLBACK_CONFIGS:
         try:
             response = vlm.query(_get_client(), image_bytes, mime_type, config)
             log.info("%s: %.1f s, tokens %s", config.model, response.latency_s, response.usage)
             return response
-        except Exception as exc:  # unavailable / overloaded model: try the next configuration
+        except Exception as exc:  # model down/overloaded: next config
             log.warning("%s failed: %r", config.model, exc)
             error = exc
     raise error
 
 
 def _rect(box: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
-    """
-    Corners (x1, y1, x2, y2) -> (x, y, width, height), the CvRect layout
-    (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
-    wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
-    p. 46). The vision model answers in corners and the pipeline keeps them; only the API uses
-    this form. vlm.parse has already ordered and clipped the corners.
-    """
+    """(x1, y1, x2, y2) -> (x, y, w, h) as CvRect (Rafajłowicz 2009, p. 46); API only, corners already clipped."""
     x1, y1, x2, y2 = box
     return x1, y1, x2 - x1, y2 - y1
 
@@ -75,7 +63,7 @@ def _to_response(d: vlm.Detection, image_rgb: np.ndarray) -> IdResponse:
     if result.reading is not None:
         component.value = result.reading.value_str
         component.bands = result.reading.bands
-    else:  # graceful degradation ("kontrolowana degradacja", Avila, Ahmad, ch. 1, p. 19)
+    else:  # graceful degradation (Avila, Ahmad, p. 19)
         warnings.insert(0, "nie udało się odczytać pasków, pokazano wartość odczytaną przez model wizyjny")
     if warnings:
         component.value_warning = "Odczyt może być niedokładny: " + "; ".join(warnings) + "."

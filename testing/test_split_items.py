@@ -1,4 +1,4 @@
-"""split_items keeps only the requested photo sets for training and validation."""
+"""split_items: only the requested photo sets in train/val."""
 import sys
 from pathlib import Path
 from types import SimpleNamespace

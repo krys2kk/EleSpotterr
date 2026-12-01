@@ -1,4 +1,4 @@
-"""EleSpotter API - Electronic component identification from photos."""
+"""EleSpotter API: component identification from photos."""
 
 import logging
 
@@ -19,14 +19,12 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    """Health check endpoint."""
+    """Health check."""
     return {"status": "ok"}
 
 @app.post("/identify", response_model=list[IdResponse])
 async def identify_from_image(file: UploadFile = File(...)):
-    """
-    Upload an image and get identified electronic components. Accepts JPEG, PNG, or WebP images up to 10 MB. Also accepts images taken with a camera.
-    """
+    """Image (JPEG/PNG/WebP, max 10 MB) -> identified components."""
     content = await file.read()
 
     is_valid, mime_type, error = validate_image(

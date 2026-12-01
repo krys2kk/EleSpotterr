@@ -1,15 +1,8 @@
 """
-Vision-language model (Gemini) call: compact prompt, one text line per component, parsed into
-original-image pixels.
-
-Output format, one line per component (no JSON, to keep the response short):
-    type|value|tech|x1 y1 x2 y2[|ax1 ay1 ax2 ay2]
-The fifth field (the body axis, starting at the end the bands are read from) is present only for
-THT resistors with colour bands. For parts without a nominal value (ICs, transistors, diodes, ...)
-the value field carries the part number printed on the part or, failing that, its package.
-S. Pai (Projektowanie aplikacji LLM, Helion 2026, ch. 5 "Wyniki ustrukturyzowane", p. 153) asks
-for output that follows a JSON schema; the line format needs fewer output tokens, and answers that
-come back as JSON anyway are still parsed (_parse_json).
+VLM (Gemini) call; one line per component -> px of the original img:
+    type|value|tech|x1 y1 x2 y2[|ax1 ay1 ax2 ay2]   (axis only for banded THT resistors, from the reading end)
+Lines instead of a JSON schema (S. Pai, Projektowanie aplikacji LLM, Helion 2026, p. 153): fewer tokens;
+JSON answers still parsed.
 """
 
 from __future__ import annotations
@@ -26,7 +19,7 @@ from collections.abc import Sequence
 
 PROMPT_VERSION = "v3-lines"
 
-# Ends with worked examples of the answer: few-shot prompting (Pai, ch. 1, p. 35).
+# few-shot examples at the end (Pai, p. 35)
 PROMPT = """List every electronic component in the image, one line each, no other text. make sure you list them all:
 type|value|tech|box|axis
 type: Resistor, Capacitor, LED, Diode, Transistor, IC, Potentiometer, ...
@@ -44,16 +37,15 @@ Transistor|TO-92|THT|700 420 740 470"""
 
 @dataclass(frozen=True)
 class VlmConfig:
-    # gemini-3.8-flash: on photos of boards its axes were visibly better than gemini-3.5-flash's
-    # (checked by hand on the emulator photos). It does not accept MINIMAL thinking; with LOW it
-    # answered in 8.6 s median vs 1.6 s for gemini-3.5-flash (training/bench/report.md).
+    # 3.8-flash: better axes on boards than 3.5-flash (checked by hand); no MINIMAL thinking;
+    # LOW: 8.6 s median vs 1.6 s (training/bench/report.md)
     model: str = "gemini-3.8-flash"
     thinking_level: Optional[str] = "LOW"        # None = model default
     media_resolution: Optional[str] = "HIGH"       # "LOW" / "MEDIUM" / "HIGH", None = default
     prompt: str = PROMPT
 
     def generate_config(self) -> types.GenerateContentConfig:
-        # temperature 0 makes the answers as deterministic as the API allows (Pai, ch. 5, p. 152)
+        # temperature 0 = as deterministic as possible (Pai, p. 152)
         kwargs: dict[str, Any] = {"temperature": 0, "max_output_tokens": 65536}
         if self.thinking_level:
             kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=getattr(types.ThinkingLevel, self.thinking_level))
@@ -63,8 +55,7 @@ class VlmConfig:
 
 
 DEFAULT_CONFIG = VlmConfig()
-# tried in order when the previous one fails: redundancy (R. Avila, I. Ahmad, Architektura systemów AI,
-# Helion 2026, ch. 1, p. 33)
+# tried in order on failure (redundancy: R. Avila, I. Ahmad, Architektura systemów AI, Helion 2026, p. 33)
 FALLBACK_CONFIGS = (DEFAULT_CONFIG, VlmConfig(model="gemini-3.5-flash", thinking_level="MINIMAL"))
 
 
@@ -73,8 +64,8 @@ class Detection:
     type: str
     value: str
     technology: str
-    box: tuple[int, int, int, int]                              # pixels, body only
-    axis: Optional[tuple[tuple[int, int], tuple[int, int]]]     # pixels, axis[0] = reading start
+    box: tuple[int, int, int, int]                              # px, body only
+    axis: Optional[tuple[tuple[int, int], tuple[int, int]]]     # px, axis[0] = reading start
 
     @property
     def is_banded_resistor(self) -> bool:
@@ -109,8 +100,7 @@ def query(client: genai.Client, image_bytes: bytes, mime_type: str, config: VlmC
 # --------------------------------------------------------------------------------------------
 
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
-# How far (fraction of the box) an axis end may stick out of its body box before the axis is
-# dropped. Correct axes overshoot by up to ~10 %; axes from a wrong coordinate frame by 50 %+.
+# max overshoot of an axis end past its box (fraction); good axes ~10 %, wrong frame 50 %+
 AXIS_BOX_TOLERANCE = 0.15
 
 
@@ -132,10 +122,7 @@ def _contains(box: Sequence[float], axis: Sequence[float], tolerance: float = AX
 
 
 def _box_in_axis_order(box: list[float], axis: Optional[list[float]]) -> list[float]:
-    """
-    gemini-3.8-flash sometimes writes the box y-first (ymin xmin ymax xmax, Gemini's native box
-    format) while the axis stays x-first; then only the transposed box contains the axis.
-    """
+    """3.8-flash sometimes gives the box y-first (Gemini native) but the axis x-first: use the box that contains the axis."""
     if axis is None or _contains(box, axis):
         return box
     transposed = [box[1], box[0], box[3], box[2]]
@@ -149,7 +136,7 @@ def _item(kind: str, value, tech: str, numbers: list[float]) -> _RawItem:
 
 
 def _parse_json(text: str) -> list[_RawItem]:
-    """Fallback for answers in JSON despite the prompt (seen in ~0.5 % of gemini-3.8-flash answers)."""
+    """Fallback for JSON answers (~0.5 % of 3.8-flash)."""
     start, end = text.find("["), text.rfind("]")
     try:
         data = json.loads(text[start:end + 1]) if start != -1 else []
@@ -166,8 +153,7 @@ def _parse_json(text: str) -> list[_RawItem]:
 
 
 def _parse_lines(text: str) -> list[_RawItem]:
-    """Tolerant of the separators the model actually uses: after type|value|tech, the remaining
-    numbers are 4 (box) or 8 (box + axis), whether split by spaces, commas or extra pipes."""
+    """type|value|tech + 4 (box) or 8 (box + axis) numbers, any separators."""
     items = []
     for line in text.splitlines():
         fields = [f.strip() for f in line.strip().strip("`").split("|")]
@@ -179,14 +165,13 @@ def _parse_lines(text: str) -> list[_RawItem]:
     return items or _parse_json(text)
 
 
-# Gemini reports geometry on a 0-1000 grid with each axis normalised on its own (all 800
-# unambiguous gemini-3.5-flash archive answers; a single 1000/max(W, H) scale put 97 of 897 archive
-# axes about half a body length off). Values above the grid mean the model answered in pixels.
+# Gemini grid 0-1000, x and y normalised separately (a single 1000/max(W, H) scale put 97/897 axes
+# ~half a body off); values > 1000 = answer in px
 MODEL_GRID_MAX = 1000.0
 
 
 def detect_frame(xs: list[float], ys: list[float], width: int, height: int) -> tuple[float, float]:
-    """(frame_w, frame_h): the box the model's numbers live in."""
+    """(frame_w, frame_h) of the VLM's numbers."""
     if xs + ys and max(xs + ys) > MODEL_GRID_MAX + 0.5:
         return float(width), float(height)
     return MODEL_GRID_MAX, MODEL_GRID_MAX
@@ -197,10 +182,7 @@ def _to_px(x: float, y: float, frame, width: int, height: int) -> tuple[int, int
 
 
 def parse(text: str, width: int, height: int) -> list[Detection]:
-    """
-    Model text -> detections in original-image pixels. An axis outside its own box is dropped:
-    a deterministic check of the model's answer, cf. verifiers in Pai, ch. 10, p. 251.
-    """
+    """VLM text -> detections in px; axis outside its box dropped (verifier, Pai, p. 251)."""
     items = _parse_lines(text)
     xs, ys = [], []
     for it in items:

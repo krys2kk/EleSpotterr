@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from training.datasets import _reading_order, read_label_rows, write_label_rows  # noqa: E402
 
-# what Excel with a Polish locale wrote back: Windows-1250, a ";" appended, whole lines quoted
+# Polish Excel output: cp1250, trailing ";", quoted lines
 EXCEL_SAVED = (
     "no,photo,detection,bands,use,group,note;\r\n"
     "13,a.jpg,1,red violet orange gold,1,bezowe, zła oś; pewnosc srednia\r\n"

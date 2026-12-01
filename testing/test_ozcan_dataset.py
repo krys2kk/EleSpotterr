@@ -60,7 +60,7 @@ def test_ozcan_sample_is_fixed_and_split_10_2_8(monkeypatch):
     assert len({s.rel for s in samples}) == len(samples)
     monkeypatch.setattr(datasets, "OZCAN_EXTRA_PER_CLASS", 0)
     first = datasets.ozcan_samples()
-    # the extra draw leaves the first sample and its split untouched and only adds training photos
+    # extra draw: 1st sample + split unchanged, only train photos added
     assert set(first) <= set(samples)
     assert all(s.split == "train" for s in set(samples) - set(first))
     per_folder = Counter(s.cls for s in first)

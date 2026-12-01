@@ -1,9 +1,7 @@
 import 'dart:ui';
 
-// Top-left corner and size in pixels, the CvRect layout (x, y, width, height):
-// Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów
-// i wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
-// p. 46.
+// (x, y, w, h) in px like CvRect: E. Rafajłowicz, W. Rafajłowicz, A. Rusiecki, Algorytmy przetwarzania
+// obrazów i wstęp do pracy z biblioteką OpenCV, Oficyna Wydawnicza PWr, 2009, p. 46
 class BoundingBox {
   final int x;
   final int y;
@@ -62,7 +60,7 @@ class Component {
     this.valueWarning,
   });
 
-  // Dart class built from the API's JSON: R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.3.
+  // from API JSON (R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.3)
   factory Component.fromJson(Map<String, dynamic> json) => Component(
         type: (json['type'] as String?) ?? '',
         value: json['value'] as String?,

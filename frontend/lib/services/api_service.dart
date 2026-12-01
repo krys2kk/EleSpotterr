@@ -1,5 +1,4 @@
-// Logic for sending photos to EleSpotter backend.
-// Remote JSON data over HTTP: R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6.
+// photos -> backend; JSON over HTTP (R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6)
 
 import 'dart:convert';
 import 'dart:io';
@@ -17,7 +16,7 @@ class ApiService {
 
   Uri get _identifyUri => Uri.parse('$_baseUrl/identify');
 
-  /// Send image to backend /identify endpoint and parse detected components.
+  /// Image -> /identify -> components.
   Future<List<Component>> identify(File imageFile) async {
     try {
       final request = http.MultipartRequest('POST', _identifyUri)

@@ -6,8 +6,7 @@ class CameraService {
 
   final ImagePicker _picker;
 
-  /// Opens the device camera and returns the captured image, or null
-  /// if the user cancels or an error occurs.
+  /// Camera photo, or null if cancelled / error.
   Future<XFile?> takePhoto() async {
     try {
       final image = await _picker.pickImage(source: ImageSource.camera);
@@ -18,7 +17,7 @@ class CameraService {
     }
   }
 
-  /// Lets the user pick an image from the gallery.
+  /// Image from the gallery.
   Future<XFile?> selectImageFromGallery() async {
     try {
       final image = await _picker.pickImage(source: ImageSource.gallery);

@@ -1,17 +1,8 @@
 """
-Train BandNet on cached profile banks and export it for the backend.
-
-    python training/train.py                  # train the default config, print validation metrics
-    python training/train.py --export         # ... and write backend/models/band_net.onnx + band_net.json
+Train BandNet on cached profile banks; --export writes backend/models.
     python training/train.py --config training/runs/frames.json --export
-
-Model selection uses only the "val" split (1 archive photo per class); "test" is for
-training/evaluate.py, once, at the end. Resistors marked as a bad axis or unclear in the band
-position review are used for neither.
-
-With loss = "frames" (the default) the network learns the hand-marked band positions column by
-column and the epoch kept is the one whose output agrees best with the marks on validation;
-loss = "ctc" is the earlier training from the colour sequence alone.
+Selection on val only (flagged excluded); test only in evaluate.py.
+"frames": per-column marks, epoch w/ best val agreement; "ctc": colour sequence only (older).
 """
 
 from __future__ import annotations
@@ -46,21 +37,16 @@ class TrainParams:
     batch: int = 64
     lr: float = 4e-3
     weight_decay: float = 1e-4
-    variants: int = 32            # augmented profiles per training resistor
-    # Emulator photos join in a second, fine-tuning stage. Mixed into the first stage they kept CTC
-    # on its all-blank plateau for most of the run (archive validation 86.5 % -> 44-70 %).
+    variants: int = 32            # aug. profiles per train resistor
+    # emulator only in stage 2 (fine-tune); in stage 1 CTC stayed on the all-blank plateau (val 86.5 % -> 44-70 %)
     finetune_epochs: int = 60
     finetune_lr: float = 5e-4
-    emulator_weight: int = 2      # each labelled emulator resistor is drawn this many times per epoch
-    # "frames": per-column cross entropy against the hand-marked band positions (training.model.frame_loss);
-    # "ctc": the colour sequence only, as before the positions were marked
-    loss: str = "frames"
-    direction_loss: str = "mixture"  # "ctc" only: "mixture" or "min", see training.model.ctc_loss_either_direction
-    seed: int = 0                 # weight init, dropout, batch order
-    bank_seed: int | None = None  # which augmented profiles are drawn; None = same as seed
-    # Draw resistors with rare colours more often: weight = mean over its bands of
-    # (frequency of the colour) ** -colour_balance. 0 = every resistor once per epoch.
-    colour_balance: float = 0.0
+    emulator_weight: int = 2      # draws per emulator resistor per epoch
+    loss: str = "frames"          # "frames" = per-column CE vs marks; "ctc" = colour sequence only
+    direction_loss: str = "mixture"  # ctc only: "mixture" / "min"
+    seed: int = 0                 # init, dropout, batch order
+    bank_seed: int | None = None  # which aug. profiles; None = seed
+    colour_balance: float = 0.0   # rare colours drawn more: weight = mean (colour freq.) ** -x; 0 = off
 
 
 @dataclass(frozen=True)
@@ -75,7 +61,7 @@ class RunConfig:
 
     @staticmethod
     def from_dict(d: dict) -> "RunConfig":
-        # runs logged before these options existed used CTC with "min", and raw inputs
+        # older logged runs: CTC "min", raw inputs
         train = {"loss": "ctc", "direction_loss": "min", **d["train"]}
         model = {"standardise_inputs": False, "zero_init_head": False, **d["model"]}
         return RunConfig(ModelParams(**model), ProfileParams(**d["profile"]),
@@ -84,12 +70,8 @@ class RunConfig:
 
 def score(log_probs: np.ndarray, items: list[Item], spans: np.ndarray | None = None) -> dict:
     """
-    Value / exact sequence / band count accuracy of decoded network outputs, and, for the
-    resistors with marked band positions (spans: (N, MAX_BANDS, 3) in profile columns), how well
-    the per-column output agrees with the marks:
-      agreement - mean over columns of the probability the network gives to the marked class,
-                  sum_k p_k t_k (t: the marked share of each class in the column);
-      frame_acc - share of columns whose most likely class is the marked one.
+    Value / sequence / band count acc. of decoded NN output; for marked resistors also
+    agreement = mean sum p*t per column, frame_acc = share of columns w/ argmax = marked class.
     """
     value = sequence = count = 0
     for lp, it in zip(log_probs, items):
@@ -120,11 +102,7 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
 
 def split_items(items: list[Item], use_emulator: bool = True,
                 sources: tuple[str, ...] = ("archive", "ozcan")) -> tuple[list[Item], list[Item]]:
-    """
-    Training and validation resistors of the photo sets in `sources` (plus the emulator photos when
-    use_emulator); undetected, flagged (bad axis, unclear) and unlabelled ones (ozcan photos not yet
-    reviewed) left out.
-    """
+    """Train/val from `sources` (+ emulator); w/o undetected, flagged, unlabelled."""
     usable = [it for it in items if it.detected and not it.flagged and it.bands]
     train = [it for it in usable if (it.split == "train" and it.record.source in sources)
              or (use_emulator and it.split == "emulator")]
@@ -133,7 +111,7 @@ def split_items(items: list[Item], use_emulator: bool = True,
 
 
 def colour_weights(items: list[Item], exponent: float) -> np.ndarray:
-    """Sampling probability per resistor, higher for resistors with rare band colours."""
+    """Sampling prob. per resistor, higher for rare colours."""
     counts: dict[int, int] = {}
     for it in items:
         for c in it.target:
@@ -146,7 +124,7 @@ def _epoch(model: BandNet, x_train: np.ndarray, spans: np.ndarray, targets: list
            schedule, rng: np.random.Generator, batch: int, freeze_batchnorm: bool, tp: "TrainParams",
            probabilities: np.ndarray | None = None) -> float:
     model.train()
-    if freeze_batchnorm:  # keep the statistics learned on archive; board photos are a different domain
+    if freeze_batchnorm:  # keep stage-1 BN stats; boards = other domain
         for m in model.modules():
             if isinstance(m, torch.nn.BatchNorm1d):
                 m.eval()
@@ -182,7 +160,7 @@ def _stage1_key(config: RunConfig, archive: list[Item], val_items: list[Item]) -
 
 
 def _selection_key(metrics: dict, loss: float, kind: str) -> tuple:
-    """Which epoch of stage 1 to keep: agreement with the marks for "frames", the value read for "ctc"."""
+    """Stage-1 epoch choice: agreement ("frames") or value ("ctc")."""
     if kind == "frames":
         return metrics.get("agreement", 0.0), metrics["value"], metrics["sequence"]
     return metrics["value"], metrics["sequence"], -loss
@@ -190,11 +168,9 @@ def _selection_key(metrics: dict, loss: float, kind: str) -> tuple:
 
 def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbose: bool = True):
     """
-    Stage 1: archive resistors, one-cycle schedule, the epoch with the best validation is kept.
-    Stage 2 (if there are emulator resistors): fine-tuning on archive + emulator with a small
-    constant-then-cosine learning rate and frozen batch-norm statistics; its last epoch is kept.
-    With loss = "frames" only resistors with marked band positions are trained on.
-    Returns (model, validation metrics of the returned weights, per-epoch history).
+    Stage 1: photo sets, one-cycle LR, best val epoch kept. Stage 2 (if emulator): fine-tune on all,
+    small cosine LR, frozen BN, last epoch kept. "frames": marked resistors only.
+    -> (model, val metrics, per-epoch history)
     """
     tp = config.train
     torch.manual_seed(tp.seed)
@@ -229,8 +205,7 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
     targets = [torch.tensor(it.target, dtype=torch.long) for it in archive]
     draws = np.arange(len(archive))
 
-    # Stage 1 does not depend on the emulator photos, so it is cached: fine-tuning variants and the
-    # cross-validation folds reuse it. RNG states are saved too, so stage 2 runs exactly as without it.
+    # stage 1 cached (no emulator dependence), RNG states incl. -> stage 2 identical to an uncached run
     cache = STAGE1_CACHE / f"{_stage1_key(config, archive, val_items)}.pt"
     if cache.exists():
         saved = torch.load(cache, weights_only=False)

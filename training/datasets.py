@@ -1,33 +1,17 @@
 """
-Labelled photos used for training and evaluation.
+Labelled photos. Source names "archive" / "ozcan" kept in keys and caches.
 
-Both photo datasets live in datasets/; the source names ("archive", "ozcan") used in keys, caches and
---source options are kept from before the folders moved there.
+datasets/barrettotte-mikroskop/ ("archive"): Kaggle "Resistors" by barrettotte, MIT,
+https://www.kaggle.com/datasets/barrettotte/resistors. USB microscope, labels in train.csv.
+Split as for the old pipeline (seed 20261012, per class 1 val / 5 train / 4 test). EXCLUDED_CLASSES
+removed after the split.
 
-datasets/barrettotte-mikroskop/ ("archive"): the Kaggle dataset "Resistors" by barrettotte (MIT
-license, https://www.kaggle.com/datasets/barrettotte/resistors; see its README.md), photographed
-with a USB microscope. One resistor per photo, band colours in reading order in its train.csv.
-The split is identical to the one the
-old pipeline was evaluated on (seed 20261012, per class 6 photos "dev" and 4 "test"), so results
-stay comparable. Dev is further divided: 1 photo per class -> "val" (model selection), the other
-5 -> "train". "test" is scored once.
+training/data/emulator/: several resistors per photo, labels in training/emulator_labels.csv.
 
-The classes in EXCLUDED_CLASSES are dropped from every split. They are removed after the split is
-drawn, so the other classes keep exactly the photos they had in each split.
-
-Emulator photos (training/data/emulator/): several resistors per photo, labels per VLM detection
-in training/emulator_labels.csv.
-
-datasets/ozcan/ ("ozcan"): the Kaggle dataset "Resistor Dataset" by Eralp Özcan, İlker Önalan
-and the Artificial Intelligence and Deep Learning Laboratory of Karabük University,
-https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. License: "Database: Open Database
-(ODbL 1.0), Contents: © Original Authors", so the photos are not redistributed with this repository
-(datasets/ozcan/ is in .gitignore): download the zip from the page above and unpack it there.
-The authors ask to be cited when the data is used in academic work. 700x700 px photos, one
-resistor each, in one folder per value and power rating; the folder name is the only label, so the
-band colours come from the hand review (training/annotate_bands.py). The authors note that many
-photos are alike (the same resistors photographed repeatedly); the split below is random within a
-value, as in barrettotte-mikroskop/, so test photos may closely resemble training ones.
+datasets/ozcan/ ("ozcan"): Kaggle "Resistor Dataset" by E. Özcan, İ. Önalan (AI & DL Lab, Karabük Univ.),
+https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. ODbL 1.0, contents © authors: not in
+the repo (unpack the zip there); cite when used. 700x700 px, label = folder value, colours from the
+hand review. Similar photos -> random split within a value may inflate test.
 """
 
 from __future__ import annotations
@@ -45,9 +29,8 @@ EMULATOR = ROOT / "training" / "data" / "emulator"
 EMULATOR_LABELS = ROOT / "training" / "emulator_labels.csv"
 OZCAN = DATASETS / "ozcan"
 
-# Folder name -> resistance in ohms. Written out because the names do not follow one pattern
-# ("10_1-4W", "3R9K_1-4W" for 3.9 k, "5K61-4W" for 5.6 k 1/4 W). "4700Mohm" does not say which
-# value it is (4.7 GOhm is not a part one buys): None, decided from the photos in the hand review.
+# folder -> ohms, explicit (no common pattern: "3R9K" = 3.9 k, "5K61-4W" = 5.6 k 1/4 W);
+# "4700Mohm" unknown -> None, set in the hand review
 OZCAN_VALUES: dict[str, float | None] = {
     "100R_1-4W": 100, "10R_1W": 10, "10R_2W": 10, "10_1-4W": 10, "11M_1-2W": 11e6,
     "150R_1-4W": 150, "150R_1-8W": 150, "15R_1-4W": 15, "180K_1-2W": 180e3, "1K_1-4W": 1e3,
@@ -58,18 +41,14 @@ OZCAN_VALUES: dict[str, float | None] = {
     "5K61-4W": 5.6e3, "620R_1-4W": 620, "68K_1W": 68e3, "6R8_1-4W": 6.8, "7K5_1-4W": 7.5e3,
     "820R_1-4W": 820, "8K2_1-4W": 8.2e3,
 }
-OZCAN_PER_CLASS = 20             # photos drawn per folder
-OZCAN_SPLIT = (10, 2, 8)         # train / val / test of them, the proportions of archive/ (5 / 1 / 4)
-# A second draw from the photos left over, all of them for training. Drawn separately so the first
-# OZCAN_PER_CLASS photos of every folder, and their split, stay as they were.
-OZCAN_EXTRA_PER_CLASS = 14
+OZCAN_PER_CLASS = 20             # photos per folder
+OZCAN_SPLIT = (10, 2, 8)         # train / val / test, as barrettotte (5 / 1 / 4)
+OZCAN_EXTRA_PER_CLASS = 14       # 2nd draw from the rest, train only (1st draw unchanged)
 
 SPLIT_SEED = 20261012
 DEV_PER_CLASS = 6
 BACKGROUNDS = ("wood", "paper", "notepad", "glossy cover", "printed page")  # photo index % 5
-# Left unmarked in the hand review of band positions (training/annotate_bands.py) and taken out of
-# the data altogether, test photos included.
-EXCLUDED_CLASSES = ("4B-1R-T5",)
+EXCLUDED_CLASSES = ("4B-1R-T5",)  # not marked in the hand review; removed everywhere, test incl.
 
 _NAME_MAP = {"grey": "gray"}
 _INDEX_RE = re.compile(r"-(\d+)\.jpg$", re.IGNORECASE)
@@ -78,9 +57,9 @@ _INDEX_RE = re.compile(r"-(\d+)\.jpg$", re.IGNORECASE)
 @dataclass(frozen=True)
 class ArchiveSample:
     path: Path
-    rel: str                  # relative to archive/, forward slashes; also the cache key
+    rel: str                  # relative path, "/"; cache key
     cls: str                  # e.g. "4B-1K-T5"
-    index: int                # 1..10 within the class
+    index: int                # 1..10 in the class
     ohms: float
     bands: tuple[str, ...]    # reading order
     split: str                # "train" | "val" | "test"
@@ -95,7 +74,7 @@ class ArchiveSample:
 
 
 def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUDED_CLASSES) -> list[ArchiveSample]:
-    """All archive photos, or one split: "train", "val", "dev" (= train + val) or "test"."""
+    """All barrettotte photos or one split: train / val / dev (= train + val) / test."""
     with open(ARCHIVE / "train.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
@@ -110,13 +89,13 @@ def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUD
         rels = sorted(by_class[cls])
         rng.shuffle(rels)
         for i, rel in enumerate(rels):
-            # the first DEV_PER_CLASS are the old "dev"; the first of them becomes "val"
+            # first DEV_PER_CLASS = old "dev"; its first = val
             split_of[rel] = "val" if i == 0 else "train" if i < DEV_PER_CLASS else "test"
 
     samples = []
     for r in rows:
         rel = r["rel"]
-        if rel.split("/")[1] in excluded:  # only now, so the draw above is the same as without exclusions
+        if rel.split("/")[1] in excluded:  # after the draw, so it doesn't change
             continue
         match = _INDEX_RE.search(rel)
         samples.append(ArchiveSample(
@@ -143,14 +122,14 @@ def emulator_photos() -> list[Path]:
 @dataclass(frozen=True)
 class OzcanSample:
     path: Path
-    rel: str                  # "<folder>/<file>", forward slashes; also the cache key
-    cls: str                  # folder name, e.g. "4K7_1-4W"
-    ohms: float | None        # from the folder name (None: not known from the name)
+    rel: str                  # "<folder>/<file>"; cache key
+    cls: str                  # folder, e.g. "4K7_1-4W"
+    ohms: float | None        # from the folder name (None = unknown)
     split: str                # "train" | "val" | "test"
 
 
 def ozcan_root(base: Path = OZCAN) -> Path:
-    """The directory holding the value folders: `base` itself or the single folder the zip unpacked to."""
+    """Dir w/ the value folders: `base` or the single folder from the zip."""
     if any((base / name).is_dir() for name in OZCAN_VALUES):
         return base
     inner = [d for d in base.iterdir() if d.is_dir() and any((d / name).is_dir() for name in OZCAN_VALUES)] \
@@ -161,11 +140,7 @@ def ozcan_root(base: Path = OZCAN) -> Path:
 
 
 def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSample]:
-    """
-    OZCAN_PER_CLASS photos per value folder, drawn with SPLIT_SEED from the sorted file names and
-    divided OZCAN_SPLIT into train / val / test, then up to OZCAN_EXTRA_PER_CLASS more of the remaining
-    photos (their own generator, SPLIT_SEED + 1) for train only. Empty if the dataset is not unpacked.
-    """
+    """OZCAN_PER_CLASS per folder split OZCAN_SPLIT, + OZCAN_EXTRA_PER_CLASS train (seed + 1); [] if not unpacked."""
     try:
         root = ozcan_root(base)
     except FileNotFoundError:
@@ -190,7 +165,7 @@ def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSam
 
 
 def photo_path(source: str, rel: str) -> Path:
-    """Full path of a photo given its source and its path relative to that source."""
+    """(source, relative path) -> full path."""
     if source == "archive":
         return ARCHIVE / rel
     if source == "ozcan":
@@ -201,20 +176,16 @@ def photo_path(source: str, rel: str) -> Path:
 @dataclass(frozen=True)
 class EmulatorLabel:
     photo: str                # relative to training/data/emulator/
-    detection: int            # index into the photo's VLM detections
+    detection: int            # VLM detection index
     bands: tuple[str, ...]    # reading order
-    group: str                # photos of the same physical board share a group (for honest CV)
+    group: str                # same physical board = same group (grouped cross-val)
 
 
 LABEL_FIELDS = ["no", "photo", "detection", "bands", "use", "group", "note"]
 
 
 def read_label_rows(path: Path = EMULATOR_LABELS) -> list[dict]:
-    """
-    All rows of the label file. It is written with ";" and UTF-8 with BOM so that Excel with a
-    Polish locale opens it in columns; older comma files are read too, including what Excel did
-    to them on saving: Windows-1250 text, a ";" appended to lines, whole lines wrapped in quotes.
-    """
+    """Label rows; ";" + UTF-8 BOM for Polish Excel; old "," files incl. Excel damage (cp1250, trailing ";", quoted lines)."""
     if not path.exists():
         return []
     raw = path.read_bytes()
@@ -247,7 +218,7 @@ def write_label_rows(rows: list[dict], path: Path = EMULATOR_LABELS) -> None:
 
 
 def _ohms_hint(note: str):
-    """The value at the start of a note ("27k; ...", "1200", "1.2k") as ohms, or None."""
+    """Value at the start of a note ("27k; ...", "1.2k") in ohms, or None."""
     match = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*([kKmM]?)", note or "")
     if not match:
         return None
@@ -255,11 +226,7 @@ def _ohms_hint(note: str):
 
 
 def _reading_order(bands: tuple[str, ...], note: str) -> tuple[str, ...]:
-    """
-    Labels were written either in reading order or in the order along the vision model's axis
-    when that axis was reversed. Keep the order that is a valid colour code; if both are, the
-    one matching the value written at the start of the note; otherwise keep it as written.
-    """
+    """Label in reading or axis order -> the valid one; if both valid, the one matching the note; else as written."""
     from backend.bands.color_code import GRAY_SILVER, decode
 
     def value(seq):
@@ -278,7 +245,7 @@ def _reading_order(bands: tuple[str, ...], note: str) -> tuple[str, ...]:
 
 
 def emulator_labels() -> list[EmulatorLabel]:
-    """Rows of training/emulator_labels.csv marked usable, bands in reading order."""
+    """Usable rows of emulator_labels.csv, reading order."""
     labels = []
     for r in read_label_rows():
         if r.get("use", "").lower() not in ("1", "yes", "tak", "true"):

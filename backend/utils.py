@@ -1,4 +1,4 @@
-"""Utility functions for EleSpotter backend."""
+"""Backend utils."""
 
 import io
 from typing import Tuple
@@ -13,24 +13,14 @@ def validate_image(
     content: bytes,
     content_type: str | None = None,
 ) -> Tuple[bool, str, str]:
-    """
-    Validate uploaded image file.
-
-    Args:
-        content: Raw file bytes.
-        content_type: Declared MIME type (optional).
-
-    Returns:
-        Tuple of (is_valid, mime_type, error_message).
-        If valid, error_message is empty.
-    """
+    """-> (is_valid, mime_type, error_message); error_message empty if valid."""
     if len(content) > MAX_FILE_SIZE_BYTES:
         return False, "", f"File too large. Maximum size is {MAX_FILE_SIZE_BYTES // (1024 * 1024)} MB."
 
     if not content:
         return False, "", "Empty file."
 
-    # Try to detect format from magic bytes
+    # format from magic bytes
     detected_mime = _detect_mime_from_bytes(content)
     if not detected_mime:
         return False, "", "Unsupported image format. Use JPEG, JPG, PNG, or WebP."
@@ -42,7 +32,7 @@ def validate_image(
 
 
 def _detect_mime_from_bytes(data: bytes) -> str | None:
-    """Detect MIME type from file magic bytes."""
+    """MIME type from magic bytes."""
     if len(data) < 12:
         return None
     if data[:2] == b"\xff\xd8":
@@ -55,11 +45,9 @@ def _detect_mime_from_bytes(data: bytes) -> str | None:
 
 
 def load_image_from_bytes(data: bytes):
-    """Load PIL Image from bytes, ensure RGB."""
+    """Bytes -> RGB PIL image."""
     img = Image.open(io.BytesIO(data))
-    # Phone photos carry an EXIF orientation flag that PIL does not apply on its own,
-    # while the Flutter decoder does. Without this the backend would compute geometry
-    # on a differently oriented image than the one the user sees on screen.
+    # apply EXIF orientation like Flutter does, so geometry matches what the user sees
     img = ImageOps.exif_transpose(img)
     if img.mode != "RGB":
         img = img.convert("RGB")

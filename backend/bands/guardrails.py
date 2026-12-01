@@ -1,16 +1,10 @@
 """
-Classical checks that say when a band reading may be inaccurate. They never change the reading,
-they only add a warning for the user. R. Avila and I. Ahmad call such mechanisms guardrails
-("barierki ochronne": quality control of the input data, ways of handling unexpected errors;
-Architektura systemów AI, Helion 2026, ch. 1, p. 17).
-
-- size: the body is shorter than MIN_AXIS_PX pixels along its axis in the original photo;
-- viewing angle: a resistor photographed at an angle looks shorter relative to its diameter.
-  With R = length / diameter and R0 the typical ratio of a body seen from above (calibrated on
-  datasets/barrettotte-mikroskop/), the tilt is about arccos(R / R0). Rotation around the long axis does not change R,
-  so that kind of tilt is not detected;
-- sharpness: variance of the Laplacian of the body, normalised by its contrast;
-- confidence: the network's weakest band is below a threshold chosen on validation data.
+Guardrails: warnings only, never change the reading (R. Avila, I. Ahmad, Architektura systemów AI,
+Helion 2026, p. 17).
+- size: axis < MIN_AXIS_PX px in the photo;
+- angle: tilt ~ arccos(R / R0), R = length / diameter, R0 calibrated on val (roll around the axis undetectable);
+- sharpness: Laplacian variance / contrast;
+- confidence: weakest NN band below a val-calibrated threshold.
 """
 
 from __future__ import annotations
@@ -39,17 +33,14 @@ class Geometry:
 
 def body_diameter(image_rgb: np.ndarray, start, end) -> Optional[float]:
     """
-    Body diameter across the axis, or None when the body edge cannot be found.
-
-    Bands wrap around the body, so within the body every column has nearly the same colour across
-    the axis; outside it the background differs. A row belongs to the body while its distance to
-    the colour on the axis (per column, median over the middle half of the body) stays small.
+    Body diameter across the axis, None if no edge found.
+    Bands wrap around the body -> rows close in colour to the axis row (median over the middle half) = body.
     """
     length = math.dist(start, end)
     half = int(0.5 * length) + 2
     strip = straighten(image_rgb, start, end, half).astype(np.float32) / 255.0
     luv = cv2.cvtColor(strip, cv2.COLOR_RGB2Luv)
-    luv[..., 0] *= 0.3  # shading across the cylinder changes lightness more than colour
+    luv[..., 0] *= 0.3  # cylinder shading changes L* more than colour
     cols = slice(int(0.25 * luv.shape[1]), max(int(0.75 * luv.shape[1]), int(0.25 * luv.shape[1]) + 1))
     centre = np.median(luv[half - 1:half + 2, cols], axis=0)
     row_dist = np.median(np.linalg.norm(luv[:, cols] - centre, axis=2), axis=1)
@@ -61,23 +52,20 @@ def body_diameter(image_rgb: np.ndarray, start, end) -> Optional[float]:
     while bottom < len(row_dist) - 1 and row_dist[bottom + 1] < threshold:
         bottom += 1
     if top == 0 or bottom == len(row_dist) - 1:
-        return None  # body colour reaches the strip edge: background too similar to tell
+        return None  # body reaches the strip edge: bg too similar
     diameter = float(bottom - top + 1)
     return diameter if 0.1 * length <= diameter <= 0.9 * length else None
 
 
-SHARPNESS_LENGTH = 160  # px: the body is resampled to this length, so the measure does not depend on resolution
+SHARPNESS_LENGTH = 160  # px: body resampled to this length -> resolution-independent
 
 
 def sharpness(image_rgb: np.ndarray, start, end) -> float:
-    """Variance of the Laplacian of the body, at a fixed scale, normalised by the body's contrast."""
+    """Laplacian variance of the body at a fixed scale / contrast."""
     length = math.dist(start, end)
     ribbon = straighten(image_rgb, start, end, max(2, int(0.15 * length)))
     scale = SHARPNESS_LENGTH / max(1.0, length)
-    # cv2.resize is the counterpart of cvResize
-    # (Ewaryst Rafajłowicz, Wojciech Rafajłowicz and Andrzej Rusiecki. Algorytmy przetwarzania obrazów i
-    # wstęp do pracy z biblioteką OpenCV. Wrocław: Oficyna Wydawnicza Politechniki Wrocławskiej, 2009,
-    # p. 61)
+    # cv2.resize = cvResize (Rafajłowicz 2009, p. 61; see backend/bands/features.py)
     ribbon = cv2.resize(ribbon, None, fx=scale, fy=scale,
                         interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR)
     gray = cv2.cvtColor(ribbon, cv2.COLOR_RGB2GRAY).astype(np.float32)

@@ -1,13 +1,7 @@
 """
-Inference of the band network (exported from training/ to ONNX) and CTC decoding.
-
-Decoding is the best-path rule of CTC (Graves et al., ICML 2006,
-https://www.cs.toronto.edu/~graves/icml_2006.pdf): take the most likely class in every column,
-merge runs of the same class, drop the blank. Each surviving run is one band; its columns are the
-band's extent along the profile and the run's peak probability its confidence.
-Taking the most likely class at every step is greedy decoding (S. Pai, Projektowanie aplikacji LLM,
-Helion 2026, ch. 5 "Dekodowanie zachłanne", p. 149), which the book finds adequate for very short
-outputs such as a classification; a resistor has 3-6 bands.
+Band NN inference (ONNX) + greedy decoding: argmax per column, merge runs, drop blank; run = band.
+Best-path CTC decoding (Graves et al., ICML 2006, https://www.cs.toronto.edu/~graves/icml_2006.pdf);
+greedy decoding is enough for short outputs (S. Pai, Projektowanie aplikacji LLM, Helion 2026, p. 149).
 """
 
 from __future__ import annotations
@@ -28,13 +22,13 @@ BLANK = 0
 @dataclass
 class Band:
     colour: str
-    start: int      # first column of the run
-    end: int        # last column of the run (inclusive)
-    prob: float     # peak probability of the colour inside the run
+    start: int      # first column
+    end: int        # last column (incl.)
+    prob: float     # peak prob. in the run
 
 
 def greedy_decode(log_probs: np.ndarray, classes: tuple[str, ...]) -> list[Band]:
-    """(T, 1 + len(classes)) log-probabilities -> bands in profile order."""
+    """(T, 1 + classes) log-probs -> bands in profile order."""
     best = log_probs.argmax(axis=1)
     probs = np.exp(log_probs)
     bands, t = [], 0
@@ -49,7 +43,7 @@ def greedy_decode(log_probs: np.ndarray, classes: tuple[str, ...]) -> list[Band]
 
 
 class BandNetModel:
-    """The exported network plus the profile parameters and thresholds it was trained with."""
+    """Exported NN + its profile params and thresholds."""
 
     def __init__(self, model_dir: Path = MODEL_DIR):
         import onnxruntime as ort

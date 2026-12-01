@@ -1,19 +1,10 @@
 """
-Hand-marked band positions (training/band_positions.json, made with training/annotate_bands.py)
-and the per-column training targets made from them.
-
-An entry, keyed by CropRecord.key:
-
-    {"status": "ok" | "bad_axis" | "unclear",
-     "axis": [[x, y], [x, y]],          # VLM axis in crop pixels the marks were made on
-     "reversed": false,                 # true: the label's reading order runs from the axis end
-     "bands": [{"colour": "brown", "start": 0.112, "end": 0.168}, ...],   # physical order
-     "time": "2026-11-24T21:03:11"}
-
-Positions are fractions of the VLM axis (0 = axis start, 1 = axis end). For an augmented crop
-they are carried over to the new axis by projecting the marked points onto it (reproject), then
-turned into profile columns (features.column_of) and into a target distribution over the network
-classes for every column (frame_targets).
+Hand-marked band positions (band_positions.json, annotate_bands.py) -> per-column NN targets.
+Entry per CropRecord.key:
+    {"status": "ok" | "bad_axis" | "unclear", "axis": [[x, y], [x, y]] (crop px),
+     "reversed": bool (reading starts at the axis end), "bands": [{"colour", "start", "end"}, ...] (physical order),
+     "time": ...}
+Positions = fractions of the VLM axis; after aug. reproject -> column_of -> frame_targets.
 """
 
 from __future__ import annotations
@@ -32,11 +23,11 @@ sys.path.insert(0, str(ROOT))
 from backend.bands.color_code import CLASSES, GRAY_SILVER  # noqa: E402
 
 POSITIONS = ROOT / "training" / "band_positions.json"
-FLAGGED = ("bad_axis", "unclear")  # kept out of training, validation and calibration
+FLAGGED = ("bad_axis", "unclear")  # not in train, val, calibration
 MAX_BANDS = 6
 
 Point = tuple[float, float]
-Span = tuple[int, float, float]  # network class (1.., 0 = blank), start, end
+Span = tuple[int, float, float]  # NN class (0 = blank), start, end
 
 _lock = threading.Lock()
 
@@ -48,7 +39,7 @@ def load_positions(path: Path = POSITIONS) -> dict:
 
 
 def save_position(key: str, entry: dict, path: Path = POSITIONS) -> dict:
-    """Add or replace one entry; the file is rewritten atomically, so an interrupted save loses nothing."""
+    """Add/replace one entry; atomic rewrite."""
     with _lock:
         data = load_positions(path)
         data[key] = entry
@@ -59,12 +50,12 @@ def save_position(key: str, entry: dict, path: Path = POSITIONS) -> dict:
 
 
 def network_class(colour: str) -> int:
-    """Network output index of a colour name (blank is 0), gray and silver merged."""
+    """Colour -> NN index (blank 0, gray/silver merged)."""
     return CLASSES.index(GRAY_SILVER if colour in ("gray", "silver") else colour) + 1
 
 
 def spans(entry: Optional[dict]) -> Optional[list[Span]]:
-    """Marked bands of an "ok" entry as (class, start, end) in axis fractions, physical order."""
+    """"ok" entry -> [(class, start, end)] in axis fractions, physical order."""
     if not entry or entry.get("status") != "ok":
         return None
     return [(network_class(b["colour"]), float(b["start"]), float(b["end"])) for b in entry["bands"]]
@@ -72,11 +63,7 @@ def spans(entry: Optional[dict]) -> Optional[list[Span]]:
 
 def reproject(marked: Sequence[Span], axis: Sequence[Sequence[float]], new_start: Point, new_end: Point,
               scale: float = 1.0) -> list[Span]:
-    """
-    Spans in fractions of `axis` (crop pixels) -> fractions of the axis new_start..new_end of the same
-    crop resized by `scale`. Each edge point A + f (B - A) is scaled and projected onto the new axis,
-    so moved ends, a reversed axis (f -> 1 - f) and a shrunk crop are all handled. Sorted by start.
-    """
+    """Spans on `axis` -> spans on new_start..new_end of the crop scaled by `scale` (projection; handles flip/shrink)."""
     a, b = np.asarray(axis[0], float) * scale, np.asarray(axis[1], float) * scale
     s, e = np.asarray(new_start, float), np.asarray(new_end, float)
     d = e - s
@@ -101,12 +88,7 @@ def spans_array(column_spans: Sequence[Span]) -> np.ndarray:
 
 
 def frame_targets(column_spans: np.ndarray, length: int, classes: int) -> np.ndarray:
-    """
-    (..., MAX_BANDS, 3) spans in profile columns -> (..., length, classes) target distributions.
-
-    Column c covers [c, c + 1); each band gets the part of it that it overlaps, the blank (class 0)
-    the rest. A column on a band edge thus gets e.g. 0.4 of the colour and 0.6 of the blank.
-    """
+    """(..., MAX_BANDS, 3) column spans -> (..., length, classes); each band gets its overlap of [c, c+1), blank the rest."""
     cls = column_spans[..., 0].astype(np.int64)                       # (..., B)
     lo, hi = column_spans[..., 1:2], column_spans[..., 2:3]           # (..., B, 1)
     c = np.arange(length, dtype=np.float32)

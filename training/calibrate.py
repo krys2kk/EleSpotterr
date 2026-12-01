@@ -1,17 +1,9 @@
 """
-Thresholds stored with the exported model (backend/models/band_net.json -> "thresholds"), chosen on
-the validation split (without the resistors flagged as a bad axis or unclear) through the production path: the exported ONNX model, the full original
-photos and backend.bands.reader, exactly as the app runs them.
-
-    python training/calibrate.py          # recalibrate backend/models without re-training
-
-- low_confidence: below it a reading is more often wrong than right;
-- body_ratio: typical length / diameter of a body photographed from above (R0 of the tilt check);
-- min_sharpness: the 2nd percentile of sharpness over the validation resistors of both datasets the
-  network is trained on (barrettotte-mikroskop and ozcan). Sharpness is measured on the body resampled
-  to 160 px, so the small ozcan bodies (median axis 63 px) are enlarged and score far lower than the
-  microscope photos; with both in the sample only photos blurrier than almost all training photos are
-  flagged. low_confidence and body_ratio stay on the barrettotte-mikroskop resistors.
+Guardrail thresholds -> band_net.json "thresholds", from val (w/o flagged) via the app path (ONNX, full photos).
+    python training/calibrate.py   # recalibrate w/o retraining
+- low_confidence: below it readings are more often wrong (barrettotte val);
+- body_ratio: median length / diameter = R0 (barrettotte val);
+- min_sharpness: 2nd percentile over barrettotte + ozcan val (small ozcan bodies score far lower at 160 px).
 """
 
 from __future__ import annotations
@@ -31,7 +23,7 @@ from training.profiles import labelled_items  # noqa: E402
 
 
 def low_confidence_threshold(conf: np.ndarray, correct: np.ndarray, default: float = 0.5) -> float:
-    """Largest t such that readings with confidence < t are correct less than half of the time."""
+    """Largest t with < 50 % correct readings below it."""
     best = None
     for t in np.unique(np.round(conf, 3)):
         below = conf < t

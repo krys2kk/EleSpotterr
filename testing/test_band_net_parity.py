@@ -1,4 +1,4 @@
-"""The ONNX export must compute the same thing as the PyTorch model it came from."""
+"""ONNX export = PyTorch model."""
 
 import sys
 from pathlib import Path

@@ -1,21 +1,8 @@
 """
-End-to-end evaluation of the exported pipeline, exactly as the backend runs it: cached VLM answer
--> backend.bands.reader on the full original photo -> value, with the VLM's own value as fallback.
-
-    python training/evaluate.py --split val
-    python training/evaluate.py --split test        # once, at the very end
-    python training/evaluate.py --split emulator
-    python training/evaluate.py --split val --source ozcan
-    python training/evaluate.py --split val --model-dir DIR   # another exported model, reports go to DIR
-
-Writes training/runs/eval_<split>.md (eval_<split>_ozcan.md for the ozcan photos, which count only
-once their bands are confirmed in the hand review). "old127" is the subset of 127 test photos (one per class)
-the old pipeline was measured on, for a like-for-like comparison; with 4B-1R-T5 excluded from the
-data (training/datasets.py) it has 126.
-
-Resistors flagged in the band position review (bad axis, unclear) are left out of "val" and
-"train", which take part in training and model selection. "test", "old127" and "emulator" keep
-them: a bad axis is a real error of the vision model that the app makes too.
+End-to-end eval as in the app: cached VLM answer -> reader on the full photo -> value (VLM value as fallback).
+    python training/evaluate.py --split val|test|old127|emulator [--source ozcan] [--model-dir DIR]
+-> training/runs/eval_<split>[_ozcan].md (or DIR). old127 = test subset of the old pipeline (126 w/o 4B-1R-T5).
+Flagged resistors: out of val/train, kept in test/old127/emulator (a bad VLM axis is a real app error).
 """
 
 from __future__ import annotations
@@ -43,7 +30,7 @@ OLD_PIPELINE = {"band reader, Gemini axes refined": 0.740, "app (reader, VLM fal
 
 
 def old127_keys() -> set[str]:
-    """One test photo per class with a rotating background, as picked for the old pipeline."""
+    """1 test photo per class, rotating bg (as for the old pipeline)."""
     by_class: dict[str, list] = defaultdict(list)
     for s in archive_samples("test"):
         by_class[s.cls].append(s)
@@ -84,7 +71,7 @@ def evaluate_item(it: Item, model: BandNetModel, images: dict) -> dict:
     path = photo_path(it.record.source, it.record.photo)
     if path not in images:
         with Image.open(path) as im:
-            images.clear()  # keep one photo in memory; emulator photos hold several resistors
+            images.clear()  # 1 photo in memory (emulator photos hold several resistors)
             images[path] = np.asarray(ImageOps.exif_transpose(im).convert("RGB"))
     result = read(images[path], tuple(det["axis"][0]), tuple(det["axis"][1]), model)
     r = result.reading
@@ -167,7 +154,7 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, default=None,
                         help="evaluate the model exported there instead of backend/models; reports are written there too")
     args = parser.parse_args()
-    items = [it for it in labelled_items() if it.bands]  # ozcan photos count once their bands are reviewed
+    items = [it for it in labelled_items() if it.bands]  # ozcan: reviewed only
     if args.split == "old127":
         keys = old127_keys()
         items = [it for it in items if it.record.source == "archive" and it.record.photo in keys]

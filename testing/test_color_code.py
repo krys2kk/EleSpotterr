@@ -51,6 +51,6 @@ def test_gap_before_tolerance_band_decides_when_both_directions_are_valid():
     tolerance_first = [10, 30, 40, 50, 60]  # widest gap at the start
     assert choose_direction(profile_order, centres=tolerance_last).ohms == pytest.approx(10000)
     assert choose_direction(profile_order, centres=tolerance_first).ohms == pytest.approx(120)
-    # equal gaps: the vision model's direction decides
+    # equal gaps: VLM direction decides
     assert choose_direction(profile_order, centres=[10, 20, 30, 40, 50]).ohms == pytest.approx(10000)
     assert choose_direction(profile_order, vlm_direction_is_forward=False, centres=[10, 20, 30, 40, 50]).ohms == pytest.approx(120)

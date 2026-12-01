@@ -16,7 +16,7 @@ from training.positions import frame_targets, load_positions, reproject, save_po
 
 @pytest.mark.parametrize("params", [ProfileParams(), ProfileParams(length=96, extend=0.2)])
 def test_axis_fraction_and_profile_column_are_inverse(params):
-    # the axis ends sit `extend` inside the profile; the extended ends are its first and last column edge
+    # axis ends sit `extend` inside the profile; extended ends = first/last column edge
     assert column_of(-params.extend, params) == pytest.approx(0)
     assert column_of(1 + params.extend, params) == pytest.approx(params.length)
     for f in (-0.05, 0.0, 0.37, 1.0, 1.08):
@@ -40,7 +40,7 @@ def test_save_position_round_trip(tmp_path):
              "bands": [{"colour": "brown", "start": 0.1, "end": 0.2}], "time": "t"}
     save_position("archive/a.jpg#0", first, path)
     save_position("archive/b.jpg#0", {**first, "status": "bad_axis"}, path)
-    save_position("archive/a.jpg#0", {**first, "reversed": True}, path)  # replaces, does not duplicate
+    save_position("archive/a.jpg#0", {**first, "reversed": True}, path)  # replaces, no duplicate
     data = load_positions(path)
     assert set(data) == {"archive/a.jpg#0", "archive/b.jpg#0"}
     assert data["archive/a.jpg#0"]["reversed"] is True
@@ -67,7 +67,7 @@ def test_reproject_moved_ends_and_shrunk_crop():
     out = reproject(MARKED, AXIS, (15.0, 10.0), (55.0, 10.0), scale=0.5)
     assert out[0][1:] == pytest.approx(((10 - 20) / 80, (20 - 20) / 80))
     assert out[1][1:] == pytest.approx(((40 - 20) / 80, (50 - 20) / 80))
-    # a sideways shift does not change positions along the axis
+    # sideways shift: positions along the axis unchanged
     assert reproject(MARKED, AXIS, (10, 25), (110, 25)) == pytest.approx(MARKED)
 
 

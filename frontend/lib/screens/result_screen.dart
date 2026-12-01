@@ -125,7 +125,7 @@ class _ResultScreenState extends State<ResultScreen> {
             }
             final imageSize = snapshot.data!;
 
-            // LayoutBuilder: R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 10.5.
+            // LayoutBuilder (Rose 2024, recipe 10.5)
             return LayoutBuilder(
               builder: (context, constraints) {
                 final available =
@@ -134,8 +134,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     _containRect(input: imageSize, output: available);
                 final scale = fitted.width / imageSize.width;
 
-                // The backend returns coordinates in pixels of the original image,
-                // so they only need scaling to the size of the displayed frame.
+                // backend gives original img px: just scale to the displayed frame
                 final axes = <(Offset, Offset)>[];
                 for (final c in widget.components) {
                   if (c.axis == null) continue;
@@ -194,8 +193,7 @@ const _bandNames = {
 
 String _bandName(String colour) => _bandNames[colour] ?? colour;
 
-// A nominal value ("4700", "0.0001", "4.7k", "1M") as opposed to a part number or package
-// ("LM358", "TO-92") that the backend puts in the same field for parts without a value.
+// nominal value ("4700", "4.7k") vs part number / package ("LM358", "TO-92") in the same field
 final _valuePattern = RegExp(r'^[0-9]+(\.[0-9]+)?[kMGmunp]?$');
 
 bool _looksLikeValue(String value) => _valuePattern.hasMatch(value);
@@ -221,7 +219,7 @@ class _ComponentBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ignore invalid / empty rectangles (backend can sometimes return garbage).
+    // skip invalid / empty rects
     if (rect.width <= 1 || rect.height <= 1) return const SizedBox.shrink();
 
     return Positioned(

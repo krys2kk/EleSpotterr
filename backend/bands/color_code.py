@@ -1,21 +1,9 @@
 """
-Band colours -> resistance, following the IEC 60062 colour code.
+Band colours -> resistance (IEC 60062).
 
-The network does not tell gray from silver (they look almost the same on a photo), so it outputs
-one merged class, resolved here by the role of the band:
-    significant digit  -> gray   (silver is never a digit)
-    multiplier         -> silver (x0.01; gray would be x1e8, i.e. >= 1 GOhm)
-    tolerance          -> silver (10 %)
-    temperature coeff. -> rejected (gray is not used as a tempco, silver has no tempco meaning)
-
-The network reports colours in their physical order along the profile; the reading direction is
-chosen here: a valid code beats an invalid one, a plausible value beats an implausible one, a value
-from the E24/E96 series beats a non-standard one; then the tolerance band is taken to be the end
-band with the larger gap to its neighbour, and only when the gaps are equal does the direction the
-vision model gave decide. On the training split, for 4/5-band readings valid both ways, the gap rule
-picked the right direction in 91.4 % of cases, the vision model in 71.3 %.
-Settling orientation by the code's structure, the E24 series and the largest gap before the
-tolerance band follows HiRes (AlHamidi et al., 2026, https://arxiv.org/abs/2606.30179).
+NN merges gray/silver; resolved by band role: digit -> gray, multiplier/tolerance -> silver, tempco -> invalid.
+Direction: valid > plausible > E24/E96 > tolerance band at the end w/ the larger gap > VLM direction
+(gap rule 91.4 % vs VLM 71.3 % on train). Per HiRes (AlHamidi et al., 2026, https://arxiv.org/abs/2606.30179).
 """
 
 from __future__ import annotations
@@ -25,7 +13,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 GRAY_SILVER = "gray/silver"
-# Network output classes (index 0 is the CTC blank, so colour i has network index i + 1).
+# NN classes; index 0 = blank, so colour i is NN index i + 1
 CLASSES = ("black", "brown", "red", "orange", "yellow", "green", "blue", "violet", GRAY_SILVER, "white", "gold")
 
 DIGIT = {"black": 0, "brown": 1, "red": 2, "orange": 3, "yellow": 4,
@@ -48,7 +36,7 @@ _MERGED_BY_ROLE = {"digit": "gray", "multiplier": "silver", "tolerance": "silver
 
 PLAUSIBLE_OHMS = (0.1, 1e8)
 
-# E24 is listed explicitly because the standard deviates from 10^(i/24) in a few places.
+# explicit: E24 differs from 10^(i/24) in places
 E24 = (1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0,
        3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1)
 E96 = tuple(round(10 ** (i / 96), 2) for i in range(96))
@@ -56,11 +44,11 @@ E96 = tuple(round(10 ** (i / 96), 2) for i in range(96))
 
 @dataclass
 class Reading:
-    bands: list[str]            # reading order, gray/silver already resolved
+    bands: list[str]            # reading order, gray/silver resolved
     ohms: float
-    tolerance: Optional[float]  # percent
+    tolerance: Optional[float]  # %
     tempco: Optional[int]       # ppm/K
-    reversed: bool              # True when read against the profile order
+    reversed: bool              # read against profile order
 
     @property
     def value_str(self) -> str:
@@ -76,7 +64,7 @@ class Reading:
 
 
 def resolve_roles(colours: list[str]) -> Optional[list[str]]:
-    """Replace the merged class by gray or silver; None when a colour cannot play its role."""
+    """Merged class -> gray/silver; None if a colour can't play its role."""
     roles = ROLES.get(len(colours))
     if roles is None:
         return None
@@ -91,7 +79,7 @@ def resolve_roles(colours: list[str]) -> Optional[list[str]]:
 
 
 def decode(colours: list[str], reversed_: bool = False) -> Optional[Reading]:
-    """Colours in reading order -> Reading, or None if they are not a valid 3-6 band code."""
+    """Colours in reading order -> Reading; None if not a valid 3-6 band code."""
     bands = resolve_roles(colours)
     if bands is None:
         return None
@@ -101,13 +89,13 @@ def decode(colours: list[str], reversed_: bool = False) -> Optional[Reading]:
     for colour in bands[:n_digits]:
         base = base * 10 + DIGIT[colour]
     ohms = base * MULTIPLIER[bands[n_digits]]
-    tolerance = TOLERANCE[bands[n_digits + 1]] if n >= 4 else 20.0  # 3-band: +-20 % by definition
+    tolerance = TOLERANCE[bands[n_digits + 1]] if n >= 4 else 20.0  # 3-band: +-20 %
     tempco = TEMPCO[bands[5]] if n == 6 else None
     return Reading(bands, ohms, tolerance, tempco, reversed_)
 
 
 def tolerance_at_end(centres: Optional[list[float]]) -> Optional[bool]:
-    """True / False when the last / first band is further from its neighbour; None if equal or unknown."""
+    """True/False: last/first band has the larger gap; None if equal/unknown."""
     if centres is None or len(centres) not in (4, 5):
         return None
     gap_first, gap_last = centres[1] - centres[0], centres[-1] - centres[-2]
@@ -116,10 +104,7 @@ def tolerance_at_end(centres: Optional[list[float]]) -> Optional[bool]:
 
 def choose_direction(colours: list[str], vlm_direction_is_forward: bool = True,
                      centres: Optional[list[float]] = None) -> Optional[Reading]:
-    """
-    Pick the reading direction for colours given in profile order (axis_start -> axis_end);
-    `centres` are the band positions along the profile, used for the gap rule.
-    """
+    """Reading direction for colours in profile order; `centres` (band positions) for the gap rule."""
     candidates = [r for r in (decode(colours, False), decode(colours[::-1], True)) if r is not None]
     if not candidates:
         return None

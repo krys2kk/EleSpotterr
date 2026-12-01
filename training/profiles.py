@@ -1,11 +1,6 @@
 """
-Labelled resistors and their pre-computed profiles.
-
-A "bank" holds V profiles per resistor (V augmented variants for training, 1 plain one for
-evaluation), cached in training/profiles/ under a hash of everything that affects them. Training
-then only samples from the bank, so one run takes seconds instead of redoing image work.
-Next to every profile the bank keeps the hand-marked bands (training/positions.py) carried over
-to that variant's axis, in profile columns.
+Labelled resistors + precomputed profile banks: V aug. variants per resistor (1 plain for eval)
++ marked spans in profile columns, cached in training/profiles/ by hash of all inputs.
 """
 
 from __future__ import annotations
@@ -30,21 +25,20 @@ from training.datasets import archive_samples, emulator_labels, ozcan_samples  #
 from training.positions import FLAGGED, Span, load_positions, reproject, spans, spans_array  # noqa: E402
 
 BANKS = ROOT / "training" / "profiles"
-# 2: the key includes each crop and axis, so new VLM answers never reuse old profiles
-# 3: marked band spans are stored next to the profiles
+# 2: key incl. crop + axis; 3: marked spans stored too
 BANK_VERSION = 3
 
 
 @dataclass
 class Item:
     record: CropRecord
-    bands: tuple[str, ...]   # label, reading order, real colour names
+    bands: tuple[str, ...]   # label, reading order
     ohms: Optional[float]
-    split: str               # train / val / test (archive, ozcan) or emulator
-    group: str               # archive class, ozcan folder or emulator board, for grouped splits
+    split: str               # train / val / test / emulator
+    group: str               # class / folder / board (grouped splits)
     body: str                # tan / blue / other
     background: str
-    mark: Optional[dict] = None  # hand-marked band positions, only if made on the current axis
+    mark: Optional[dict] = None  # hand marks, only if made on the current axis
 
     @property
     def detected(self) -> bool:
@@ -52,27 +46,24 @@ class Item:
 
     @property
     def flagged(self) -> bool:
-        """Marked as a bad axis or unclear: kept out of training, validation and calibration."""
+        """bad_axis / unclear: not in train, val, calibration."""
         return self.mark is not None and self.mark.get("status") in FLAGGED
 
     @property
     def spans(self) -> Optional[list[Span]]:
-        """Marked bands (network class, start, end) in fractions of the axis, physical order."""
+        """Marked (NN class, start, end) in axis fractions, physical order."""
         return spans(self.mark)
 
     @property
     def target(self) -> list[int]:
-        """Label as network class indices (blank is 0), gray and silver merged."""
+        """Label as NN class indices (blank 0, gray/silver merged)."""
         return [CLASSES.index(GRAY_SILVER if c in ("gray", "silver") else c) + 1 for c in self.bands]
 
 
 def labelled_items() -> list[Item]:
     """
-    Every labelled resistor with its crop record (archive and ozcan misses included, crop = None) and
-    its hand-marked band positions. Flagged ones (bad axis, unclear) are included; callers that
-    train or select models leave them out.
-    An ozcan photo's label is the band sequence confirmed in the hand review (empty until then) and
-    its value is read from that sequence; without a review it is the value in the folder name.
+    All labelled resistors w/ crop record (misses incl.) and marks; flagged incl. (callers drop them).
+    ozcan label = reviewed colours (empty if not reviewed), ohms from them, else from the folder.
     """
     from backend.bands.color_code import decode
 
@@ -87,10 +78,10 @@ def labelled_items() -> list[Item]:
     items = []
     for rec in load_index():
         mark = marks.get(rec.key)
-        if mark is not None and mark.get("axis") != rec.axis:  # made on an older VLM axis
+        if mark is not None and mark.get("axis") != rec.axis:  # older VLM axis
             mark = None
         if rec.source == "archive":
-            if rec.photo not in archive:  # an excluded class
+            if rec.photo not in archive:  # excluded class
                 continue
             s = archive[rec.photo]
             items.append(Item(rec, s.bands, s.ohms, s.split, s.cls, s.body, s.background, mark))
@@ -113,7 +104,7 @@ def _columns(marked: list[Span], params: ProfileParams) -> np.ndarray:
 
 
 def _one(args) -> tuple[np.ndarray, np.ndarray]:
-    """(V, 3, T) profiles and (V, MAX_BANDS, 3) marked spans in each variant's profile columns."""
+    """(V, 3, T) profiles, (V, MAX_BANDS, 3) marked spans in each variant's columns."""
     record, marked, profile_params, aug_params, variants, seed = args
     marked = marked or []
     image = read_crop(record)
@@ -131,11 +122,7 @@ def _one(args) -> tuple[np.ndarray, np.ndarray]:
 
 def bank(items: list[Item], profile_params: ProfileParams, aug_params: Optional[AugParams],
          variants: int = 1, seed: int = 0, workers: int = 8) -> tuple[np.ndarray, np.ndarray]:
-    """
-    (len(items), V, 3, T) float32 profiles and (len(items), V, MAX_BANDS, 3) float32 marked spans
-    [network class, start column, end column] (class 0 = no band; all zero without marks).
-    Detected items only.
-    """
+    """(N, V, 3, T) profiles, (N, V, MAX_BANDS, 3) spans [NN class, start col, end col] (0 = none). Detected only."""
     key = json.dumps({"v": BANK_VERSION,
                       "items": [[it.record.key, it.record.crop, it.record.axis, it.spans] for it in items],
                       "profile": profile_params.to_dict(), "aug": aug_params.to_dict() if aug_params else None,

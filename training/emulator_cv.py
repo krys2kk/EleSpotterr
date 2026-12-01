@@ -1,14 +1,8 @@
 """
-Evaluation on the labelled emulator photos.
-
-The same physical resistors appear on several photos, so a fold holds out a whole group of
-resistors (column "group" of training/emulator_labels.csv), never a single photo - otherwise the
-network would be tested on resistors it was trained on.
-
-    python training/emulator_cv.py --config training/runs/best.json
-
-Rows of the report: a model trained on archive only (tested on every emulator resistor), and one
-model per held-out group trained on archive + the other groups. Writes training/runs/emulator_cv.md.
+Grouped cross-val on emulator photos: a fold holds out a whole group (same physical resistors), not a photo.
+    python training/emulator_cv.py --config training/runs/frames.json
+Rows: model w/o emulator -> all emulator; per group: model w/ the other groups -> that group.
+-> training/runs/emulator_cv.md
 """
 
 from __future__ import annotations

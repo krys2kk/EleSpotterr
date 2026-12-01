@@ -1,15 +1,10 @@
 """
-Hyper-parameter search on the validation split, one group of parameters at a time.
-
-    python training/search.py            # all stages, results appended to training/runs/search.jsonl
-    python training/search.py --final    # re-train the best configs with 3 seeds, write training/runs/best.json
-    python training/search.py --stability [config.json] --seeds 5   # one config, several seeds
-    python training/search.py --seed-grid [config.json] --seeds 3   # init seed x augmentation seed
-
-Stage "model" varies the network and the optimiser on one profile bank; stage "profile" varies
-sharpening and sampling; stage "aug" varies augmentation strength. Each stage starts from the best
-configuration so far. Validation has 127 resistors, so differences below ~2 points are noise; the
-final choice averages 3 seeds.
+Hyperparam search on val, one group at a time (model + optimiser -> profile -> aug), each from the best so far.
+    python training/search.py            # all stages -> training/runs/search.jsonl
+    python training/search.py --final    # best configs x 3 seeds -> training/runs/best.json
+    python training/search.py --stability [config.json] --seeds 5
+    python training/search.py --seed-grid [config.json] --seeds 3   # init seed x aug. seed
+Val = 127 resistors: < ~2 pp is noise.
 """
 
 from __future__ import annotations
@@ -34,8 +29,7 @@ RUNS = ROOT / "training" / "runs"
 LOG = RUNS / "search.jsonl"
 BEST = RUNS / "best.json"
 
-# Kernel 3 was dropped after a first round: those networks merged adjacent bands (about half of the
-# validation errors were missing bands, loss stuck near 0.7), kernel 5 did not, on two seeds.
+# kernel 3 dropped: merged adjacent bands (~half of val errors, loss ~0.7); 5 didn't (2 seeds)
 MODEL_GRID = {
     "channels": [32, 48, 64], "blocks": [2, 3, 4], "kernel": [5, 7], "gru": [0, 32], "dropout": [0.1, 0.2, 0.3],
 }
@@ -80,8 +74,7 @@ def _best(records: list[dict]) -> RunConfig:
 
 
 def _archive_split():
-    """The search runs on archive only, so every logged run is comparable; emulator photos join the
-    final training (train.py) and are evaluated separately."""
+    """Search w/o emulator, so logged runs stay comparable."""
     return split_items(labelled_items(), use_emulator=False)
 
 
@@ -109,12 +102,7 @@ def search(n_model: int = 14) -> None:
 
 
 def final(top: int = 4, seeds: int = 3) -> None:
-    """
-    Re-train the best `top` distinct networks (model + optimiser settings; variants that differ only
-    in profile or augmentation count as one, represented by their best run) with `seeds` seeds and
-    keep the best mean. Some configurations converge on one seed and stay on the all-blank CTC
-    plateau on another, so the mean matters more than the single best run.
-    """
+    """Best `top` NNs (model + optimiser) x `seeds` seeds, keep the best mean (some seeds stay on the CTC plateau)."""
     train_items, val_items = _archive_split()
     best_per_network: dict[str, dict] = {}
     for r in _logged():
@@ -139,7 +127,7 @@ def final(top: int = 4, seeds: int = 3) -> None:
 
 
 def stability(config: RunConfig, seeds: int) -> list[float]:
-    """Train one configuration with several seeds (stage "stability") - does it converge every time?"""
+    """One config, several seeds: converges every time?"""
     train_items, val_items = _archive_split()
     values = [_run(replace(config, train=replace(config.train, seed=s)), "stability", train_items, val_items)["val"]["value"]
               for s in range(seeds)]
@@ -148,11 +136,7 @@ def stability(config: RunConfig, seeds: int) -> list[float]:
 
 
 def seed_grid(config: RunConfig, seeds: int) -> None:
-    """
-    Value accuracy for every pair (weight-init / batch-order seed, augmentation-bank seed), to tell
-    whether a failed run is caused by the drawn augmentations (a bad column) or by the optimisation
-    (a bad row).
-    """
+    """Value acc. per (init seed, aug. bank seed): bad column = augmentations, bad row = optimisation."""
     train_items, val_items = _archive_split()
     rows = []
     for init in range(seeds):

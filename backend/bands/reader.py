@@ -1,14 +1,7 @@
 """
-Read a banded THT resistor given the body axis from the vision model:
-
-    profile along the axis (features) -> band network (band_net) -> colour code (color_code)
-    + classical guardrails (guardrails)
-
-In the terms of the production pipeline of R. Avila, I. Ahmad (Architektura systemów AI, Helion
-2026, ch. 5, pp. 109-112): data transformation, model execution, result.
-
-Used by the API (backend/pipeline.py) and by training/evaluate.py, so evaluation measures
-exactly what the app does.
+Resistor reading from the VLM axis: profile -> NN -> colour code, + guardrails.
+Pipeline stages per R. Avila, I. Ahmad (Architektura systemów AI, Helion 2026, pp. 109-112).
+Shared by the API and training/evaluate.py, so eval = app.
 """
 
 from __future__ import annotations
