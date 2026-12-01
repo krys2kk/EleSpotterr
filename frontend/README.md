@@ -1,17 +1,27 @@
-# frontend
+# EleSpotter - mobile app
 
-A new Flutter project.
+Flutter app: take a photo or pick one from the gallery, send it to the EleSpotter server and see
+the detected components drawn on the photo. Tap a box for details (type, value or marking,
+technology, resistor bands, warning about an inaccurate reading).
 
-## Getting Started
+| File | Purpose |
+|---|---|
+| `lib/main.dart` | app start, theme |
+| `lib/screens/home_screen.dart` | camera / gallery choice, sending the photo |
+| `lib/screens/result_screen.dart` | photo with boxes and resistor axes, details dialog |
+| `lib/models/component.dart` | `Component` and `BoundingBox` parsed from the server response |
+| `lib/services/camera_service.dart` | photo from the camera or the gallery (`image_picker`) |
+| `lib/services/api_service.dart` | `POST /identify` and response parsing |
 
-This project is a starting point for a Flutter application.
+## Running
 
-A few resources to get you started if this is your first Flutter project:
+Start the server first (see the main [README](../README.md)), then:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The server address is set in `lib/services/api_service.dart`: `http://10.0.2.2:8000` is the host
+computer as seen from the Android emulator. For a physical phone change it to the server's address
+in the local network.

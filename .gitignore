@@ -62,13 +62,43 @@ frontend/android/.kotlin/
 .DS_Store
 Thumbs.db
 
-## Third-party photos that may not be redistributed (ODbL database, contents (c) the authors);
-## download from https://www.kaggle.com/datasets/eralpozcan/resistor-dataset, see training/datasets.py
-datasets/ozcan/
+## Datasets: not in the repository (download links in training/datasets.py)
+##   datasets/barrettotte-mikroskop/ - Kaggle "Resistors" (barrettotte)
+##   datasets/ozcan/                 - Kaggle "Resistor Dataset" (ODbL database, photos (c) the authors)
+##   training/data/                  - own photos of boards
+datasets/
+training/data/
 
-## Training caches (rebuilt by the scripts in training/)
-training/profiles/
-training/crops/
+## Data derived from the photos: VLM answers, labels, hand-marked band positions, crops, profiles
+training/vlm_cache/
+training/band_positions.json
+training/emulator_labels*.csv
 training/labels/
+training/crops/
+training/profiles/
+testing/out/
+testing/cache/
+
+## Tools not part of training the network (thesis 1.4.1): band-marking page, label sheets,
+## label transfer and the VLM benchmark. annotate_bands.py, crops.py and vlm_cache.py stay,
+## because the training code and the tests import them.
+training/annotator/
+training/label_sheet.py
+training/transfer_labels.py
+training/bench_prompt.py
+training/bench/
+
+## Training caches and logs (only the latest results are kept)
 training/runs/stage1_cache/
+training/runs/*_log.txt
+training/runs/*_ctc.*
+training/runs/*gemini-3.5-flash*
+training/runs/gru_candidate.json
+
+## Flutter platforms not used in the thesis (built and tested on Android only)
+frontend/linux/
+frontend/macos/
+frontend/windows/
+frontend/web/
+
 node_modules/
