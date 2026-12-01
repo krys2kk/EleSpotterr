@@ -79,9 +79,11 @@ training/profiles/
 testing/out/
 testing/cache/
 
-## Tools not part of training the network (thesis 1.4.1): band-marking page, label sheets,
-## label transfer and the VLM benchmark. annotate_bands.py, crops.py and vlm_cache.py stay,
-## because the training code and the tests import them.
+## Scripts not part of training or evaluating the network: VLM queries, cropping, band marking,
+## label sheets, label transfer, VLM benchmark (only what feeds, trains and evaluates the NN stays)
+training/vlm_cache.py
+training/crops.py
+training/annotate_bands.py
 training/annotator/
 training/label_sheet.py
 training/transfer_labels.py
