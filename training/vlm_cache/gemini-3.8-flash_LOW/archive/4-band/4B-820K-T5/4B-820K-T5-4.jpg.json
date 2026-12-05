@@ -1,0 +1,34 @@
+{
+ "image": "4-band/4B-820K-T5/4B-820K-T5-4.jpg",
+ "sha1": "1e091f131198c5f78c0701702d09743faad01a38",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|820000|THT|439 246 786 620|610 550 250 715",
+ "latency_s": 10.402,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 755
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "820000",
+   "technology": "THT",
+   "box": [
+    562,
+    177,
+    1006,
+    446
+   ],
+   "axis": null
+  }
+ ]
+}

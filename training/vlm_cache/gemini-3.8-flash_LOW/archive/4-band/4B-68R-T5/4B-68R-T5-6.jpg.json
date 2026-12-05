@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-68R-T5/4B-68R-T5-6.jpg",
+ "sha1": "ff328c67a305c32505ce8c4ea8b593d67776c23d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|68|THT|271 377 651 624|640 488 280 527",
+ "latency_s": 8.346,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 411
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "68",
+   "technology": "THT",
+   "box": [
+    347,
+    271,
+    833,
+    449
+   ],
+   "axis": [
+    [
+     819,
+     351
+    ],
+    [
+     358,
+     379
+    ]
+   ]
+  }
+ ]
+}

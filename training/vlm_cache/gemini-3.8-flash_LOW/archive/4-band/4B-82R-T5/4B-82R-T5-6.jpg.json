@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-82R-T5/4B-82R-T5-6.jpg",
+ "sha1": "6b623a17eff8ec6369e3a6da4ef9fe69bfe43317",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|82|THT|182 106 479 622|435 186 242 575",
+ "latency_s": 7.324,
+ "usage": {
+  "input": 1338,
+  "output": 39,
+  "thinking": 590
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "82",
+   "technology": "THT",
+   "box": [
+    233,
+    76,
+    613,
+    448
+   ],
+   "axis": [
+    [
+     557,
+     134
+    ],
+    [
+     310,
+     414
+    ]
+   ]
+  }
+ ]
+}

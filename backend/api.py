@@ -4,7 +4,7 @@ import logging
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
-from backend.pipeline import identify_components
+from backend.pipeline import VlmUnavailable, gemini_status, identify_components
 from backend.schemas import IdResponse
 from backend.utils import validate_image
 
@@ -19,8 +19,13 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    """Health check."""
-    return {"status": "ok"}
+    """
+    The server is up (any 200 answer), plus whether Gemini is reachable: a metadata check of each
+    model, cached for a minute (pipeline.gemini_status), so no image and no tokens are spent.
+    """
+    models = gemini_status()
+    return {"status": "ok",
+            "gemini": {"available": any(v == "ok" for v in models.values()), "models": models}}
 
 @app.post("/identify", response_model=list[IdResponse])
 async def identify_from_image(file: UploadFile = File(...)):
@@ -36,6 +41,9 @@ async def identify_from_image(file: UploadFile = File(...)):
 
     try:
         components = identify_components(content, mime_type=mime_type)
+    except VlmUnavailable as e:  # every model failed: a service problem, not a bad request
+        log.error("vision model unavailable for %s: %s", file.filename, e)
+        raise HTTPException(status_code=503, detail=f"Vision model unavailable: {e!s}")
     except Exception as e:
         log.exception("identify failed for %s", file.filename)
         raise HTTPException(status_code=500, detail=f"AI processing failed: {e!s}")

@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-22R-T5/4B-22R-T5-6.jpg",
+ "sha1": "0845571ee1112589fee481cf3c02678b35bda398",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|22|THT|263 565 702 820|668 684 293 715",
+ "latency_s": 7.18,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 637
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "22",
+   "technology": "THT",
+   "box": [
+    337,
+    407,
+    899,
+    590
+   ],
+   "axis": [
+    [
+     855,
+     492
+    ],
+    [
+     375,
+     515
+    ]
+   ]
+  }
+ ]
+}

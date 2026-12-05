@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-47K-T1/5B-47K-T1-7.jpg",
+ "sha1": "61f57404b5aa0d76070f601d1638007ed479140c",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|5600|THT|323|418|677|756|326|691|663|505\n",
+ "latency_s": 11.391,
+ "usage": {
+  "input": 1338,
+  "output": 43,
+  "thinking": 1062
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "5600",
+   "technology": "THT",
+   "box": [
+    413,
+    301,
+    867,
+    544
+   ],
+   "axis": [
+    [
+     417,
+     498
+    ],
+    [
+     849,
+     364
+    ]
+   ]
+  }
+ ]
+}

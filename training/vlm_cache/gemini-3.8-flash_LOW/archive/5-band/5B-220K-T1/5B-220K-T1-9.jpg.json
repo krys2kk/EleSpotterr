@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-220K-T1/5B-220K-T1-9.jpg",
+ "sha1": "45d1533091bb9faa208337709d741c2b47ccb796",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|220000|THT|379 335 709 555|384 438 704 451",
+ "latency_s": 11.536,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 954
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "220000",
+   "technology": "THT",
+   "box": [
+    485,
+    241,
+    908,
+    400
+   ],
+   "axis": [
+    [
+     492,
+     315
+    ],
+    [
+     901,
+     325
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-390K-T1/5B-390K-T1-7.jpg",
+ "sha1": "88aa9db1345a3e11199dcfe5266e9c2fbde51a53",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|12|THT|323 273 568 750|355 352 531 690",
+ "latency_s": 19.819,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1962
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "12",
+   "technology": "THT",
+   "box": [
+    413,
+    197,
+    727,
+    540
+   ],
+   "axis": [
+    [
+     454,
+     253
+    ],
+    [
+     680,
+     497
+    ]
+   ]
+  }
+ ]
+}

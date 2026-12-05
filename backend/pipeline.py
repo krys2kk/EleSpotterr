@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
+import time
 
 import numpy as np
 from dotenv import load_dotenv
@@ -14,7 +16,7 @@ from dotenv import load_dotenv
 from backend import vlm
 from backend.bands.reader import read
 from backend.schemas import IdResponse
-from backend.utils import load_image_from_bytes
+from backend.utils import format_value, load_image_from_bytes
 
 load_dotenv()
 
@@ -33,18 +35,60 @@ def _get_client():
     return _client
 
 
+class VlmUnavailable(RuntimeError):
+    """No configured vision model answered (network, key, overload or timeout)."""
+
+
+STATUS_MAX_AGE_S = 60.0
+FAILED_STATUS_MAX_AGE_S = 10.0  # a network blip must not lock a model out for a whole minute
+_status: dict[str, str] = {}
+_status_time = 0.0
+_status_lock = threading.Lock()
+
+
+def gemini_status(max_age_s: float = STATUS_MAX_AGE_S) -> dict[str, str]:
+    """
+    {model: "ok" | reason} for every model in FALLBACK_CONFIGS, from vlm.check_model (metadata only,
+    no generation). Cached for max_age_s, so /health and /identify do not ask Google every time.
+    """
+    global _status, _status_time
+    with _status_lock:
+        all_ok = all(v == "ok" for v in _status.values())
+        if _status and time.monotonic() - _status_time < (max_age_s if all_ok else FAILED_STATUS_MAX_AGE_S):
+            return dict(_status)
+        status = {}
+        for config in vlm.FALLBACK_CONFIGS:
+            try:
+                vlm.check_model(_get_client(), config.model)
+                status[config.model] = "ok"
+            except Exception as exc:  # no network, bad/missing key, unknown model
+                status[config.model] = f"{type(exc).__name__}: {exc}"[:200]
+                log.warning("Gemini check %s failed: %s", config.model, status[config.model])
+        _status, _status_time = status, time.monotonic()
+        return dict(status)
+
+
 def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
-    """Fallback model + error logging (Avila, Ahmad, Architektura systemów AI, pp. 32-33)."""
-    error = None
+    """
+    Fallback model + error logging (Avila, Ahmad, Architektura systemów AI, pp. 32-33). A model the
+    recent check found unreachable is skipped; each request has its own timeout (VlmConfig.timeout_s),
+    so a hung connection moves on to the next model.
+    """
+    status = gemini_status()
+    errors = []
     for config in vlm.FALLBACK_CONFIGS:
+        if status.get(config.model, "ok") != "ok":
+            errors.append(f"{config.model}: unreachable ({status[config.model]})")
+            log.warning("skipping %s: %s", config.model, status[config.model])
+            continue
         try:
             response = vlm.query(_get_client(), image_bytes, mime_type, config)
             log.info("%s: %.1f s, tokens %s", config.model, response.latency_s, response.usage)
             return response
-        except Exception as exc:  # model down/overloaded: next config
+        except Exception as exc:  # overloaded / timeout / network: next config
             log.warning("%s failed: %r", config.model, exc)
-            error = exc
-    raise error
+            errors.append(f"{config.model}: {type(exc).__name__}")
+    raise VlmUnavailable("; ".join(errors))
 
 
 def _rect(box: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
@@ -54,7 +98,7 @@ def _rect(box: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
 
 
 def _to_response(d: vlm.Detection, image_rgb: np.ndarray) -> IdResponse:
-    component = IdResponse(type=d.type, value=d.value, technology=d.technology,
+    component = IdResponse(type=d.type, value=format_value(d.value), technology=d.technology,
                            location=_rect(d.box), axis=d.axis)
     if not d.is_banded_resistor:
         return component

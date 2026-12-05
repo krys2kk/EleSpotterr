@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-18R-T5/4B-18R-T5-5.jpg",
+ "sha1": "1817a2c57c989e71300a483099d09fb281204316",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|18|THT|280 180 635 650|335 545 580 290",
+ "latency_s": 12.484,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1140
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "18",
+   "technology": "THT",
+   "box": [
+    358,
+    130,
+    813,
+    468
+   ],
+   "axis": [
+    [
+     429,
+     392
+    ],
+    [
+     742,
+     209
+    ]
+   ]
+  }
+ ]
+}

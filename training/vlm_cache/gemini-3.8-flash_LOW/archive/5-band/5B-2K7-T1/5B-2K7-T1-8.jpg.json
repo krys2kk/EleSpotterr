@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-2K7-T1/5B-2K7-T1-8.jpg",
+ "sha1": "79cd8457d4eb8ac1d8e1e8927dc2f2a39d6ba3f3",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1600|THT|407 167 750 491|719 444 429 237",
+ "latency_s": 20.207,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1963
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1600",
+   "technology": "THT",
+   "box": [
+    521,
+    120,
+    960,
+    354
+   ],
+   "axis": [
+    [
+     920,
+     320
+    ],
+    [
+     549,
+     171
+    ]
+   ]
+  }
+ ]
+}

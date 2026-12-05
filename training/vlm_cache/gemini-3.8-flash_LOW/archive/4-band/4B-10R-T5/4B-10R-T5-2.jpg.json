@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-10R-T5/4B-10R-T5-2.jpg",
+ "sha1": "b7abe1dd5302b1b16f425a98299379e0a8c8010f",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|10|THT|378 148 590 764|535 730 426 168",
+ "latency_s": 12.815,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1174
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "10",
+   "technology": "THT",
+   "box": [
+    484,
+    107,
+    755,
+    550
+   ],
+   "axis": [
+    [
+     685,
+     526
+    ],
+    [
+     545,
+     121
+    ]
+   ]
+  }
+ ]
+}

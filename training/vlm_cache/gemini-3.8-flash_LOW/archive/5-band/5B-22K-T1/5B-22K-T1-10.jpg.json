@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-22K-T1/5B-22K-T1-10.jpg",
+ "sha1": "996a409e96dce1abb7ea2f2884cc3dc9bd7cf19e",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1200|THT|292|410|658|715|300|515|650|640",
+ "latency_s": 24.291,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1962
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1200",
+   "technology": "THT",
+   "box": [
+    374,
+    295,
+    842,
+    515
+   ],
+   "axis": [
+    [
+     384,
+     371
+    ],
+    [
+     832,
+     461
+    ]
+   ]
+  }
+ ]
+}

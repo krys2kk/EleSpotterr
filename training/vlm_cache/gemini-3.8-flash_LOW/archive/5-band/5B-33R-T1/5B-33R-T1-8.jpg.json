@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-33R-T1/5B-33R-T1-8.jpg",
+ "sha1": "3258387eb016e45e1ac92637fd14a3e797846f62",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "```json\n[\n  {\"type\": \"Resistor\", \"value\": 22, \"tech\": \"THT\", \"box\": [295, 335, 698, 674], \"axis\": [655, 362, 355, 638]}\n]\n```",
+ "latency_s": 19.95,
+ "usage": {
+  "input": 1338,
+  "output": 77,
+  "thinking": 1966
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "22",
+   "technology": "THT",
+   "box": [
+    378,
+    241,
+    893,
+    485
+   ],
+   "axis": [
+    [
+     838,
+     261
+    ],
+    [
+     454,
+     459
+    ]
+   ]
+  }
+ ]
+}

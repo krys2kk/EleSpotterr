@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-6K8-T1/5B-6K8-T1-2.jpg",
+ "sha1": "adc51c956e40144d7992d9add0e6df334963e14c",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|6800|THT|367 435 727 651|367 544 727 558",
+ "latency_s": 14.014,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1232
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "6800",
+   "technology": "THT",
+   "box": [
+    470,
+    313,
+    931,
+    469
+   ],
+   "axis": [
+    [
+     470,
+     392
+    ],
+    [
+     931,
+     402
+    ]
+   ]
+  }
+ ]
+}

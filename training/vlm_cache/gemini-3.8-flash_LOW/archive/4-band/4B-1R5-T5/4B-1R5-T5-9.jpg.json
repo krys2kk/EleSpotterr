@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-1R5-T5/4B-1R5-T5-9.jpg",
+ "sha1": "a75e05cff4a54a6d610a2e8579d301c9a6ad04b9",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1.5|THT|350 435 735 770|720 545 365 720",
+ "latency_s": 11.771,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1120
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1.5",
+   "technology": "THT",
+   "box": [
+    448,
+    313,
+    941,
+    554
+   ],
+   "axis": [
+    [
+     922,
+     392
+    ],
+    [
+     467,
+     518
+    ]
+   ]
+  }
+ ]
+}

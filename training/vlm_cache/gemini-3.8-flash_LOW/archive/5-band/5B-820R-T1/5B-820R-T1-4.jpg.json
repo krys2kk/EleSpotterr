@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-820R-T1/5B-820R-T1-4.jpg",
+ "sha1": "15002da5848c47314d136c0c772328082186dab9",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|820|THT|247 329 598 656|569 618 284 399",
+ "latency_s": 22.994,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 1962
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "820",
+   "technology": "THT",
+   "box": [
+    316,
+    237,
+    765,
+    472
+   ],
+   "axis": [
+    [
+     728,
+     445
+    ],
+    [
+     364,
+     287
+    ]
+   ]
+  }
+ ]
+}

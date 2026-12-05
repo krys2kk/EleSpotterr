@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-390K-T5/4B-390K-T5-6.jpg",
+ "sha1": "14a5daf73f9f3164dfbf7dd6d41247d43422244c",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|390000|THT|276 339 655 702|625 464 300 628",
+ "latency_s": 22.258,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 1964
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "390000",
+   "technology": "THT",
+   "box": [
+    353,
+    244,
+    838,
+    505
+   ],
+   "axis": [
+    [
+     800,
+     334
+    ],
+    [
+     384,
+     452
+    ]
+   ]
+  }
+ ]
+}

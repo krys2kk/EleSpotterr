@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-470R-T1/5B-470R-T1-8.jpg",
+ "sha1": "ed09d76390d260d4c4598387ed949c1d113c7078",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|560|THT|410 470 756 693|742 581 413 597",
+ "latency_s": 8.693,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 828
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "560",
+   "technology": "THT",
+   "box": [
+    525,
+    338,
+    968,
+    499
+   ],
+   "axis": [
+    [
+     950,
+     418
+    ],
+    [
+     529,
+     430
+    ]
+   ]
+  }
+ ]
+}

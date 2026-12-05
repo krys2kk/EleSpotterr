@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-1K5-T1/5B-1K5-T1-6.jpg",
+ "sha1": "d0f1bdecf2529b4350aa044ab329f867dfe4b4ee",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "```json\nResistor|1000000|THT|378 280 720 638|445 372 654 562\n```",
+ "latency_s": 19.716,
+ "usage": {
+  "input": 1338,
+  "output": 50,
+  "thinking": 1966
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1000000",
+   "technology": "THT",
+   "box": [
+    484,
+    202,
+    922,
+    459
+   ],
+   "axis": [
+    [
+     570,
+     268
+    ],
+    [
+     837,
+     405
+    ]
+   ]
+  }
+ ]
+}

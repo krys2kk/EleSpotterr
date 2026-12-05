@@ -33,8 +33,8 @@ def test_gold_cannot_be_a_digit():
 
 
 def test_direction_follows_the_code_structure():
-    r = choose_direction(["gold", "red", "violet", "yellow"])  # profile order, read reversed
-    assert r is not None and r.reversed and r.ohms == pytest.approx(4700)
+    r = choose_direction(["gold", "red", "green", "brown"])  # profile order, read reversed
+    assert r is not None and r.reversed and r.ohms == pytest.approx(1500)
 
 
 def test_every_archive_label_decodes_with_merged_gray_silver():

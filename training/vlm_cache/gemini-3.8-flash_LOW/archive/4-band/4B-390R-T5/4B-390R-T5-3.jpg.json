@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-390R-T5/4B-390R-T5-3.jpg",
+ "sha1": "1a3e6c040ea6586f7dd976469f308ea391791f8c",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|270|THT|312 310 686 624|675 435 320 500",
+ "latency_s": 8.481,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 671
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "270",
+   "technology": "THT",
+   "box": [
+    399,
+    223,
+    878,
+    449
+   ],
+   "axis": [
+    [
+     864,
+     313
+    ],
+    [
+     410,
+     360
+    ]
+   ]
+  }
+ ]
+}

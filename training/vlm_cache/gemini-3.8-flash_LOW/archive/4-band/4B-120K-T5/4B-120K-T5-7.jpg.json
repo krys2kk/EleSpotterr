@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-120K-T5/4B-120K-T5-7.jpg",
+ "sha1": "f3de52ba3e4b348d2004f9abf33d071e8774ff1f",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|120000|THT|305 306 677 621|323 529 663 413",
+ "latency_s": 9.871,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 775
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "120000",
+   "technology": "THT",
+   "box": [
+    390,
+    220,
+    867,
+    447
+   ],
+   "axis": [
+    [
+     413,
+     381
+    ],
+    [
+     849,
+     297
+    ]
+   ]
+  }
+ ]
+}

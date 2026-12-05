@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-240R-T1/5B-240R-T1-5.jpg",
+ "sha1": "1adef22243d3ff269314460d6fdc63209e63fdf2",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|240|THT|474 95 649 760|614 95 518 760",
+ "latency_s": 13.499,
+ "usage": {
+  "input": 1338,
+  "output": 39,
+  "thinking": 1484
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "240",
+   "technology": "THT",
+   "box": [
+    607,
+    68,
+    831,
+    547
+   ],
+   "axis": [
+    [
+     786,
+     68
+    ],
+    [
+     663,
+     547
+    ]
+   ]
+  }
+ ]
+}

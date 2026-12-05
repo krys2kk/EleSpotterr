@@ -1,0 +1,34 @@
+{
+ "image": "4-band/4B-3K9-T5/4B-3K9-T5-9.jpg",
+ "sha1": "2162c56e94f952971a892506623d6615d13489fc",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|3900|THT|153 301 695 638|345 655 580 200",
+ "latency_s": 12.718,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1044
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "3900",
+   "technology": "THT",
+   "box": [
+    196,
+    217,
+    890,
+    459
+   ],
+   "axis": null
+  }
+ ]
+}

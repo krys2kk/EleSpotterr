@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-12R-T5/4B-12R-T5-3.jpg",
+ "sha1": "9ecee599d4bc29b0829bdffc0944512b8c07cb2b",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|12|THT|274 447 687 701|667 582 300 563",
+ "latency_s": 5.64,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 332
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "12",
+   "technology": "THT",
+   "box": [
+    351,
+    322,
+    879,
+    505
+   ],
+   "axis": [
+    [
+     854,
+     419
+    ],
+    [
+     384,
+     405
+    ]
+   ]
+  }
+ ]
+}

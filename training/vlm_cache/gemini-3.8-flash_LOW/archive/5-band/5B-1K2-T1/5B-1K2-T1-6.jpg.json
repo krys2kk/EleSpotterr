@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-1K2-T1/5B-1K2-T1-6.jpg",
+ "sha1": "d11bcafd76b146de3b3c22d0b9731dd5834c92ce",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1200|THT|494 366 764 821|544 769 735 417",
+ "latency_s": 18.52,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1962
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1200",
+   "technology": "THT",
+   "box": [
+    632,
+    264,
+    978,
+    591
+   ],
+   "axis": [
+    [
+     696,
+     554
+    ],
+    [
+     941,
+     300
+    ]
+   ]
+  }
+ ]
+}

@@ -4728,7 +4728,7 @@
   "background": "ozcan",
   "label": "green brown black brown brown",
   "detected": true,
-  "predicted": "green orange black brown brown",
+  "predicted": "brown brown black orange green",
   "confidence": 0.9623581171035767,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"

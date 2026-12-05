@@ -62,16 +62,24 @@ frontend/android/.kotlin/
 .DS_Store
 Thumbs.db
 
-## Datasets: not in the repository (download links in training/datasets.py)
-##   datasets/barrettotte-mikroskop/ - Kaggle "Resistors" (barrettotte)
-##   datasets/ozcan/                 - Kaggle "Resistor Dataset" (ODbL database, photos (c) the authors)
-##   training/data/                  - own photos of boards
-datasets/
+## Datasets (see README.md, section Training data)
+##   datasets/barrettotte-mikroskop/ - Kaggle "Resistors" (barrettotte, MIT): IN the repository
+##   datasets/ozcan/                 - Kaggle "Resistor Dataset" (ODbL database, photos (c) the authors): not redistributable
+##   datasets/emulator/              - own photos of boards + their labels (emulator_labels.csv): not in the repository
+##   training/data/                  - old location of the board photos
+datasets/*
+!datasets/barrettotte-mikroskop/
 training/data/
 
-## Data derived from the photos: VLM answers, labels, hand-marked band positions, crops, profiles
-training/vlm_cache/
+## Data derived from the photos: only what belongs to the barrettotte set is in the repository
+## (its VLM answers and band positions); crops and profiles are rebuilt by crops.py / profiles.py
+training/vlm_cache/*
+!training/vlm_cache/gemini-3.8-flash_LOW/
+training/vlm_cache/gemini-3.8-flash_LOW/*
+!training/vlm_cache/gemini-3.8-flash_LOW/archive/
 training/band_positions.json
+training/band_positions/*
+!training/band_positions/archive.json
 training/emulator_labels*.csv
 training/labels/
 training/crops/
@@ -79,10 +87,8 @@ training/profiles/
 testing/out/
 testing/cache/
 
-## Scripts not part of training or evaluating the network: VLM queries, cropping, band marking,
-## label sheets, label transfer, VLM benchmark (only what feeds, trains and evaluates the NN stays)
-training/vlm_cache.py
-training/crops.py
+## Tools not needed to train or run the network: band marking, label sheets, label transfer, VLM benchmark
+## (vlm_cache.py and crops.py stay: training reads the cached VLM answers and the crops through them)
 training/annotate_bands.py
 training/annotator/
 training/label_sheet.py

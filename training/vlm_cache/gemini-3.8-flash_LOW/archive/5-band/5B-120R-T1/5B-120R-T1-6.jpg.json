@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-120R-T1/5B-120R-T1-6.jpg",
+ "sha1": "04feed7d1c5a59bd7d873a3c3bd5bcb2aec3e872",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|10000|THT|308 244 656 605|348 534 606 317",
+ "latency_s": 19.884,
+ "usage": {
+  "input": 1338,
+  "output": 43,
+  "thinking": 1964
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    394,
+    176,
+    840,
+    436
+   ],
+   "axis": [
+    [
+     445,
+     384
+    ],
+    [
+     776,
+     228
+    ]
+   ]
+  }
+ ]
+}

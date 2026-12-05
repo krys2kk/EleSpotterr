@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-3K-T1/5B-3K-T1-3.jpg",
+ "sha1": "2b884ff309e8549cccdd3efd8097b0f55bd68fae",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|2000|THT|436 122 563 806|503 145 500 798",
+ "latency_s": 12.175,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1058
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "2000",
+   "technology": "THT",
+   "box": [
+    558,
+    88,
+    721,
+    580
+   ],
+   "axis": [
+    [
+     644,
+     104
+    ],
+    [
+     640,
+     575
+    ]
+   ]
+  }
+ ]
+}

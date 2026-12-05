@@ -2363,7 +2363,7 @@
   "background": "printed page",
   "label": "white brown black brown brown",
   "detected": true,
-  "predicted": "gray brown black brown brown",
+  "predicted": "brown brown black brown silver",
   "confidence": 0.8183594346046448,
   "warnings": [],
   "net_ok": false,

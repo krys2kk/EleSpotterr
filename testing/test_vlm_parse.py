@@ -6,7 +6,7 @@ from backend.vlm import parse  # noqa: E402
 
 
 def test_line_format():
-    (d,) = parse("Resistor|4700|THT|120 340 260 395|125 368 255 366", 1000, 1000)
+    (d,) = parse("Resistor|1500|THT|120 340 260 395|125 368 255 366", 1000, 1000)
     assert d.box == (120, 340, 260, 395) and d.axis == ((125, 368), (255, 366)) and d.is_banded_resistor
 
 

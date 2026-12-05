@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-18R-T5/4B-18R-T5-10.jpg",
+ "sha1": "d9641c07fe60112c60fc758d16914c23c995ddd5",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|10|THT|486 214 703 856|655 280 533 806",
+ "latency_s": 6.689,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 494
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "10",
+   "technology": "THT",
+   "box": [
+    622,
+    154,
+    900,
+    616
+   ],
+   "axis": [
+    [
+     838,
+     202
+    ],
+    [
+     682,
+     580
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-390K-T1/5B-390K-T1-8.jpg",
+ "sha1": "769981e1c2d52570d13501adaa639c2337999d5d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|18000|THT|481 226 601 835|539 280 541 785",
+ "latency_s": 11.448,
+ "usage": {
+  "input": 1338,
+  "output": 43,
+  "thinking": 991
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "18000",
+   "technology": "THT",
+   "box": [
+    616,
+    163,
+    769,
+    601
+   ],
+   "axis": [
+    [
+     690,
+     202
+    ],
+    [
+     692,
+     565
+    ]
+   ]
+  }
+ ]
+}

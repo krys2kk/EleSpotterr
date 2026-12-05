@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-150R-T1/5B-150R-T1-9.jpg",
+ "sha1": "3e1e7617887a2bb53afcb453ef4fd77c2cfb67f4",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|150|THT|398 304 728 581|719 391 408 532",
+ "latency_s": 15.053,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 1832
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "150",
+   "technology": "THT",
+   "box": [
+    509,
+    219,
+    932,
+    418
+   ],
+   "axis": [
+    [
+     920,
+     282
+    ],
+    [
+     522,
+     383
+    ]
+   ]
+  }
+ ]
+}

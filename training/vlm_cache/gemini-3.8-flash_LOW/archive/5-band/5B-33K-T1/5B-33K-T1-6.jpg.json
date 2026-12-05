@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-33K-T1/5B-33K-T1-6.jpg",
+ "sha1": "b28db9a02fb5a8b5683a4085fc1774c69640ad66",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1200|THT|303,454,680,700|316,564,668,585",
+ "latency_s": 9.536,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 994
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1200",
+   "technology": "THT",
+   "box": [
+    388,
+    327,
+    870,
+    504
+   ],
+   "axis": [
+    [
+     404,
+     406
+    ],
+    [
+     855,
+     421
+    ]
+   ]
+  }
+ ]
+}

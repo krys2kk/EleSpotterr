@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-39R-T5/4B-39R-T5-9.jpg",
+ "sha1": "7ea75600d5da2990f7b9b08c497e7f50d4567fa9",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|39|THT|272 227 639 650|289 305 619 577",
+ "latency_s": 8.21,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 560
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "39",
+   "technology": "THT",
+   "box": [
+    348,
+    163,
+    818,
+    468
+   ],
+   "axis": [
+    [
+     370,
+     220
+    ],
+    [
+     792,
+     415
+    ]
+   ]
+  }
+ ]
+}

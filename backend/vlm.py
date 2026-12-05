@@ -20,16 +20,16 @@ from collections.abc import Sequence
 PROMPT_VERSION = "v3-lines"
 
 # few-shot examples at the end (Pai, p. 35)
-PROMPT = """List every electronic component in the image, one line each, no other text. make sure you list them all:
+PROMPT = """List every electronic component in the image, one line each, no other text. Make sure to list them all:
 type|value|tech|box|axis
 type: Resistor, Capacitor, LED, Diode, Transistor, IC, Potentiometer, ...
-value: in base units (4700, 0.0001, 3.3); for parts without a value (IC, transistor, diode, ...) the part number printed on it (LM358, BC547, 1N4007), or the package (TO-92, DIP-8, SOT-23) if the marking is unreadable; empty only if nothing can be told
+value: in base units (1500, 0.0001, 3.3); for parts without a value (IC, transistor, diode, ...) the part number printed on it (LM358, BC547, 1N4007), or the package (TO-92, DIP-8, SOT-23) if the marking is unreadable; empty only if nothing can be told
 tech: THT or SMD
 box: x1 y1 x2 y2 around the body, leads excluded
 axis: only for THT resistors with colour bands: x1 y1 x2 y2 of the body's centre line, starting at the end the bands are read from; omit the field otherwise
 Coordinates are integers 0-1000, origin top-left.
 Example:
-Resistor|4700|THT|120 340 260 395|125 368 255 366
+Resistor|1500|THT|120 340 260 395|125 368 255 366
 Capacitor|0.0001|THT|400 300 450 380
 IC|LM358|THT|500 200 640 300
 Transistor|TO-92|THT|700 420 740 470"""
@@ -43,20 +43,35 @@ class VlmConfig:
     thinking_level: Optional[str] = "LOW"        # None = model default
     media_resolution: Optional[str] = "HIGH"       # "LOW" / "MEDIUM" / "HIGH", None = default
     prompt: str = PROMPT
+    # whole request incl. upload; a hung connection then moves on to the next model instead of blocking
+    timeout_s: float = 60.0
 
     def generate_config(self) -> types.GenerateContentConfig:
         # temperature 0 = as deterministic as possible (Pai, p. 152)
-        kwargs: dict[str, Any] = {"temperature": 0, "max_output_tokens": 65536}
+        kwargs: dict[str, Any] = {"temperature": 0, "max_output_tokens": 65536,
+                                  "http_options": types.HttpOptions(timeout=int(self.timeout_s * 1000))}
         if self.thinking_level:
             kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=getattr(types.ThinkingLevel, self.thinking_level))
         if self.media_resolution:
             kwargs["media_resolution"] = getattr(types.MediaResolution, f"MEDIA_RESOLUTION_{self.media_resolution}")
-        return types.GenerateContentConfig(temperature=0, max_output_tokens=65536, thinking_config=types.ThinkingConfig(thinking_level=getattr(types.ThinkingLevel, self.thinking_level)) if self.thinking_level else None, media_resolution=getattr(types.MediaResolution, f"MEDIA_RESOLUTION_{self.media_resolution}") if self.media_resolution else None)
+        return types.GenerateContentConfig(**kwargs)
 
 
 DEFAULT_CONFIG = VlmConfig()
-# tried in order on failure (redundancy: R. Avila, I. Ahmad, Architektura systemów AI, Helion 2026, p. 33)
-FALLBACK_CONFIGS = (DEFAULT_CONFIG, VlmConfig(model="gemini-3.5-flash", thinking_level="MINIMAL"))
+# tried in order on failure (redundancy: R. Avila, I. Ahmad, Architektura systemów AI, Helion 2026, p. 33);
+# 3.5-flash answers in ~2 s, so a shorter timeout is enough
+FALLBACK_CONFIGS = (DEFAULT_CONFIG, VlmConfig(model="gemini-3.5-flash", thinking_level="MINIMAL", timeout_s=30.0))
+CHECK_TIMEOUT_S = 5.0
+
+
+def check_model(client: genai.Client, model: str, timeout_s: float = CHECK_TIMEOUT_S) -> None:
+    """
+    Is the model reachable with this key? models.get only reads the model's metadata: no image, no
+    tokens, ~0.1-0.3 s. It catches no network, a bad key and a retired model name; it cannot tell
+    that a model is overloaded (503), which only a real request shows.
+    """
+    client.models.get(model=model, config=types.GetModelConfig(
+        http_options=types.HttpOptions(timeout=int(timeout_s * 1000))))
 
 
 @dataclass

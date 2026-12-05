@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-2M2-T1/5B-2M2-T1-2.jpg",
+ "sha1": "17700291bdc81e4163d206eb3de4a324cab94c80",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1500|THT|347 217 538 757|494 729 397 253",
+ "latency_s": 20.867,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1962
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1500",
+   "technology": "THT",
+   "box": [
+    444,
+    156,
+    689,
+    545
+   ],
+   "axis": [
+    [
+     632,
+     525
+    ],
+    [
+     508,
+     182
+    ]
+   ]
+  }
+ ]
+}

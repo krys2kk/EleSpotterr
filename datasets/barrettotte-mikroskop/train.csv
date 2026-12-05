@@ -1,0 +1,1271 @@
+image,band_count,ohms,tolerance,watts,bands
+4-band\4B-100K-T5\4B-100K-T5-1.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-10.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-2.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-3.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-4.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-5.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-6.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-7.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-8.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100K-T5\4B-100K-T5-9.jpg,4,100000.0,0.05,0.25,brown black yellow gold
+4-band\4B-100R-T5\4B-100R-T5-1.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-10.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-2.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-3.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-4.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-5.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-6.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-7.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-8.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-100R-T5\4B-100R-T5-9.jpg,4,100.0,0.05,0.25,brown black brown gold
+4-band\4B-10R-T5\4B-10R-T5-1.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-10.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-2.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-3.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-4.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-5.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-6.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-7.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-8.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-10R-T5\4B-10R-T5-9.jpg,4,10.0,0.05,0.25,brown black black gold
+4-band\4B-120K-T5\4B-120K-T5-1.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-10.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-2.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-3.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-4.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-5.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-6.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-7.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-8.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-120K-T5\4B-120K-T5-9.jpg,4,120000.0,0.05,0.25,brown red yellow gold
+4-band\4B-12K-T5\4B-12K-T5-1.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-10.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-2.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-3.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-4.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-5.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-6.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-7.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-8.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12K-T5\4B-12K-T5-9.jpg,4,12000.0,0.05,0.25,brown red orange gold
+4-band\4B-12R-T5\4B-12R-T5-1.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-10.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-2.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-3.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-4.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-5.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-6.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-7.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-8.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-12R-T5\4B-12R-T5-9.jpg,4,12.0,0.05,0.25,brown red black gold
+4-band\4B-150R-T5\4B-150R-T5-1.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-10.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-2.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-3.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-4.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-5.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-6.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-7.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-8.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-150R-T5\4B-150R-T5-9.jpg,4,150.0,0.05,0.25,brown green brown gold
+4-band\4B-15K-T5\4B-15K-T5-1.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-10.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-2.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-3.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-4.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-5.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-6.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-7.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-8.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-15K-T5\4B-15K-T5-9.jpg,4,15000.0,0.05,0.25,brown green orange gold
+4-band\4B-180K-T5\4B-180K-T5-1.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-10.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-2.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-3.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-4.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-5.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-6.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-7.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-8.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180K-T5\4B-180K-T5-9.jpg,4,180000.0,0.05,0.25,brown grey yellow gold
+4-band\4B-180R-T5\4B-180R-T5-1.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-10.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-2.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-3.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-4.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-5.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-6.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-7.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-8.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-180R-T5\4B-180R-T5-9.jpg,4,180.0,0.05,0.25,brown grey brown gold
+4-band\4B-18K-T5\4B-18K-T5-1.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-10.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-2.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-3.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-4.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-5.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-6.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-7.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-8.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18K-T5\4B-18K-T5-9.jpg,4,18000.0,0.05,0.25,brown grey orange gold
+4-band\4B-18R-T5\4B-18R-T5-1.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-10.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-2.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-3.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-4.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-5.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-6.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-7.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-8.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-18R-T5\4B-18R-T5-9.jpg,4,18.0,0.05,0.25,brown grey black gold
+4-band\4B-1K-T5\4B-1K-T5-1.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-10.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-2.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-3.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-4.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-5.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-6.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-7.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-8.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K-T5\4B-1K-T5-9.jpg,4,1000.0,0.05,0.25,brown black red gold
+4-band\4B-1K2-T5\4B-1K2-T5-1.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-10.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-2.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-3.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-4.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-5.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-6.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-7.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-8.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K2-T5\4B-1K2-T5-9.jpg,4,1200.0,0.05,0.25,brown red red gold
+4-band\4B-1K5-T5\4B-1K5-T5-1.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-10.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-2.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-3.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-4.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-5.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-6.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-7.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-8.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K5-T5\4B-1K5-T5-9.jpg,4,1500.0,0.05,0.25,brown green red gold
+4-band\4B-1K8-T5\4B-1K8-T5-1.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-10.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-2.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-3.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-4.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-5.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-6.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-7.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-8.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1K8-T5\4B-1K8-T5-9.jpg,4,1800.0,0.05,0.25,brown grey red gold
+4-band\4B-1M-T5\4B-1M-T5-1.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-10.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-2.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-3.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-4.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-5.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-6.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-7.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-8.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1M-T5\4B-1M-T5-9.jpg,4,1000000.0,0.05,0.25,brown black green gold
+4-band\4B-1R-T5\4B-1R-T5-1.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-10.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-2.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-3.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-4.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-5.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-6.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-7.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-8.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R-T5\4B-1R-T5-9.jpg,4,1.0,0.05,0.25,black brown black gold
+4-band\4B-1R2-T5\4B-1R2-T5-1.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-10.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-2.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-3.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-4.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-5.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-6.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-7.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-8.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R2-T5\4B-1R2-T5-9.jpg,4,1.2,0.05,0.25,brown red gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-1.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-10.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-2.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-3.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-4.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-5.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-6.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-7.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-8.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R5-T5\4B-1R5-T5-9.jpg,4,1.5,0.05,0.25,brown green gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-1.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-10.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-2.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-3.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-4.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-5.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-6.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-7.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-8.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-1R8-T5\4B-1R8-T5-9.jpg,4,1.8,0.05,0.25,brown grey gold gold
+4-band\4B-220K-T5\4B-220K-T5-1.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-10.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-2.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-3.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-4.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-5.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-6.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-7.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-8.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220K-T5\4B-220K-T5-9.jpg,4,220000.0,0.05,0.25,red red yellow gold
+4-band\4B-220R-T5\4B-220R-T5-1.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-10.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-2.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-3.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-4.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-5.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-6.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-7.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-8.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-220R-T5\4B-220R-T5-9.jpg,4,220.0,0.05,0.25,red red brown gold
+4-band\4B-22K-T5\4B-22K-T5-1.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-10.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-2.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-3.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-4.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-5.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-6.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-7.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-8.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22K-T5\4B-22K-T5-9.jpg,4,22000.0,0.05,0.25,red red orange gold
+4-band\4B-22R-T5\4B-22R-T5-1.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-10.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-2.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-3.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-4.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-5.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-6.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-7.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-8.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-22R-T5\4B-22R-T5-9.jpg,4,22.0,0.05,0.25,red red black gold
+4-band\4B-23R-T5\4B-23R-T5-1.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-10.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-2.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-3.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-4.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-5.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-6.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-7.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-8.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-23R-T5\4B-23R-T5-9.jpg,4,23.0,0.05,0.25,red orange black gold
+4-band\4B-270K-T5\4B-270K-T5-1.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-10.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-2.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-3.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-4.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-5.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-6.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-7.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-8.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270K-T5\4B-270K-T5-9.jpg,4,270000.0,0.05,0.25,red violet yellow gold
+4-band\4B-270R-T5\4B-270R-T5-1.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-10.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-2.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-3.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-4.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-5.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-6.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-7.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-8.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-270R-T5\4B-270R-T5-9.jpg,4,270.0,0.05,0.25,red violet brown gold
+4-band\4B-27K-T5\4B-27K-T5-1.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-10.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-2.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-3.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-4.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-5.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-6.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-7.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-8.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27K-T5\4B-27K-T5-9.jpg,4,27000.0,0.05,0.25,red violet orange gold
+4-band\4B-27R-T5\4B-27R-T5-1.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-10.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-2.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-3.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-4.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-5.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-6.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-7.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-8.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-27R-T5\4B-27R-T5-9.jpg,4,27.0,0.05,0.25,red violet black gold
+4-band\4B-2K2-T5\4B-2K2-T5-1.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-10.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-2.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-3.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-4.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-5.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-6.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-7.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-8.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K2-T5\4B-2K2-T5-9.jpg,4,2200.0,0.05,0.25,red red red gold
+4-band\4B-2K7-T5\4B-2K7-T5-1.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-10.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-2.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-3.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-4.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-5.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-6.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-7.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-8.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2K7-T5\4B-2K7-T5-9.jpg,4,2700.0,0.05,0.25,red violet red gold
+4-band\4B-2M2-T5\4B-2M2-T5-1.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-10.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-2.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-3.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-4.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-5.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-6.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-7.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-8.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2M2-T5\4B-2M2-T5-9.jpg,4,2200000.0,0.05,0.25,red red green gold
+4-band\4B-2R2-T5\4B-2R2-T5-1.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-10.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-2.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-3.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-4.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-5.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-6.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-7.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-8.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R2-T5\4B-2R2-T5-9.jpg,4,2.2,0.05,0.25,red red gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-1.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-10.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-2.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-3.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-4.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-5.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-6.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-7.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-8.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-2R7-T5\4B-2R7-T5-9.jpg,4,2.7,0.05,0.25,red violet gold gold
+4-band\4B-330K-T5\4B-330K-T5-1.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-10.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-2.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-3.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-4.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-5.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-6.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-7.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-8.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330K-T5\4B-330K-T5-9.jpg,4,330000.0,0.05,0.25,orange orange yellow gold
+4-band\4B-330R-T5\4B-330R-T5-1.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-10.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-2.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-3.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-4.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-5.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-6.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-7.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-8.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-330R-T5\4B-330R-T5-9.jpg,4,330.0,0.05,0.25,orange orange brown gold
+4-band\4B-33K-T5\4B-33K-T5-1.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-10.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-2.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-3.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-4.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-5.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-6.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-7.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-8.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33K-T5\4B-33K-T5-9.jpg,4,33000.0,0.05,0.25,orange orange orange gold
+4-band\4B-33R-T5\4B-33R-T5-1.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-10.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-2.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-3.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-4.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-5.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-6.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-7.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-8.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-33R-T5\4B-33R-T5-9.jpg,4,33.0,0.05,0.25,orange orange black gold
+4-band\4B-390K-T5\4B-390K-T5-1.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-10.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-2.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-3.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-4.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-5.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-6.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-7.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-8.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390K-T5\4B-390K-T5-9.jpg,4,390000.0,0.05,0.25,orange white yellow gold
+4-band\4B-390R-T5\4B-390R-T5-1.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-10.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-2.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-3.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-4.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-5.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-6.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-7.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-8.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-390R-T5\4B-390R-T5-9.jpg,4,390.0,0.05,0.25,orange white brown gold
+4-band\4B-39R-T5\4B-39R-T5-1.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-10.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-2.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-3.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-4.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-5.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-6.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-7.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-8.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-39R-T5\4B-39R-T5-9.jpg,4,39.0,0.05,0.25,orange white black gold
+4-band\4B-3K3-T5\4B-3K3-T5-1.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-10.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-2.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-3.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-4.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-5.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-6.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-7.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-8.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K3-T5\4B-3K3-T5-9.jpg,4,3300.0,0.05,0.25,orange orange red gold
+4-band\4B-3K9-T5\4B-3K9-T5-1.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-10.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-2.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-3.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-4.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-5.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-6.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-7.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-8.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3K9-T5\4B-3K9-T5-9.jpg,4,3900.0,0.05,0.25,orange white red gold
+4-band\4B-3R3-T5\4B-3R3-T5-1.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-10.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-2.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-3.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-4.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-5.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-6.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-7.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-8.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R3-T5\4B-3R3-T5-9.jpg,4,3.3,0.05,0.25,orange orange gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-1.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-10.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-2.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-3.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-4.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-5.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-6.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-7.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-8.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-3R9-T5\4B-3R9-T5-9.jpg,4,3.9,0.05,0.25,orange white gold gold
+4-band\4B-470K-T5\4B-470K-T5-1.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-10.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-2.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-3.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-4.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-5.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-6.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-7.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-8.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-470K-T5\4B-470K-T5-9.jpg,4,470000.0,0.05,0.25,yellow violet yellow gold
+4-band\4B-47K-T5\4B-47K-T5-1.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-10.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-2.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-3.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-4.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-5.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-6.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-7.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-8.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47K-T5\4B-47K-T5-9.jpg,4,47000.0,0.05,0.25,yellow violet orange gold
+4-band\4B-47R-T5\4B-47R-T5-1.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-10.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-2.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-3.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-4.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-5.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-6.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-7.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-8.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-47R-T5\4B-47R-T5-9.jpg,4,47.0,0.05,0.25,yellow violet black gold
+4-band\4B-4K7-T5\4B-4K7-T5-1.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-10.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-2.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-3.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-4.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-5.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-6.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-7.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-8.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4K7-T5\4B-4K7-T5-9.jpg,4,4700.0,0.05,0.25,yellow violet red gold
+4-band\4B-4R3-T5\4B-4R3-T5-1.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-10.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-2.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-3.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-4.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-5.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-6.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-7.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-8.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R3-T5\4B-4R3-T5-9.jpg,4,4.3,0.05,0.25,yellow orange gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-1.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-10.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-2.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-3.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-4.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-5.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-6.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-7.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-8.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-4R7-T5\4B-4R7-T5-9.jpg,4,4.7,0.05,0.25,yellow violet gold gold
+4-band\4B-560K-T5\4B-560K-T5-1.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-10.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-2.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-3.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-4.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-5.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-6.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-7.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-8.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560K-T5\4B-560K-T5-9.jpg,4,560000.0,0.05,0.25,green blue yellow gold
+4-band\4B-560R-T5\4B-560R-T5-1.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-10.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-2.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-3.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-4.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-5.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-6.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-7.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-8.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-560R-T5\4B-560R-T5-9.jpg,4,560.0,0.05,0.25,green blue brown gold
+4-band\4B-56K-T5\4B-56K-T5-1.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-10.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-2.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-3.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-4.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-5.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-6.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-7.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-8.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-56K-T5\4B-56K-T5-9.jpg,4,56000.0,0.05,0.25,green blue orange gold
+4-band\4B-5K6-T5\4B-5K6-T5-1.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-10.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-2.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-3.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-4.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-5.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-6.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-7.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-8.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5K6-T5\4B-5K6-T5-9.jpg,4,5600.0,0.05,0.25,green blue red gold
+4-band\4B-5R1-T5\4B-5R1-T5-1.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-10.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-2.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-3.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-4.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-5.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-6.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-7.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-8.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R1-T5\4B-5R1-T5-9.jpg,4,5.1,0.05,0.25,green brown gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-1.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-10.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-2.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-3.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-4.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-5.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-6.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-7.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-8.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-5R6-T5\4B-5R6-T5-9.jpg,4,5.6,0.05,0.25,green blue gold gold
+4-band\4B-680K-T5\4B-680K-T5-1.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-10.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-2.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-3.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-4.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-5.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-6.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-7.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-8.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680K-T5\4B-680K-T5-9.jpg,4,680000.0,0.05,0.25,blue grey yellow gold
+4-band\4B-680R-T5\4B-680R-T5-1.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-10.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-2.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-3.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-4.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-5.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-6.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-7.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-8.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-680R-T5\4B-680R-T5-9.jpg,4,680.0,0.05,0.25,blue grey brown gold
+4-band\4B-68K-T5\4B-68K-T5-1.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-10.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-2.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-3.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-4.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-5.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-6.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-7.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-8.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68K-T5\4B-68K-T5-9.jpg,4,68000.0,0.05,0.25,blue grey orange gold
+4-band\4B-68R-T5\4B-68R-T5-1.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-10.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-2.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-3.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-4.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-5.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-6.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-7.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-8.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-68R-T5\4B-68R-T5-9.jpg,4,68.0,0.05,0.25,blue grey black gold
+4-band\4B-820K-T5\4B-820K-T5-1.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-10.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-2.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-3.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-4.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-5.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-6.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-7.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-8.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820K-T5\4B-820K-T5-9.jpg,4,820000.0,0.05,0.25,grey red yellow gold
+4-band\4B-820R-T5\4B-820R-T5-1.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-10.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-2.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-3.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-4.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-5.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-6.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-7.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-8.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-820R-T5\4B-820R-T5-9.jpg,4,820.0,0.05,0.25,grey red brown gold
+4-band\4B-82R-T5\4B-82R-T5-1.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-10.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-2.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-3.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-4.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-5.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-6.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-7.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-8.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-82R-T5\4B-82R-T5-9.jpg,4,82.0,0.05,0.25,grey red black gold
+4-band\4B-8K2-T5\4B-8K2-T5-1.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-10.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-2.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-3.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-4.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-5.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-6.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-7.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-8.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8K2-T5\4B-8K2-T5-9.jpg,4,8200.0,0.05,0.25,grey red red gold
+4-band\4B-8R2-T5\4B-8R2-T5-1.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-10.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-2.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-3.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-4.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-5.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-6.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-7.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-8.jpg,4,8.2,0.05,0.25,grey red gold gold
+4-band\4B-8R2-T5\4B-8R2-T5-9.jpg,4,8.2,0.05,0.25,grey red gold gold
+5-band\5B-100K-T1\5B-100K-T1-1.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-10.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-2.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-3.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-4.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-5.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-6.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-7.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-8.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100K-T1\5B-100K-T1-9.jpg,5,100000.0,0.01,0.25,brown black black orange brown
+5-band\5B-100R-T1\5B-100R-T1-1.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-10.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-2.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-3.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-4.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-5.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-6.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-7.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-8.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-100R-T1\5B-100R-T1-9.jpg,5,100.0,0.01,0.25,brown black black black brown
+5-band\5B-10K-T1\5B-10K-T1-1.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-10.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-2.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-3.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-4.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-5.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-6.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-7.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-8.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10K-T1\5B-10K-T1-9.jpg,5,10000.0,0.01,0.25,brown black black red brown
+5-band\5B-10R-T1\5B-10R-T1-1.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-10.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-2.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-3.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-4.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-5.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-6.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-7.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-8.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-10R-T1\5B-10R-T1-9.jpg,5,10.0,0.01,0.25,brown black black gold brown
+5-band\5B-120R-T1\5B-120R-T1-1.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-10.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-2.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-3.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-4.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-5.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-6.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-7.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-8.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-120R-T1\5B-120R-T1-9.jpg,5,120.0,0.01,0.25,brown red black black brown
+5-band\5B-150K-T1\5B-150K-T1-1.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-10.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-2.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-3.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-4.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-5.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-6.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-7.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-8.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150K-T1\5B-150K-T1-9.jpg,5,150000.0,0.01,0.25,brown green black orange brown
+5-band\5B-150R-T1\5B-150R-T1-1.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-10.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-2.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-3.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-4.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-5.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-6.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-7.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-8.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-150R-T1\5B-150R-T1-9.jpg,5,150.0,0.01,0.25,brown green black black brown
+5-band\5B-15K-T1\5B-15K-T1-1.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-10.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-2.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-3.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-4.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-5.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-6.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-7.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-8.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-15K-T1\5B-15K-T1-9.jpg,5,15000.0,0.01,0.25,brown green black red brown
+5-band\5B-1K-T1\5B-1K-T1-1.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-10.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-2.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-3.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-4.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-5.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-6.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-7.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-8.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K-T1\5B-1K-T1-9.jpg,5,1000.0,0.01,0.25,brown black black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-1.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-10.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-2.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-3.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-4.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-5.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-6.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-7.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-8.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K2-T1\5B-1K2-T1-9.jpg,5,1200.0,0.01,0.25,brown red black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-1.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-10.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-2.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-3.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-4.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-5.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-6.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-7.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-8.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1K5-T1\5B-1K5-T1-9.jpg,5,1500.0,0.01,0.25,brown green black brown brown
+5-band\5B-1M-T1\5B-1M-T1-1.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-10.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-2.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-3.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-4.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-5.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-6.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-7.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-8.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1M-T1\5B-1M-T1-9.jpg,5,1000000.0,0.01,0.25,brown black black yellow brown
+5-band\5B-1R-T1\5B-1R-T1-1.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-10.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-2.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-3.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-4.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-5.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-6.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-7.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-8.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R-T1\5B-1R-T1-9.jpg,5,1.0,0.01,0.25,brown black black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-1.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-10.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-2.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-3.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-4.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-5.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-6.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-7.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-8.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-1R5-T1\5B-1R5-T1-9.jpg,5,1.5,0.01,0.25,brown green black silver brown
+5-band\5B-200K-T1\5B-200K-T1-1.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-10.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-2.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-3.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-4.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-5.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-6.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-7.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-8.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200K-T1\5B-200K-T1-9.jpg,5,200000.0,0.01,0.25,red black black orange brown
+5-band\5B-200R-T1\5B-200R-T1-1.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-10.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-2.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-3.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-4.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-5.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-6.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-7.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-8.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-200R-T1\5B-200R-T1-9.jpg,5,200.0,0.01,0.25,red black black black brown
+5-band\5B-20K-T1\5B-20K-T1-1.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-10.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-2.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-3.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-4.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-5.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-6.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-7.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-8.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20K-T1\5B-20K-T1-9.jpg,5,20000.0,0.01,0.25,red black black red brown
+5-band\5B-20R-T1\5B-20R-T1-1.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-10.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-2.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-3.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-4.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-5.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-6.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-7.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-8.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-20R-T1\5B-20R-T1-9.jpg,5,20.0,0.01,0.25,red black black gold brown
+5-band\5B-220K-T1\5B-220K-T1-1.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-10.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-2.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-3.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-4.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-5.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-6.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-7.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-8.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220K-T1\5B-220K-T1-9.jpg,5,220000.0,0.01,0.25,red red black orange brown
+5-band\5B-220R-T1\5B-220R-T1-1.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-10.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-2.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-3.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-4.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-5.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-6.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-7.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-8.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-220R-T1\5B-220R-T1-9.jpg,5,220.0,0.01,0.25,red red black black brown
+5-band\5B-22K-T1\5B-22K-T1-1.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-10.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-2.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-3.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-4.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-5.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-6.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-7.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-8.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22K-T1\5B-22K-T1-9.jpg,5,22000.0,0.01,0.25,red red black red brown
+5-band\5B-22R-T1\5B-22R-T1-1.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-10.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-2.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-3.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-4.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-5.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-6.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-7.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-8.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-22R-T1\5B-22R-T1-9.jpg,5,22.0,0.01,0.25,red red black gold brown
+5-band\5B-240R-T1\5B-240R-T1-1.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-10.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-2.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-3.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-4.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-5.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-6.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-7.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-8.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-240R-T1\5B-240R-T1-9.jpg,5,240.0,0.01,0.25,red yellow black black brown
+5-band\5B-270R-T1\5B-270R-T1-1.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-10.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-2.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-3.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-4.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-5.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-6.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-7.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-8.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-270R-T1\5B-270R-T1-9.jpg,5,270.0,0.01,0.25,red violet black black brown
+5-band\5B-2K-T1\5B-2K-T1-1.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-10.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-2.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-3.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-4.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-5.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-6.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-7.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-8.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K-T1\5B-2K-T1-9.jpg,5,2000.0,0.01,0.25,red black black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-1.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-10.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-2.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-3.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-4.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-5.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-6.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-7.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-8.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K2-T1\5B-2K2-T1-9.jpg,5,2200.0,0.01,0.25,red red black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-1.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-10.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-2.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-3.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-4.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-5.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-6.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-7.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-8.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K4-T1\5B-2K4-T1-9.jpg,5,2400.0,0.01,0.25,red yellow black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-1.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-10.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-2.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-3.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-4.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-5.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-6.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-7.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-8.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2K7-T1\5B-2K7-T1-9.jpg,5,2700.0,0.01,0.25,red violet black brown brown
+5-band\5B-2M2-T1\5B-2M2-T1-1.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-10.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-2.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-3.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-4.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-5.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-6.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-7.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-8.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2M2-T1\5B-2M2-T1-9.jpg,5,2200000.0,0.01,0.25,red red black yellow brown
+5-band\5B-2R2-T1\5B-2R2-T1-1.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-10.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-2.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-3.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-4.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-5.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-6.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-7.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-8.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-2R2-T1\5B-2R2-T1-9.jpg,5,2.2,0.01,0.25,red red black silver brown
+5-band\5B-300K-T1\5B-300K-T1-1.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-10.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-2.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-3.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-4.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-5.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-6.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-7.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-8.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300K-T1\5B-300K-T1-9.jpg,5,300000.0,0.01,0.25,orange black black orange brown
+5-band\5B-300R-T1\5B-300R-T1-1.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-10.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-2.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-3.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-4.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-5.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-6.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-7.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-8.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-300R-T1\5B-300R-T1-9.jpg,5,300.0,0.01,0.25,orange black black black brown
+5-band\5B-30K-T1\5B-30K-T1-1.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-10.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-2.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-3.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-4.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-5.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-6.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-7.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-8.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-30K-T1\5B-30K-T1-9.jpg,5,30000.0,0.01,0.25,orange black black red brown
+5-band\5B-330K-T1\5B-330K-T1-1.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-10.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-2.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-3.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-4.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-5.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-6.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-7.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-8.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330K-T1\5B-330K-T1-9.jpg,5,330000.0,0.01,0.25,orange orange black orange brown
+5-band\5B-330R-T1\5B-330R-T1-1.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-10.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-2.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-3.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-4.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-5.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-6.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-7.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-8.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-330R-T1\5B-330R-T1-9.jpg,5,330.0,0.01,0.25,orange orange black black brown
+5-band\5B-33K-T1\5B-33K-T1-1.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-10.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-2.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-3.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-4.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-5.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-6.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-7.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-8.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33K-T1\5B-33K-T1-9.jpg,5,33000.0,0.01,0.25,orange orange black red brown
+5-band\5B-33R-T1\5B-33R-T1-1.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-10.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-2.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-3.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-4.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-5.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-6.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-7.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-8.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-33R-T1\5B-33R-T1-9.jpg,5,33.0,0.01,0.25,orange orange black gold brown
+5-band\5B-390K-T1\5B-390K-T1-1.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-10.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-2.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-3.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-4.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-5.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-6.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-7.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-8.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-390K-T1\5B-390K-T1-9.jpg,5,390000.0,0.01,0.25,orange white black orange brown
+5-band\5B-3K-T1\5B-3K-T1-1.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-10.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-2.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-3.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-4.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-5.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-6.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-7.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-8.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K-T1\5B-3K-T1-9.jpg,5,3000.0,0.01,0.25,orange black black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-1.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-10.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-2.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-3.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-4.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-5.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-6.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-7.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-8.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3K3-T1\5B-3K3-T1-9.jpg,5,3300.0,0.01,0.25,orange orange black brown brown
+5-band\5B-3R3-T1\5B-3R3-T1-1.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-10.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-2.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-3.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-4.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-5.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-6.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-7.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-8.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-3R3-T1\5B-3R3-T1-9.jpg,5,3.3,0.01,0.25,orange orange black silver brown
+5-band\5B-470K-T1\5B-470K-T1-1.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-10.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-2.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-3.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-4.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-5.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-6.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-7.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-8.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470K-T1\5B-470K-T1-9.jpg,5,470000.0,0.01,0.25,yellow violet black orange brown
+5-band\5B-470R-T1\5B-470R-T1-1.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-10.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-2.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-3.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-4.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-5.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-6.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-7.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-8.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-470R-T1\5B-470R-T1-9.jpg,5,470.0,0.01,0.25,yellow violet black black brown
+5-band\5B-47K-T1\5B-47K-T1-1.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-10.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-2.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-3.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-4.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-5.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-6.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-7.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-8.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47K-T1\5B-47K-T1-9.jpg,5,47000.0,0.01,0.25,yellow violet black red brown
+5-band\5B-47R-T1\5B-47R-T1-1.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-10.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-2.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-3.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-4.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-5.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-6.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-7.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-8.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-47R-T1\5B-47R-T1-9.jpg,5,47.0,0.01,0.25,yellow violet black gold brown
+5-band\5B-4K7-T1\5B-4K7-T1-1.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-10.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-2.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-3.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-4.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-5.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-6.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-7.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-8.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4K7-T1\5B-4K7-T1-9.jpg,5,4700.0,0.01,0.25,yellow violet black brown brown
+5-band\5B-4M7-T1\5B-4M7-T1-1.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-10.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-2.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-3.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-4.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-5.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-6.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-7.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-8.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4M7-T1\5B-4M7-T1-9.jpg,5,4700000.0,0.01,0.25,yellow violet black yellow brown
+5-band\5B-4R7-T1\5B-4R7-T1-1.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-10.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-2.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-3.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-4.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-5.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-6.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-7.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-8.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-4R7-T1\5B-4R7-T1-9.jpg,5,4.7,0.01,0.25,yellow violet black silver brown
+5-band\5B-510R-T1\5B-510R-T1-1.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-10.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-2.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-3.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-4.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-5.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-6.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-7.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-8.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-510R-T1\5B-510R-T1-9.jpg,5,510.0,0.01,0.25,green brown black black brown
+5-band\5B-51K-T1\5B-51K-T1-1.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-10.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-2.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-3.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-4.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-5.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-6.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-7.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-8.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51K-T1\5B-51K-T1-9.jpg,5,51000.0,0.01,0.25,green brown black red brown
+5-band\5B-51R-T1\5B-51R-T1-1.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-10.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-2.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-3.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-4.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-5.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-6.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-7.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-8.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-51R-T1\5B-51R-T1-9.jpg,5,51.0,0.01,0.25,green brown black gold brown
+5-band\5B-560R-T1\5B-560R-T1-1.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-10.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-2.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-3.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-4.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-5.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-6.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-7.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-8.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-560R-T1\5B-560R-T1-9.jpg,5,560.0,0.01,0.25,green blue black black brown
+5-band\5B-5K1-T1\5B-5K1-T1-1.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-10.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-2.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-3.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-4.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-5.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-6.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-7.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-8.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5K1-T1\5B-5K1-T1-9.jpg,5,5100.0,0.01,0.25,green brown black brown brown
+5-band\5B-5R1-T1\5B-5R1-T1-1.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-10.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-2.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-3.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-4.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-5.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-6.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-7.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-8.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-5R1-T1\5B-5R1-T1-9.jpg,5,5.1,0.01,0.25,green brown black silver brown
+5-band\5B-680K-T1\5B-680K-T1-1.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-10.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-2.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-3.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-4.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-5.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-6.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-7.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-8.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680K-T1\5B-680K-T1-9.jpg,5,680000.0,0.01,0.25,blue grey black orange brown
+5-band\5B-680R-T1\5B-680R-T1-1.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-10.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-2.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-3.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-4.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-5.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-6.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-7.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-8.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-680R-T1\5B-680R-T1-9.jpg,5,680.0,0.01,0.25,blue grey black black brown
+5-band\5B-68K-T1\5B-68K-T1-1.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-10.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-2.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-3.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-4.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-5.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-6.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-7.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-8.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-68K-T1\5B-68K-T1-9.jpg,5,68000.0,0.01,0.25,blue grey black red brown
+5-band\5B-6K8-T1\5B-6K8-T1-1.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-10.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-2.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-3.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-4.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-5.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-6.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-7.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-8.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-6K8-T1\5B-6K8-T1-9.jpg,5,6800.0,0.01,0.25,blue grey black brown brown
+5-band\5B-820R-T1\5B-820R-T1-1.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-10.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-2.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-3.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-4.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-5.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-6.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-7.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-8.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-820R-T1\5B-820R-T1-9.jpg,5,820.0,0.01,0.25,grey red black black brown
+5-band\5B-9K1-T1\5B-9K1-T1-1.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-10.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-2.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-3.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-4.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-5.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-6.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-7.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-8.jpg,5,9100.0,0.01,0.25,white brown black brown brown
+5-band\5B-9K1-T1\5B-9K1-T1-9.jpg,5,9100.0,0.01,0.25,white brown black brown brown

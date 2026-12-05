@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-47R-T5/4B-47R-T5-8.jpg",
+ "sha1": "8ab938f0d1602e3f229a8f0b760b6e62a9ca67e5",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|47|THT|443 110 593 790|536 750 504 150",
+ "latency_s": 9.035,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 746
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "47",
+   "technology": "THT",
+   "box": [
+    567,
+    79,
+    759,
+    569
+   ],
+   "axis": [
+    [
+     686,
+     540
+    ],
+    [
+     645,
+     108
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-15K-T5/4B-15K-T5-7.jpg",
+ "sha1": "19ad3cecf98b214257727c6671de70ddad6611d4",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1500|THT|330 308 718 758|375 415 688 692",
+ "latency_s": 6.075,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 454
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1500",
+   "technology": "THT",
+   "box": [
+    422,
+    222,
+    919,
+    546
+   ],
+   "axis": [
+    [
+     480,
+     299
+    ],
+    [
+     881,
+     498
+    ]
+   ]
+  }
+ ]
+}

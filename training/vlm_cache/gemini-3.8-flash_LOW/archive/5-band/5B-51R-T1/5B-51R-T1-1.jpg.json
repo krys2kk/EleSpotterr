@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-51R-T1/5B-51R-T1-1.jpg",
+ "sha1": "6128ec6c91f9eb9a8f1ce3b30940bea08255943a",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|510|THT|396 405 725 791|723 460 398 757",
+ "latency_s": 19.46,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 1963
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "510",
+   "technology": "THT",
+   "box": [
+    507,
+    292,
+    928,
+    570
+   ],
+   "axis": [
+    [
+     925,
+     331
+    ],
+    [
+     509,
+     545
+    ]
+   ]
+  }
+ ]
+}

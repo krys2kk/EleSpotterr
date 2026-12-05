@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-330R-T5/4B-330R-T5-8.jpg",
+ "sha1": "6e7f693d902529e46a990effca54d3408d28a91b",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|220|THT|275 93 647 560|606 145 315 495",
+ "latency_s": 11.826,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1096
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "220",
+   "technology": "THT",
+   "box": [
+    352,
+    67,
+    828,
+    403
+   ],
+   "axis": [
+    [
+     776,
+     104
+    ],
+    [
+     403,
+     356
+    ]
+   ]
+  }
+ ]
+}

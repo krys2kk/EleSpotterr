@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-2K7-T5/4B-2K7-T5-1.jpg",
+ "sha1": "da78d643b5b5c3812dffb38d6e407a554694c6a6",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|2700|THT|281 375 701 726|672 626 312 482",
+ "latency_s": 5.296,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 459
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "2700",
+   "technology": "THT",
+   "box": [
+    360,
+    270,
+    897,
+    523
+   ],
+   "axis": [
+    [
+     860,
+     451
+    ],
+    [
+     399,
+     347
+    ]
+   ]
+  }
+ ]
+}

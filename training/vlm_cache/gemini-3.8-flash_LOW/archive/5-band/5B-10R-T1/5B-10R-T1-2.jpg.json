@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-10R-T1/5B-10R-T1-2.jpg",
+ "sha1": "6cd272530887e1501d6b4ea7ce29635d65a48afb",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|10|THT|267 266 627 663|606 313 293 622",
+ "latency_s": 7.496,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 779
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "10",
+   "technology": "THT",
+   "box": [
+    342,
+    192,
+    803,
+    477
+   ],
+   "axis": [
+    [
+     776,
+     225
+    ],
+    [
+     375,
+     448
+    ]
+   ]
+  }
+ ]
+}

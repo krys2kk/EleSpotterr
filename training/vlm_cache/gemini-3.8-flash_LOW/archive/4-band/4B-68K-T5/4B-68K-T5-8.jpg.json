@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-68K-T5/4B-68K-T5-8.jpg",
+ "sha1": "b009b7e04cf45f22ec17f4c5350fe088fe144497",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|6800|THT|216 270 655 625|605 400 248 543",
+ "latency_s": 15.717,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1601
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "6800",
+   "technology": "THT",
+   "box": [
+    276,
+    194,
+    838,
+    450
+   ],
+   "axis": [
+    [
+     774,
+     288
+    ],
+    [
+     317,
+     391
+    ]
+   ]
+  }
+ ]
+}

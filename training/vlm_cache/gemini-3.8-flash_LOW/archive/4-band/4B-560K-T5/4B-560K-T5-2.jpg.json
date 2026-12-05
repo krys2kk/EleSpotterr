@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-560K-T5/4B-560K-T5-2.jpg",
+ "sha1": "2a13cba1764d05267b49394d723edfdd7b83e7fc",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|560000|THT|313 218 625 748|366 700 575 273",
+ "latency_s": 6.525,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 483
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "560000",
+   "technology": "THT",
+   "box": [
+    401,
+    157,
+    800,
+    539
+   ],
+   "axis": [
+    [
+     468,
+     504
+    ],
+    [
+     736,
+     197
+    ]
+   ]
+  }
+ ]
+}

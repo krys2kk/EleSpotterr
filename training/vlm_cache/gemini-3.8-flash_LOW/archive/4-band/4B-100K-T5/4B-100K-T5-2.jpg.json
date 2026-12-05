@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-100K-T5/4B-100K-T5-2.jpg",
+ "sha1": "5fde4b580e2c5716747e59b6011a2f99309de748",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|100000|THT|308 350 618 755|340 680 580 465",
+ "latency_s": 9.927,
+ "usage": {
+  "input": 1338,
+  "output": 44,
+  "thinking": 742
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "100000",
+   "technology": "THT",
+   "box": [
+    394,
+    252,
+    791,
+    544
+   ],
+   "axis": [
+    [
+     435,
+     490
+    ],
+    [
+     742,
+     335
+    ]
+   ]
+  }
+ ]
+}

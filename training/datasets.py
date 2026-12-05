@@ -6,7 +6,7 @@ https://www.kaggle.com/datasets/barrettotte/resistors. USB microscope, labels in
 Split as for the old pipeline (seed 20261012, per class 1 val / 5 train / 4 test). EXCLUDED_CLASSES
 removed after the split.
 
-training/data/emulator/: several resistors per photo, labels in training/emulator_labels.csv.
+datasets/emulator/ ("emulator"): own board photos, several resistors per photo, labels in its emulator_labels.csv.
 
 datasets/ozcan/ ("ozcan"): Kaggle "Resistor Dataset" by E. Özcan, İ. Önalan (AI & DL Lab, Karabük Univ.),
 https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. ODbL 1.0, contents © authors: not in
@@ -25,8 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATASETS = ROOT / "datasets"
 ARCHIVE = DATASETS / "barrettotte-mikroskop"
-EMULATOR = ROOT / "training" / "data" / "emulator"
-EMULATOR_LABELS = ROOT / "training" / "emulator_labels.csv"
+EMULATOR = DATASETS / "emulator"
+EMULATOR_LABELS = EMULATOR / "emulator_labels.csv"
 OZCAN = DATASETS / "ozcan"
 
 # folder -> ohms, explicit (no common pattern: "3R9K" = 3.9 k, "5K61-4W" = 5.6 k 1/4 W);
@@ -175,7 +175,7 @@ def photo_path(source: str, rel: str) -> Path:
 
 @dataclass(frozen=True)
 class EmulatorLabel:
-    photo: str                # relative to training/data/emulator/
+    photo: str                # relative to datasets/emulator/
     detection: int            # VLM detection index
     bands: tuple[str, ...]    # reading order
     group: str                # same physical board = same group (grouped cross-val)

@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-220K-T1/5B-220K-T1-2.jpg",
+ "sha1": "cd9ec8d9535a8fe5edc2469beae8b7c7e3131bf9",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1200|THT|343 281 615 706|606 669 350 318",
+ "latency_s": 17.24,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1967
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1200",
+   "technology": "THT",
+   "box": [
+    439,
+    202,
+    787,
+    508
+   ],
+   "axis": [
+    [
+     776,
+     482
+    ],
+    [
+     448,
+     229
+    ]
+   ]
+  }
+ ]
+}

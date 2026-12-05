@@ -18,6 +18,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late Animation<Offset> _topRightSlideAnimation;
   late Animation<Offset> _bottomLeftSlideAnimation;
 
+  /// ApiService errors already carry a message for the user (server down, Gemini down, timeout).
+  String _errorMessage(Object e) {
+    if (e is ApiException) return e.message;
+    if (e is SocketException) return 'Brak połączenia z siecią. Sprawdź sieć i spróbuj ponownie.';
+    return 'Nie udało się przetworzyć zdjęcia: $e';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -87,9 +94,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   } catch (e) {
                     if (!mounted) return;
                     Navigator.of(context, rootNavigator: true).pop();
-                    final message = e is SocketException
-                        ? 'Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.'
-                        : 'Nie udało się przetworzyć zdjęcia: $e';
+                    final message = _errorMessage(e);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(message)),
                     );
@@ -141,9 +146,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   } catch (e) {
                     if (!mounted) return;
                     Navigator.of(context, rootNavigator: true).pop();
-                    final message = e is SocketException
-                        ? 'Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.'
-                        : 'Nie udało się przetworzyć zdjęcia: $e';
+                    final message = _errorMessage(e);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(message)),
                     );

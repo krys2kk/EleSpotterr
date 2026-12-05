@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-27R-T5/4B-27R-T5-2.jpg",
+ "sha1": "1b54efadd996a7b7fc1f643f97d9fa3145e28305",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|27|THT|310 156 662 638|327 208 636 582",
+ "latency_s": 5.069,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 319
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "27",
+   "technology": "THT",
+   "box": [
+    397,
+    112,
+    847,
+    459
+   ],
+   "axis": [
+    [
+     419,
+     150
+    ],
+    [
+     814,
+     419
+    ]
+   ]
+  }
+ ]
+}

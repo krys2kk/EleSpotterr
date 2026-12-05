@@ -37,7 +37,7 @@ Model trained 2026-11-27, validation at export: 97.0% value.
 
 | colour | n | recall |
 |---|---|---|
-| brown | 123 | 100.0% |
+| brown | 123 | 99.2% |
 | black | 105 | 100.0% |
 | gold | 84 | 100.0% |
 | red | 77 | 100.0% |

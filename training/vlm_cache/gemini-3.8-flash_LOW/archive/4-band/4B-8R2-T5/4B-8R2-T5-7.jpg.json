@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-8R2-T5/4B-8R2-T5-7.jpg",
+ "sha1": "3fc92ad529ddc78325bed13d5134c9913af48adc",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|0.82|THT|416 189 655 869|485 813 586 244",
+ "latency_s": 2.669,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "0.82",
+   "technology": "THT",
+   "box": [
+    532,
+    136,
+    838,
+    626
+   ],
+   "axis": [
+    [
+     621,
+     585
+    ],
+    [
+     750,
+     176
+    ]
+   ]
+  }
+ ]
+}

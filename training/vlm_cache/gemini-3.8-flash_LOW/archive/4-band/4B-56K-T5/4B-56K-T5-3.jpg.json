@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-56K-T5/4B-56K-T5-3.jpg",
+ "sha1": "c1992d3230fe9b468639e384c06528465ae20add",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|5600|THT|252 270 595 759|548 349 299 685",
+ "latency_s": 14.524,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 1256
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "5600",
+   "technology": "THT",
+   "box": [
+    323,
+    194,
+    762,
+    546
+   ],
+   "axis": [
+    [
+     701,
+     251
+    ],
+    [
+     383,
+     493
+    ]
+   ]
+  }
+ ]
+}

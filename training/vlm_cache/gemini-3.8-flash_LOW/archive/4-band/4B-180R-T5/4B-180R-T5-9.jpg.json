@@ -1,0 +1,34 @@
+{
+ "image": "4-band/4B-180R-T5/4B-180R-T5-9.jpg",
+ "sha1": "c61051dbc6ba0b3aad02caa3d412765a9d413090",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|180|THT|88 403 807 532|467 755 465 140",
+ "latency_s": 10.696,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 857
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "180",
+   "technology": "THT",
+   "box": [
+    113,
+    290,
+    1033,
+    383
+   ],
+   "axis": null
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-9K1-T1/5B-9K1-T1-9.jpg",
+ "sha1": "99588b52077096cfee105165f0696a9c9706fc49",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|9100|THT|493 265 676 863|537 326 626 830",
+ "latency_s": 17.3,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1552
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "9100",
+   "technology": "THT",
+   "box": [
+    631,
+    191,
+    865,
+    621
+   ],
+   "axis": [
+    [
+     687,
+     235
+    ],
+    [
+     801,
+     598
+    ]
+   ]
+  }
+ ]
+}

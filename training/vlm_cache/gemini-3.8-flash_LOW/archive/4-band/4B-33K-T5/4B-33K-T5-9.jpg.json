@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-33K-T5/4B-33K-T5-9.jpg",
+ "sha1": "302d240f3b173cbda4c3371cc4724679543dc029",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|33000|THT|427 251 695 831|462 801 665 278",
+ "latency_s": 9.428,
+ "usage": {
+  "input": 1338,
+  "output": 43,
+  "thinking": 664
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "33000",
+   "technology": "THT",
+   "box": [
+    547,
+    181,
+    890,
+    598
+   ],
+   "axis": [
+    [
+     591,
+     577
+    ],
+    [
+     851,
+     200
+    ]
+   ]
+  }
+ ]
+}

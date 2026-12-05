@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-680R-T5/4B-680R-T5-8.jpg",
+ "sha1": "cce5ed205102ced4807623a48ef90314fc79b155",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|680|THT|206 161 563 592|536 267 240 526",
+ "latency_s": 10.703,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 879
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "680",
+   "technology": "THT",
+   "box": [
+    264,
+    116,
+    721,
+    426
+   ],
+   "axis": [
+    [
+     686,
+     192
+    ],
+    [
+     307,
+     379
+    ]
+   ]
+  }
+ ]
+}

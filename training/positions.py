@@ -1,6 +1,6 @@
 """
-Hand-marked band positions (band_positions.json, annotate_bands.py) -> per-column NN targets.
-Entry per CropRecord.key:
+Hand-marked band positions -> per-column NN targets.
+One JSON per photo set in training/band_positions/ (archive.json, ozcan.json, emulator.json), entry per CropRecord.key:
     {"status": "ok" | "bad_axis" | "unclear", "axis": [[x, y], [x, y]] (crop px),
      "reversed": bool (reading starts at the axis end), "bands": [{"colour", "start", "end"}, ...] (physical order),
      "time": ...}
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from backend.bands.color_code import CLASSES, GRAY_SILVER  # noqa: E402
 
-POSITIONS = ROOT / "training" / "band_positions.json"
+POSITIONS = ROOT / "training" / "band_positions"  # <source>.json each; only archive.json is in the repository
 FLAGGED = ("bad_axis", "unclear")  # not in train, val, calibration
 MAX_BANDS = 6
 
@@ -33,20 +33,28 @@ _lock = threading.Lock()
 
 
 def load_positions(path: Path = POSITIONS) -> dict:
+    """All entries: one JSON file, or every <source>.json of a directory merged."""
+    if path.is_dir():
+        data = {}
+        for f in sorted(path.glob("*.json")):
+            data.update(json.loads(f.read_text(encoding="utf-8")))
+        return data
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def save_position(key: str, entry: dict, path: Path = POSITIONS) -> dict:
-    """Add/replace one entry; atomic rewrite."""
+    """Add/replace one entry (directory: in <source>.json of the key); atomic rewrite. Returns all entries."""
     with _lock:
-        data = load_positions(path)
+        file = path / f"{key.split('/')[0]}.json" if path.is_dir() or not path.suffix else path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        data = load_positions(file)
         data[key] = entry
-        tmp = path.with_suffix(".json.tmp")
+        tmp = file.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-        os.replace(tmp, path)
-        return data
+        os.replace(tmp, file)
+        return load_positions(path)
 
 
 def network_class(colour: str) -> int:

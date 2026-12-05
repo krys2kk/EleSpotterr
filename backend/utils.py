@@ -44,6 +44,27 @@ def _detect_mime_from_bytes(data: bytes) -> str | None:
     return None
 
 
+_PREFIXES = ((1e12, "T"), (1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "µ"), (1e-9, "n"), (1e-12, "p"))
+
+
+def format_value(value: str) -> str:
+    """VLM value in base units -> SI prefix ("1500" -> "1.5k", "0.0001" -> "100µ"); markings ("LM358") unchanged."""
+    text = (value or "").strip()
+    try:
+        number = float(text.replace(",", "."))
+    except ValueError:
+        return value
+    if number == 0 or number != number or abs(number) == float("inf"):
+        return text
+    for factor, prefix in _PREFIXES:
+        mantissa = float(f"{abs(number) / factor:.4g}")  # 4 significant digits, then pick the prefix
+        if mantissa >= 1 or factor == _PREFIXES[-1][0]:
+            if mantissa >= 1000 and factor != _PREFIXES[0][0]:
+                continue
+            return f"{'-' if number < 0 else ''}{mantissa:g}{prefix}"
+    return text
+
+
 def load_image_from_bytes(data: bytes):
     """Bytes -> RGB PIL image."""
     img = Image.open(io.BytesIO(data))

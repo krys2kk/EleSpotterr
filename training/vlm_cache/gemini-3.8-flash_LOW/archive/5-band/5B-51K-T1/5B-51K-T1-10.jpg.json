@@ -1,0 +1,21 @@
+{
+ "image": "5-band/5B-51K-T1/5B-51K-T1-10.jpg",
+ "sha1": "8a3ee2dbe9aa0aaefce237de6321ae70104c2558",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "```json\n[\n  {\"name\": \"Resistor\", \"box\": [295, 385, 516, 735]}\n]\n```",
+ "latency_s": 19.121,
+ "usage": {
+  "input": 1338,
+  "output": 40,
+  "thinking": 1966
+ },
+ "detections": []
+}

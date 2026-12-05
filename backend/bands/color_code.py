@@ -36,10 +36,15 @@ _MERGED_BY_ROLE = {"digit": "gray", "multiplier": "silver", "tolerance": "silver
 
 PLAUSIBLE_OHMS = (0.1, 1e8)
 
-# explicit: E24 differs from 10^(i/24) in places
-E24 = (1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0,
-       3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1)
-E96 = tuple(round(10 ** (i / 96), 2) for i in range(96))
+# IEC 60063 values as 3-digit mantissas (100..999); a value is standard only if it matches one exactly
+E24 = (100, 110, 120, 130, 150, 160, 180, 200, 220, 240, 270, 300,
+       330, 360, 390, 430, 470, 510, 560, 620, 680, 750, 820, 910)
+E96 = (100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143,
+       147, 150, 154, 158, 162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210,
+       215, 221, 226, 232, 237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309,
+       316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412, 422, 432, 442, 453,
+       464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665,
+       681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976)
 
 
 @dataclass
@@ -118,7 +123,7 @@ def choose_direction(colours: list[str], vlm_direction_is_forward: bool = True,
 
 
 def format_resistance(ohms: float) -> str:
-    """4700 -> "4.7k", 1e6 -> "1M", 0.47 -> "0.47"."""
+    """1500 -> "1.5k", 1e6 -> "1M", 0.47 -> "0.47"."""
     if ohms >= 1e6:
         return f"{ohms / 1e6:g}M"
     if ohms >= 1e3:
@@ -126,9 +131,14 @@ def format_resistance(ohms: float) -> str:
     return f"{ohms:g}"
 
 
+def mantissa3(ohms: float) -> int:
+    """Significant digits as 100..999 (1.5k -> 150); exact for colour codes (<= 3 significant digits)."""
+    m = round(ohms / 10 ** math.floor(math.log10(ohms)) * 100)
+    return m // 10 if m >= 1000 else m * 10 if m < 100 else m
+
+
 def is_standard_value(ohms: float, series: str = "E24") -> bool:
+    """Exact match with a value of the series (no tolerance): 1.7k is neither E24 nor E96."""
     if ohms <= 0:
         return False
-    values, tol = {"E24": (E24, 0.03), "E96": (E96, 0.012)}[series]
-    mantissa = ohms / 10 ** math.floor(math.log10(ohms))
-    return any(abs(mantissa - v) / v <= tol for v in values + (10.0,))
+    return mantissa3(ohms) in {"E24": E24, "E96": E96}[series]

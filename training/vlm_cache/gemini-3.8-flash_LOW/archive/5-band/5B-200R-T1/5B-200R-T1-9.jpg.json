@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-200R-T1/5B-200R-T1-9.jpg",
+ "sha1": "c86aa715f5589f68d67bcd638248c13f66f9ee7d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|100|THT|430 286 667 816|486 352 612 770",
+ "latency_s": 7.46,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 565
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "100",
+   "technology": "THT",
+   "box": [
+    550,
+    206,
+    854,
+    588
+   ],
+   "axis": [
+    [
+     622,
+     253
+    ],
+    [
+     783,
+     554
+    ]
+   ]
+  }
+ ]
+}

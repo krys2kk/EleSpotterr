@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-5K1-T1/5B-5K1-T1-6.jpg",
+ "sha1": "ed7f170df03ce85360f8ae6d22b76e60a082c6a3",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|5100|THT|371 371 716 660|424 577 667 465",
+ "latency_s": 14.722,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1535
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "5100",
+   "technology": "THT",
+   "box": [
+    475,
+    267,
+    916,
+    475
+   ],
+   "axis": [
+    [
+     543,
+     415
+    ],
+    [
+     854,
+     335
+    ]
+   ]
+  }
+ ]
+}

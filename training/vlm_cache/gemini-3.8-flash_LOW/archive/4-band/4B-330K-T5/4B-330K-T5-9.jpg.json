@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-330K-T5/4B-330K-T5-9.jpg",
+ "sha1": "dbd5e47bac226db4ad830a6925da985dee2828fb",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|22000|THT|388 195 693 742|437 244 650 704",
+ "latency_s": 8.329,
+ "usage": {
+  "input": 1338,
+  "output": 43,
+  "thinking": 552
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "22000",
+   "technology": "THT",
+   "box": [
+    497,
+    140,
+    887,
+    534
+   ],
+   "axis": [
+    [
+     559,
+     176
+    ],
+    [
+     832,
+     507
+    ]
+   ]
+  }
+ ]
+}

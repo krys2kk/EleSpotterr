@@ -1,0 +1,34 @@
+{
+ "image": "5-band/5B-300R-T1/5B-300R-T1-9.jpg",
+ "sha1": "a100e9e37de074aa3883cefa6b72970575cdb3ee",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "```json\n[\n  {\"name\": \"Resistor\", \"box\": [264, 287, 545, 627]}\n]\n```\nResistor|200|THT|264 287 545 627|570 338 318 480",
+ "latency_s": 15.832,
+ "usage": {
+  "input": 1338,
+  "output": 82,
+  "thinking": 1757
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "200",
+   "technology": "THT",
+   "box": [
+    338,
+    207,
+    698,
+    451
+   ],
+   "axis": null
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-560R-T1/5B-560R-T1-5.jpg",
+ "sha1": "408f1d64b5359daf5ee549bf71acff7d6c4bd741",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|560|THT|297 386 653 611|300 520 648 504",
+ "latency_s": 5.972,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 418
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "560",
+   "technology": "THT",
+   "box": [
+    380,
+    278,
+    836,
+    440
+   ],
+   "axis": [
+    [
+     384,
+     374
+    ],
+    [
+     829,
+     363
+    ]
+   ]
+  }
+ ]
+}

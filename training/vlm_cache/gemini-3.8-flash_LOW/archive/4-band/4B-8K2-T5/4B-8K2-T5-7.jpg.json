@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-8K2-T5/4B-8K2-T5-7.jpg",
+ "sha1": "eed369ebdab602769328e35c175c4e6d505eccf5",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|1200|THT|190 249 580 668|527 363 277 588",
+ "latency_s": 22.715,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1965
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1200",
+   "technology": "THT",
+   "box": [
+    243,
+    179,
+    742,
+    481
+   ],
+   "axis": [
+    [
+     675,
+     261
+    ],
+    [
+     355,
+     423
+    ]
+   ]
+  }
+ ]
+}

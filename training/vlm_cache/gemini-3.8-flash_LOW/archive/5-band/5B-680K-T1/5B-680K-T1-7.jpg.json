@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-680K-T1/5B-680K-T1-7.jpg",
+ "sha1": "0d8113a716e8510efa064b0e7d9e75eb7fe236ff",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|6800|THT|323 444 646 725|611 518 335 640",
+ "latency_s": 21.24,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 1964
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "6800",
+   "technology": "THT",
+   "box": [
+    413,
+    320,
+    827,
+    522
+   ],
+   "axis": [
+    [
+     782,
+     373
+    ],
+    [
+     429,
+     461
+    ]
+   ]
+  }
+ ]
+}

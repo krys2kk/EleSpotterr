@@ -1,0 +1,43 @@
+{
+ "image": "5-band/5B-47K-T1/5B-47K-T1-8.jpg",
+ "sha1": "0c5131ffa6e6399c9a210f20c6d77b77d39b8936",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|4700|THT|464 162 687 751|509 203 643 709",
+ "latency_s": 7.112,
+ "usage": {
+  "input": 1338,
+  "output": 42,
+  "thinking": 409
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "4700",
+   "technology": "THT",
+   "box": [
+    594,
+    117,
+    879,
+    541
+   ],
+   "axis": [
+    [
+     652,
+     146
+    ],
+    [
+     823,
+     510
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "image": "4-band/4B-270R-T5/4B-270R-T5-9.jpg",
+ "sha1": "8995264d529d119861d4fa358e90dfb7bae33a81",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "Resistor|270|THT|363 427 755 894|415 840 720 490",
+ "latency_s": 9.508,
+ "usage": {
+  "input": 1338,
+  "output": 41,
+  "thinking": 828
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "270",
+   "technology": "THT",
+   "box": [
+    465,
+    307,
+    966,
+    644
+   ],
+   "axis": [
+    [
+     531,
+     605
+    ],
+    [
+     922,
+     353
+    ]
+   ]
+  }
+ ]
+}

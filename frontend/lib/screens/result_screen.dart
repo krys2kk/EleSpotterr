@@ -193,8 +193,8 @@ const _bandNames = {
 
 String _bandName(String colour) => _bandNames[colour] ?? colour;
 
-// nominal value ("4700", "4.7k") vs part number / package ("LM358", "TO-92") in the same field
-final _valuePattern = RegExp(r'^[0-9]+(\.[0-9]+)?[kMGmunp]?$');
+// nominal value with SI prefix ("1.5k", "100µ") vs part number / package ("LM358", "TO-92") in the same field
+final _valuePattern = RegExp(r'^-?[0-9]+(\.[0-9]+)?[TGMkmµunp]?$');
 
 bool _looksLikeValue(String value) => _valuePattern.hasMatch(value);
 

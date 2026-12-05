@@ -1,0 +1,21 @@
+{
+ "image": "5-band/5B-2M2-T1/5B-2M2-T1-1.jpg",
+ "sha1": "fdcff2ad852079bcb21286d3aa66c89bc21c654f",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1280,
+ "height": 720,
+ "error": null,
+ "raw_text": "```json\n[\n  {\"type\": \"Resistor\", \"value\": 150, \"tech\": \"THT\", \"box\": [355, 375, 683, 699], \"axis\": [403, 659, 664, 403]}\n]\n```",
+ "latency_s": 21.428,
+ "usage": {
+  "input": 1338,
+  "output": 78,
+  "thinking": 1963
+ },
+ "detections": []
+}

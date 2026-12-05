@@ -48,17 +48,19 @@ def _logged() -> list[dict]:
     return [json.loads(line) for line in LOG.read_text(encoding="utf-8").splitlines()] if LOG.exists() else []
 
 
-def _run(config: RunConfig, stage: str, train_items, val_items) -> dict:
-    done = [r for r in _logged() if RunConfig.from_dict(r["config"]).to_dict() == config.to_dict()]
+def _run(config: RunConfig, stage: str, train_items, val_items, log: Path = LOG) -> dict:
+    logged = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+    done = [r for r in logged if RunConfig.from_dict(r["config"]).to_dict() == config.to_dict()]
     if done:
         return done[0]
     t0 = time.time()
     _, metrics, _ = fit(config, train_items, val_items, verbose=False)
     record = {"stage": stage, "config": config.to_dict(), "val": metrics, "seconds": round(time.time() - t0)}
     RUNS.mkdir(parents=True, exist_ok=True)
-    with open(LOG, "a", encoding="utf-8") as f:
+    with open(log, "a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
-    print(f"[{stage}] value {metrics['value']:.1%} seq {metrics['sequence']:.1%} (epoch {metrics['epoch']}, "
+    agree = f"agree {metrics['agreement']:.3f} " if "agreement" in metrics else ""
+    print(f"[{stage}] {agree}value {metrics['value']:.1%} seq {metrics['sequence']:.1%} (epoch {metrics['epoch']}, "
           f"{record['seconds']} s)  {_diff(config)}", flush=True)
     return record
 
@@ -150,6 +152,39 @@ def seed_grid(config: RunConfig, seeds: int) -> None:
         print(f"{init:11d} " + " ".join(f"{v:7.1%}" for v in row), flush=True)
 
 
+FRAMES_LOG = RUNS / "search_frames.jsonl"
+# around the final model (frames.json): one change at a time
+FRAMES_MODEL = [{"blocks": 3}, {"blocks": 5}, {"kernel": 5}, {"kernel": 9}, {"gru": 0}, {"gru": 64},
+                {"channels": 32}, {"channels": 64}, {"dropout": 0.1}]
+FRAMES_TRAIN = [{"lr": 3e-3}, {"lr": 1e-2}, {"epochs": 250}]
+FRAMES_PROFILE = [{"sharpen_amount": 0.0}, {"ribbon": 0.06}, {"ribbon": 0.15}, {"extend": 0.05}, {"length": 96}]
+FRAMES_AUG = [{"small": 0.2}, {"small": 0.6}, {"gain": 0.06}, {"gain": 0.2}, {"blur_sigma": 0.0}]
+
+
+def _frames_key(r: dict) -> tuple:
+    return r["val"].get("agreement", 0.0), r["val"]["value"], r["val"]["sequence"]
+
+
+def search_frames() -> None:
+    """
+    Search for the current setup: per-column loss, both photo sets, stage 1 only (no board photos),
+    each group varied around the best so far; ranked by val agreement, then value.
+    """
+    base = RunConfig.from_dict(json.loads((RUNS / "frames.json").read_text(encoding="utf-8")))
+    train_items, val_items = split_items(labelled_items(), use_emulator=False)
+    print(f"train {len(train_items)}, val {len(val_items)}", flush=True)
+    run = lambda cfg, stage: _run(cfg, stage, train_items, val_items, FRAMES_LOG)
+    records = [run(base, "base")]
+    records += [run(replace(base, model=replace(base.model, **c)), "model") for c in FRAMES_MODEL]
+    records += [run(replace(base, train=replace(base.train, **c)), "train") for c in FRAMES_TRAIN]
+    best = RunConfig.from_dict(max(records, key=_frames_key)["config"])
+    records += [run(replace(best, profile=replace(best.profile, **c)), "profile") for c in FRAMES_PROFILE]
+    best = RunConfig.from_dict(max(records, key=_frames_key)["config"])
+    records += [run(replace(best, aug=replace(best.aug, **c)), "aug") for c in FRAMES_AUG]
+    best = max(records, key=_frames_key)
+    print("best:", _diff(RunConfig.from_dict(best["config"])), best["val"], flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--final", action="store_true")
@@ -157,8 +192,11 @@ if __name__ == "__main__":
                         help="train one config (default: RunConfig defaults) with --seeds seeds")
     parser.add_argument("--seed-grid", nargs="?", const="", default=None, metavar="CONFIG_JSON")
     parser.add_argument("--seeds", type=int, default=5)
+    parser.add_argument("--frames", action="store_true", help="search around training/runs/frames.json")
     args = parser.parse_args()
-    if args.seed_grid is not None:
+    if args.frames:
+        search_frames()
+    elif args.seed_grid is not None:
         cfg = RunConfig.from_dict(json.loads(Path(args.seed_grid).read_text(encoding="utf-8"))) if args.seed_grid else RunConfig()
         seed_grid(cfg, args.seeds)
     elif args.stability is not None:
