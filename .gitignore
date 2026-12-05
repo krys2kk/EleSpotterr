@@ -116,3 +116,8 @@ node_modules/
 
 ## Models trained outside backend/models (--model-dir), e.g. from the README example
 training/runs/models/
+
+datasets/emulator/69fe3624-2215-4b95-a379-7d4b33599a08.jpg
+datasets/emulator/b2f38534-36a7-4379-8b09-e21eba85bf01.jpg
+datasets/emulator/testing3.jpg
+datasets/emulator/testing4.jpg
