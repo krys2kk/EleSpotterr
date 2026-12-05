@@ -17,9 +17,9 @@ Engineering thesis, Wrocław University of Science and Technology.
 | `training/runs/` | configuration of the final model and its latest results |
 | `testing/` | unit tests |
 
-The barrettotte photo set and the data derived from it (Gemini answers, hand-marked band positions)
-are in the repository, so the network can be trained and evaluated on it from a fresh clone. The other
-two photo sets are not (see [Training data](#training-data)).
+The barrettotte photo set, the own board photos and the data derived from them (Gemini answers,
+hand-marked band positions) are in the repository, so the network can be trained and evaluated on them
+from a fresh clone. The "Resistor Dataset" is not (see [Training data](#training-data)).
 
 ## Server
 
@@ -69,7 +69,7 @@ With the barrettotte data from the repository all tests pass except the one that
 | `calibrate.py` | warning thresholds of the exported model |
 | `runs/` | configuration of the final model (`frames.json`) and its latest results |
 
-From a fresh clone (barrettotte data only, no Gemini queries):
+From a fresh clone (barrettotte photos and board photos, no Gemini queries):
 
 ```
 venv\Scripts\pip install -r training/requirements.txt
@@ -79,7 +79,9 @@ venv\Scripts\python training/evaluate.py --split test --model-dir training/runs/
 ```
 
 Without `--model-dir` the export replaces the model of the app in `backend/models/`. The final model of the
-thesis was trained on all three photo sets, so a model trained on the barrettotte set alone differs from it.
+thesis was trained on all three photo sets, so a model trained without the "Resistor Dataset" differs from it.
+`training/evaluate.py --split emulator` and `training/emulator_cv.py --config training/runs/frames.json`
+evaluate on the board photos.
 
 ## Training data
 
@@ -87,7 +89,7 @@ thesis was trained on all three photo sets, so a model trained on the barrettott
 |---|---|---|
 | Kaggle "Resistors", https://www.kaggle.com/datasets/barrettotte/resistors (MIT) | photos, Gemini answers, band positions | `datasets/barrettotte-mikroskop/`, `training/vlm_cache/gemini-3.8-flash_LOW/archive/`, `training/band_positions/archive.json` |
 | Kaggle "Resistor Dataset", https://www.kaggle.com/datasets/eralpozcan/resistor-dataset | nothing: the licence covers the database only and the authors keep the rights to the photos, so they may not be redistributed | `datasets/ozcan/` |
-| own photos of boards (57 resistors) | nothing | `datasets/emulator/` with `emulator_labels.csv` |
+| own photos of boards (23 photos, 57 resistors) | photos, labels, Gemini answers, band positions | `datasets/emulator/` with `emulator_labels.csv`, `training/vlm_cache/gemini-3.8-flash_LOW/emulator/`, `training/band_positions/emulator.json` |
 
 To add the "Resistor Dataset":
 
@@ -113,5 +115,3 @@ To add the "Resistor Dataset":
    white gold silver`. For this set the marked colours are the only colour label (the folder gives the value).
 5. Train as above; the "Resistor Dataset" is used automatically once its marks exist.
 
-The board photos are not public; without them the second training stage is skipped and `emulator_cv.py`
-cannot be run.
