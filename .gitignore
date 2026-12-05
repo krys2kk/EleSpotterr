@@ -110,3 +110,6 @@ frontend/windows/
 frontend/web/
 
 node_modules/
+
+## Models trained outside backend/models (--model-dir), e.g. from the README example
+training/runs/models/
