@@ -1,18 +1,18 @@
 # Evaluation — split `test`
 
-Model trained 2026-11-27, validation at export: 97.0% value.
+Model trained 2026-12-05, validation at export: 98.5% value.
 
 | measure | value |
 |---|---|
 | resistors | 504 |
 | VLM gave a usable axis | 100.0% |
-| **value correct — band network** | **97.4%** |
-| value correct — app (network, VLM value when no reading) | 97.8% |
+| **value correct — band network** | **96.8%** |
+| value correct — app (network, VLM value when no reading) | 97.2% |
 | value correct — VLM alone | 48.2% |
-| exact band sequence | 97.2% |
-| band count | 99.0% |
-| readings with a warning | 19 (4%) |
-| value correct without / with a warning | 98.4% / 73.7% |
+| exact band sequence | 96.2% |
+| band count | 97.8% |
+| readings with a warning | 20 (4%) |
+| value correct without / with a warning | 97.9% / 70.0% |
 
 Old pipeline on the 127-photo subset (incl. the now excluded 4B-1R-T5): band reader, Gemini axes refined 74.0%, app (reader, VLM fallback) 76.4%
 
@@ -20,33 +20,33 @@ Old pipeline on the 127-photo subset (incl. the now excluded 4B-1R-T5): band rea
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| blue | 240 | 95.4% | 95.4% |
-| tan | 264 | 99.2% | 98.9% |
+| blue | 240 | 94.6% | 93.8% |
+| tan | 264 | 98.9% | 98.5% |
 
 ## By background
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| glossy cover | 106 | 97.2% | 97.2% |
-| notepad | 97 | 93.8% | 93.8% |
-| paper | 96 | 97.9% | 97.9% |
-| printed page | 98 | 100.0% | 99.0% |
-| wood | 107 | 98.1% | 98.1% |
+| glossy cover | 106 | 98.1% | 98.1% |
+| notepad | 97 | 91.8% | 91.8% |
+| paper | 96 | 96.9% | 96.9% |
+| printed page | 98 | 98.0% | 95.9% |
+| wood | 107 | 99.1% | 98.1% |
 
 ## Colour recall (sequence alignment)
 
 | colour | n | recall |
 |---|---|---|
-| brown | 496 | 98.6% |
-| black | 424 | 98.6% |
+| brown | 496 | 98.8% |
+| black | 424 | 98.1% |
 | gold | 336 | 99.1% |
 | red | 308 | 98.4% |
 | orange | 216 | 100.0% |
-| yellow | 116 | 95.7% |
-| green | 92 | 96.7% |
+| yellow | 116 | 96.6% |
+| green | 92 | 94.6% |
 | gray | 80 | 100.0% |
 | violet | 80 | 100.0% |
-| blue | 56 | 98.2% |
+| blue | 56 | 96.4% |
 | white | 28 | 96.4% |
 | silver | 24 | 100.0% |
 
@@ -54,14 +54,14 @@ Old pipeline on the 127-photo subset (incl. the now excluded 4B-1R-T5): band rea
 
 | confidence | n | value correct |
 |---|---|---|
-| 0.0–0.5 | 3 | 0.0% |
-| 0.5–0.7 | 5 | 60.0% |
-| 0.7–0.9 | 7 | 85.7% |
-| 0.9–1.0 | 489 | 98.6% |
+| 0.0–0.5 | 4 | 0.0% |
+| 0.5–0.7 | 6 | 50.0% |
+| 0.7–0.9 | 10 | 90.0% |
+| 0.9–1.0 | 484 | 98.3% |
 
 ## Warnings
 
 | warning | n |
 |---|---|
 | rezystor sfotografowany pod dużym kątem | 17 |
-| odczyt kolorów pasków jest niepewny | 3 |
+| odczyt kolorów pasków jest niepewny | 4 |

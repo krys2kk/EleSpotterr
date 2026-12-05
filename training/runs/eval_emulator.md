@@ -1,6 +1,6 @@
 # Evaluation — split `emulator`
 
-Model trained 2026-11-27, validation at export: 97.0% value.
+Model trained 2026-12-05, validation at export: 98.5% value.
 
 The exported model was fine-tuned on these photos, so this is its fit to training data; the held-out estimate is emulator_cv.md.
 
@@ -8,36 +8,36 @@ The exported model was fine-tuned on these photos, so this is its fit to trainin
 |---|---|
 | resistors | 57 |
 | VLM gave a usable axis | 100.0% |
-| **value correct — band network** | **61.4%** |
-| value correct — app (network, VLM value when no reading) | 61.4% |
+| **value correct — band network** | **56.1%** |
+| value correct — app (network, VLM value when no reading) | 56.1% |
 | value correct — VLM alone | 7.0% |
-| exact band sequence | 59.6% |
-| band count | 80.7% |
+| exact band sequence | 54.4% |
+| band count | 75.4% |
 | readings with a warning | 44 (77%) |
-| value correct without / with a warning | 76.9% / 56.8% |
+| value correct without / with a warning | 69.2% / 52.3% |
 
 ## By body
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| other | 57 | 61.4% | 59.6% |
+| other | 57 | 56.1% | 54.4% |
 
 ## By background
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| board | 57 | 61.4% | 59.6% |
+| board | 57 | 56.1% | 54.4% |
 
 ## Colour recall (sequence alignment)
 
 | colour | n | recall |
 |---|---|---|
 | brown | 80 | 83.8% |
-| black | 54 | 75.9% |
+| black | 54 | 74.1% |
 | red | 47 | 87.2% |
-| orange | 28 | 82.1% |
-| gold | 25 | 88.0% |
-| green | 12 | 75.0% |
+| orange | 28 | 85.7% |
+| gold | 25 | 92.0% |
+| green | 12 | 66.7% |
 | violet | 10 | 90.0% |
 | yellow | 5 | 20.0% |
 
@@ -45,18 +45,18 @@ The exported model was fine-tuned on these photos, so this is its fit to trainin
 
 | confidence | n | value correct |
 |---|---|---|
-| 0.0–0.5 | 4 | 25.0% |
-| 0.5–0.7 | 5 | 20.0% |
-| 0.7–0.9 | 16 | 62.5% |
-| 0.9–1.0 | 32 | 71.9% |
+| 0.0–0.5 | 5 | 0.0% |
+| 0.5–0.7 | 10 | 20.0% |
+| 0.7–0.9 | 8 | 75.0% |
+| 0.9–1.0 | 34 | 70.6% |
 
 ## Warnings
 
 | warning | n |
 |---|---|
 | rezystor ma na zdjęciu tylko 122 px długości | 6 |
+| odczyt kolorów pasków jest niepewny | 5 |
 | zdjęcie rezystora jest nieostre | 5 |
-| odczyt kolorów pasków jest niepewny | 4 |
 | rezystor sfotografowany pod dużym kątem | 3 |
 | rezystor ma na zdjęciu tylko 108 px długości | 3 |
 | rezystor ma na zdjęciu tylko 120 px długości | 3 |

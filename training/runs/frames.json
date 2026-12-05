@@ -28,7 +28,7 @@
   "noise": 4.0
  },
  "train": {
-  "epochs": 150,
+  "epochs": 250,
   "batch": 64,
   "lr": 0.006,
   "weight_decay": 0.0001,

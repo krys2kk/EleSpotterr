@@ -1,6 +1,6 @@
 # Evaluation — split `val`
 
-Model trained 2026-11-27, validation at export: 97.0% value.
+Model trained 2026-12-05, validation at export: 98.5% value.
 
 1 resistors flagged as a bad axis or unclear are left out.
 
@@ -37,17 +37,17 @@ Model trained 2026-11-27, validation at export: 97.0% value.
 
 | colour | n | recall |
 |---|---|---|
-| brown | 123 | 99.2% |
+| brown | 123 | 100.0% |
 | black | 105 | 100.0% |
 | gold | 84 | 100.0% |
 | red | 77 | 100.0% |
 | orange | 53 | 100.0% |
 | yellow | 28 | 100.0% |
-| green | 23 | 100.0% |
+| green | 23 | 95.7% |
 | gray | 20 | 100.0% |
 | violet | 19 | 100.0% |
 | blue | 14 | 100.0% |
-| white | 7 | 85.7% |
+| white | 7 | 100.0% |
 | silver | 6 | 100.0% |
 
 ## Confidence calibration
@@ -55,9 +55,9 @@ Model trained 2026-11-27, validation at export: 97.0% value.
 | confidence | n | value correct |
 |---|---|---|
 | 0.0–0.5 | 0 | - |
-| 0.5–0.7 | 1 | 100.0% |
-| 0.7–0.9 | 2 | 50.0% |
-| 0.9–1.0 | 122 | 100.0% |
+| 0.5–0.7 | 0 | - |
+| 0.7–0.9 | 1 | 100.0% |
+| 0.9–1.0 | 124 | 99.2% |
 
 ## Warnings
 

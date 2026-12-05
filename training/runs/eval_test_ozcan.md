@@ -1,56 +1,56 @@
 # Evaluation — split `test_ozcan`
 
-Model trained 2026-11-27, validation at export: 97.0% value.
+Model trained 2026-12-05, validation at export: 98.5% value.
 
 | measure | value |
 |---|---|
 | resistors | 285 |
 | VLM gave a usable axis | 100.0% |
-| **value correct — band network** | **92.6%** |
-| value correct — app (network, VLM value when no reading) | 92.6% |
+| **value correct — band network** | **94.0%** |
+| value correct — app (network, VLM value when no reading) | 94.0% |
 | value correct — VLM alone | 46.3% |
-| exact band sequence | 89.8% |
-| band count | 95.8% |
+| exact band sequence | 91.9% |
+| band count | 96.8% |
 | readings with a warning | 268 (94%) |
-| value correct without / with a warning | 100.0% / 92.2% |
+| value correct without / with a warning | 100.0% / 93.7% |
 
 ## By body
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| other | 285 | 92.6% | 89.8% |
+| other | 285 | 94.0% | 91.9% |
 
 ## By background
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| ozcan | 285 | 92.6% | 89.8% |
+| ozcan | 285 | 94.0% | 91.9% |
 
 ## Colour recall (sequence alignment)
 
 | colour | n | recall |
 |---|---|---|
-| gold | 281 | 98.6% |
-| brown | 201 | 93.5% |
-| red | 184 | 98.4% |
-| black | 142 | 96.5% |
+| gold | 281 | 98.2% |
+| brown | 201 | 95.5% |
+| red | 184 | 97.8% |
+| black | 142 | 95.8% |
 | orange | 74 | 100.0% |
 | green | 67 | 94.0% |
 | yellow | 61 | 100.0% |
 | violet | 50 | 100.0% |
-| gray | 47 | 78.7% |
+| gray | 47 | 80.9% |
 | blue | 42 | 92.9% |
 | white | 8 | 100.0% |
-| silver | 6 | 83.3% |
+| silver | 6 | 100.0% |
 
 ## Confidence calibration
 
 | confidence | n | value correct |
 |---|---|---|
 | 0.0–0.5 | 5 | 0.0% |
-| 0.5–0.7 | 10 | 30.0% |
-| 0.7–0.9 | 30 | 96.7% |
-| 0.9–1.0 | 240 | 96.7% |
+| 0.5–0.7 | 9 | 77.8% |
+| 0.7–0.9 | 31 | 87.1% |
+| 0.9–1.0 | 240 | 97.5% |
 
 ## Warnings
 

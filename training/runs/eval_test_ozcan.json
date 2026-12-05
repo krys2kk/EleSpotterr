@@ -5,16 +5,16 @@
   "background": "ozcan",
   "label": "brown black brown gold",
   "detected": true,
-  "predicted": "brown black red gold",
-  "confidence": 0.5991841554641724,
+  "predicted": "brown black brown gold",
+  "confidence": 0.8433448672294617,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
   "count_ok": true,
   "axis_px": 49.20365840057018,
   "tilt": 0.0,
@@ -28,7 +28,7 @@
   "label": "brown black brown gold",
   "detected": true,
   "predicted": "brown black brown gold",
-  "confidence": 0.9856744408607483,
+  "confidence": 0.9942839741706848,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 49°) — fotografuj go z góry"
@@ -50,7 +50,7 @@
   "label": "brown black brown gold",
   "detected": true,
   "predicted": "brown black brown gold",
-  "confidence": 0.9814515113830566,
+  "confidence": 0.9962526559829712,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -71,7 +71,7 @@
   "label": "brown black brown gold",
   "detected": true,
   "predicted": "brown black brown gold",
-  "confidence": 0.8612527847290039,
+  "confidence": 0.8415030837059021,
   "warnings": [
    "rezystor ma na zdjęciu tylko 61 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -92,7 +92,7 @@
   "label": "brown black brown gold",
   "detected": true,
   "predicted": "brown black brown gold",
-  "confidence": 0.9654557704925537,
+  "confidence": 0.9812290668487549,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 54°) — fotografuj go z góry",
@@ -115,7 +115,7 @@
   "label": "brown black black black brown",
   "detected": true,
   "predicted": "brown black black black brown",
-  "confidence": 0.9692155122756958,
+  "confidence": 0.7727199792861938,
   "warnings": [
    "rezystor ma na zdjęciu tylko 63 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -136,7 +136,7 @@
   "label": "brown black black black brown",
   "detected": true,
   "predicted": "brown black black black brown",
-  "confidence": 0.9875094294548035,
+  "confidence": 0.9238499999046326,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -157,7 +157,7 @@
   "label": "brown black brown gold",
   "detected": true,
   "predicted": "brown black brown gold",
-  "confidence": 0.9818230271339417,
+  "confidence": 0.993093729019165,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -178,7 +178,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.923063337802887,
+  "confidence": 0.9200986623764038,
   "warnings": [
    "rezystor ma na zdjęciu tylko 114 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 61°) — fotografuj go z góry"
@@ -200,7 +200,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9243451952934265,
+  "confidence": 0.8785121440887451,
   "warnings": [
    "rezystor ma na zdjęciu tylko 114 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -221,7 +221,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.8875408172607422,
+  "confidence": 0.8055866360664368,
   "warnings": [
    "rezystor ma na zdjęciu tylko 142 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -242,7 +242,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9842008948326111,
+  "confidence": 0.9714015126228333,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -261,7 +261,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.8799595832824707,
+  "confidence": 0.8828778862953186,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -280,7 +280,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9401131868362427,
+  "confidence": 0.9502977728843689,
   "warnings": [
    "rezystor sfotografowany pod dużym kątem (ok. 52°) — fotografuj go z góry"
   ],
@@ -301,7 +301,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9149574041366577,
+  "confidence": 0.9377797842025757,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -320,7 +320,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9795809388160706,
+  "confidence": 0.9768511652946472,
   "warnings": [
    "rezystor ma na zdjęciu tylko 82 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -341,7 +341,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9901294708251953,
+  "confidence": 0.9893580079078674,
   "warnings": [
    "rezystor ma na zdjęciu tylko 122 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -362,7 +362,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9901461601257324,
+  "confidence": 0.9869450330734253,
   "warnings": [
    "rezystor ma na zdjęciu tylko 137 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -383,7 +383,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9882054328918457,
+  "confidence": 0.9924314022064209,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -402,7 +402,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9474882483482361,
+  "confidence": 0.9680385589599609,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -421,7 +421,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9357627630233765,
+  "confidence": 0.9408736824989319,
   "warnings": [
    "rezystor sfotografowany pod dużym kątem (ok. 49°) — fotografuj go z góry"
   ],
@@ -442,7 +442,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9953005909919739,
+  "confidence": 0.9953035712242126,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -461,7 +461,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9828793406486511,
+  "confidence": 0.9928333759307861,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -480,7 +480,7 @@
   "label": "brown black black gold gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9741503000259399,
+  "confidence": 0.9880367517471313,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -499,7 +499,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.8511097431182861,
+  "confidence": 0.9830037355422974,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -520,7 +520,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.7823792099952698,
+  "confidence": 0.6706312894821167,
   "warnings": [
    "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -541,7 +541,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9061358571052551,
+  "confidence": 0.9426330327987671,
   "warnings": [
    "rezystor ma na zdjęciu tylko 67 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -562,7 +562,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9678312540054321,
+  "confidence": 0.9806297421455383,
   "warnings": [
    "rezystor ma na zdjęciu tylko 71 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -583,7 +583,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.8911675810813904,
+  "confidence": 0.971569836139679,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -604,7 +604,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.932482898235321,
+  "confidence": 0.9731824994087219,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -625,7 +625,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9218140244483948,
+  "confidence": 0.8188556432723999,
   "warnings": [
    "rezystor ma na zdjęciu tylko 71 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -646,7 +646,7 @@
   "label": "brown black black gold",
   "detected": true,
   "predicted": "brown black black gold",
-  "confidence": 0.9663662910461426,
+  "confidence": 0.9813116192817688,
   "warnings": [
    "rezystor ma na zdjęciu tylko 64 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -667,7 +667,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9744380712509155,
+  "confidence": 0.9893391728401184,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -688,7 +688,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9932366609573364,
+  "confidence": 0.9801660776138306,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -709,7 +709,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9816170334815979,
+  "confidence": 0.9866634011268616,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -730,7 +730,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9918570518493652,
+  "confidence": 0.9958711266517639,
   "warnings": [
    "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -773,7 +773,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9976341724395752,
+  "confidence": 0.9931414127349854,
   "warnings": [
    "rezystor ma na zdjęciu tylko 64 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -794,7 +794,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.7981380224227905,
+  "confidence": 0.8661868572235107,
   "warnings": [
    "rezystor ma na zdjęciu tylko 73 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -815,7 +815,7 @@
   "label": "brown brown black green brown",
   "detected": true,
   "predicted": "brown brown black green brown",
-  "confidence": 0.9938725829124451,
+  "confidence": 0.9919112920761108,
   "warnings": [
    "rezystor ma na zdjęciu tylko 66 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -836,7 +836,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.78712397813797,
+  "confidence": 0.9410784244537354,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 64°) — fotografuj go z góry"
@@ -858,7 +858,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.9726289510726929,
+  "confidence": 0.9717183709144592,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -879,7 +879,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.9885912537574768,
+  "confidence": 0.9831699132919312,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -900,7 +900,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.950139045715332,
+  "confidence": 0.9547845125198364,
   "warnings": [
    "rezystor ma na zdjęciu tylko 38 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 60°) — fotografuj go z góry"
@@ -922,7 +922,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.9573307633399963,
+  "confidence": 0.9087188243865967,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 48°) — fotografuj go z góry"
@@ -944,7 +944,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.9778748154640198,
+  "confidence": 0.9866355061531067,
   "warnings": [
    "rezystor ma na zdjęciu tylko 50 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -964,16 +964,16 @@
   "background": "ozcan",
   "label": "brown green brown gold",
   "detected": true,
-  "predicted": "brown green brown gold brown",
-  "confidence": 0.5074183940887451,
+  "predicted": "brown green brown gold",
+  "confidence": 0.9525830149650574,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
-  "count_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
+  "count_ok": true,
   "axis_px": 59.682493245507096,
   "tilt": 11.799474777610742,
   "diameter_px": 17.0,
@@ -986,7 +986,7 @@
   "label": "brown green brown gold",
   "detected": true,
   "predicted": "brown green brown gold",
-  "confidence": 0.9793933629989624,
+  "confidence": 0.9748049974441528,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -1008,7 +1008,7 @@
   "label": "brown green brown silver",
   "detected": true,
   "predicted": "brown green brown silver",
-  "confidence": 0.9233626127243042,
+  "confidence": 0.7746943235397339,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1029,7 +1029,7 @@
   "label": "brown green brown silver",
   "detected": true,
   "predicted": "brown green brown silver",
-  "confidence": 0.5711761713027954,
+  "confidence": 0.5177606344223022,
   "warnings": [
    "rezystor ma na zdjęciu tylko 43 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1049,8 +1049,8 @@
   "background": "ozcan",
   "label": "brown green brown silver",
   "detected": true,
-  "predicted": "brown gray brown",
-  "confidence": 0.5962117314338684,
+  "predicted": "brown brown silver",
+  "confidence": 0.5958430767059326,
   "warnings": [
    "rezystor ma na zdjęciu tylko 43 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1071,7 +1071,7 @@
   "label": "brown green brown silver",
   "detected": true,
   "predicted": "brown green brown silver",
-  "confidence": 0.9401620030403137,
+  "confidence": 0.9144887328147888,
   "warnings": [
    "rezystor ma na zdjęciu tylko 36 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1091,17 +1091,16 @@
   "background": "ozcan",
   "label": "brown green brown silver",
   "detected": true,
-  "predicted": "brown green brown silver gold",
-  "confidence": 0.4128389358520508,
+  "predicted": "brown green brown silver",
+  "confidence": 0.9316371083259583,
   "warnings": [
-   "rezystor ma na zdjęciu tylko 43 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
-   "odczyt kolorów pasków jest niepewny"
+   "rezystor ma na zdjęciu tylko 43 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": true,
-  "app_ok": false,
-  "seq_ok": false,
-  "count_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
+  "count_ok": true,
   "axis_px": 43.289721643826724,
   "tilt": 36.42117705668376,
   "diameter_px": 15.0,
@@ -1114,7 +1113,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "red green black gold",
-  "confidence": 0.9666225910186768,
+  "confidence": 0.7381845712661743,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1135,7 +1134,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.9502342343330383,
+  "confidence": 0.8772327303886414,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1156,7 +1155,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.9597460627555847,
+  "confidence": 0.960060715675354,
   "warnings": [
    "rezystor ma na zdjęciu tylko 42 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -1178,7 +1177,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.9213300943374634,
+  "confidence": 0.9125033020973206,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1199,7 +1198,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.7068202495574951,
+  "confidence": 0.582588791847229,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 48°) — fotografuj go z góry"
@@ -1221,7 +1220,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.9464102387428284,
+  "confidence": 0.9123110771179199,
   "warnings": [
    "rezystor ma na zdjęciu tylko 45 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1241,16 +1240,17 @@
   "background": "ozcan",
   "label": "brown green black gold",
   "detected": true,
-  "predicted": "red green black gold",
-  "confidence": 0.9355410933494568,
+  "predicted": "brown red green black gold",
+  "confidence": 0.35784369707107544,
   "warnings": [
-   "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
+   "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
+   "odczyt kolorów pasków jest niepewny"
   ],
   "net_ok": false,
   "vlm_ok": false,
   "app_ok": false,
   "seq_ok": false,
-  "count_ok": true,
+  "count_ok": false,
   "axis_px": 58.42088667591412,
   "tilt": 25.184092684661614,
   "diameter_px": 18.0,
@@ -1263,7 +1263,7 @@
   "label": "brown green black gold",
   "detected": true,
   "predicted": "brown green black gold",
-  "confidence": 0.9750387668609619,
+  "confidence": 0.926548182964325,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1284,7 +1284,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.7949735522270203,
+  "confidence": 0.9782540798187256,
   "warnings": [
    "rezystor ma na zdjęciu tylko 97 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1305,7 +1305,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.8011442422866821,
+  "confidence": 0.8703935146331787,
   "warnings": [
    "rezystor ma na zdjęciu tylko 120 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1326,7 +1326,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9712843894958496,
+  "confidence": 0.9309812188148499,
   "warnings": [
    "rezystor ma na zdjęciu tylko 95 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 46°) — fotografuj go z góry"
@@ -1348,7 +1348,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9563852548599243,
+  "confidence": 0.9328840374946594,
   "warnings": [
    "rezystor ma na zdjęciu tylko 123 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1369,7 +1369,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9782583117485046,
+  "confidence": 0.9781006574630737,
   "warnings": [
    "rezystor ma na zdjęciu tylko 110 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1390,7 +1390,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9917070269584656,
+  "confidence": 0.9956614375114441,
   "warnings": [
    "rezystor ma na zdjęciu tylko 106 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 53°) — fotografuj go z góry"
@@ -1412,7 +1412,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9827201962471008,
+  "confidence": 0.9854893088340759,
   "warnings": [
    "rezystor ma na zdjęciu tylko 83 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1433,7 +1433,7 @@
   "label": "brown gray yellow gold",
   "detected": true,
   "predicted": "brown gray yellow gold",
-  "confidence": 0.9226165413856506,
+  "confidence": 0.9709463119506836,
   "warnings": [
    "rezystor ma na zdjęciu tylko 114 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1454,7 +1454,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.9780407547950745,
+  "confidence": 0.9757733941078186,
   "warnings": [
    "rezystor ma na zdjęciu tylko 84 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1475,7 +1475,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.910893440246582,
+  "confidence": 0.689014196395874,
   "warnings": [
    "rezystor ma na zdjęciu tylko 79 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 54°) — fotografuj go z góry"
@@ -1497,7 +1497,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.9180766940116882,
+  "confidence": 0.7016234397888184,
   "warnings": [
    "rezystor ma na zdjęciu tylko 103 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1518,7 +1518,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.9788626432418823,
+  "confidence": 0.978463888168335,
   "warnings": [
    "rezystor ma na zdjęciu tylko 72 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1539,7 +1539,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.6258220672607422,
+  "confidence": 0.8975748419761658,
   "warnings": [
    "rezystor ma na zdjęciu tylko 134 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1582,7 +1582,7 @@
   "label": "brown black black brown gold",
   "detected": true,
   "predicted": "brown black black brown gold",
-  "confidence": 0.9101966023445129,
+  "confidence": 0.8454993367195129,
   "warnings": [
    "rezystor ma na zdjęciu tylko 101 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1603,7 +1603,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.9931655526161194,
+  "confidence": 0.9951373338699341,
   "warnings": [
    "rezystor ma na zdjęciu tylko 137 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1624,7 +1624,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.9938014149665833,
+  "confidence": 0.9952505826950073,
   "warnings": [
    "rezystor ma na zdjęciu tylko 128 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1644,16 +1644,16 @@
   "background": "ozcan",
   "label": "brown black red gold",
   "detected": true,
-  "predicted": "red black red gold",
-  "confidence": 0.6382079124450684,
+  "predicted": "brown black red gold",
+  "confidence": 0.8599615693092346,
   "warnings": [
    "rezystor ma na zdjęciu tylko 93 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 46°) — fotografuj go z góry"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
   "count_ok": true,
   "axis_px": 92.76313923105448,
   "tilt": 45.650180172836116,
@@ -1667,7 +1667,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.9479594826698303,
+  "confidence": 0.9650124311447144,
   "warnings": [
    "rezystor ma na zdjęciu tylko 137 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1688,7 +1688,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.9593396186828613,
+  "confidence": 0.9860761165618896,
   "warnings": [
    "rezystor ma na zdjęciu tylko 128 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1709,7 +1709,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown violet red gold",
-  "confidence": 0.9705693125724792,
+  "confidence": 0.9816059470176697,
   "warnings": [
    "rezystor ma na zdjęciu tylko 85 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 56°) — fotografuj go z góry"
@@ -1731,7 +1731,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.980319082736969,
+  "confidence": 0.9899473786354065,
   "warnings": [
    "rezystor ma na zdjęciu tylko 124 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 51°) — fotografuj go z góry"
@@ -1753,7 +1753,7 @@
   "label": "brown black red gold",
   "detected": true,
   "predicted": "brown black red gold",
-  "confidence": 0.9756664633750916,
+  "confidence": 0.9887073636054993,
   "warnings": [
    "rezystor ma na zdjęciu tylko 103 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1774,7 +1774,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.820280909538269,
+  "confidence": 0.9213574528694153,
   "warnings": [
    "rezystor ma na zdjęciu tylko 50 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -1796,7 +1796,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.7171410322189331,
+  "confidence": 0.8434968590736389,
   "warnings": [
    "rezystor ma na zdjęciu tylko 61 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1817,7 +1817,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.9793735146522522,
+  "confidence": 0.9581339955329895,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1838,7 +1838,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.971164345741272,
+  "confidence": 0.9700201153755188,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1859,7 +1859,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.9374465942382812,
+  "confidence": 0.9407586455345154,
   "warnings": [
    "rezystor ma na zdjęciu tylko 42 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1880,7 +1880,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.7726147770881653,
+  "confidence": 0.8087978363037109,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1901,7 +1901,7 @@
   "label": "brown black green gold",
   "detected": true,
   "predicted": "brown black green gold",
-  "confidence": 0.977745532989502,
+  "confidence": 0.9817498326301575,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1921,16 +1921,16 @@
   "background": "ozcan",
   "label": "brown black green gold",
   "detected": true,
-  "predicted": "brown black green gold brown",
-  "confidence": 0.5037679076194763,
+  "predicted": "brown black green gold",
+  "confidence": 0.7277166843414307,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
-  "count_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
+  "count_ok": true,
   "axis_px": 53.150729063673246,
   "tilt": 22.146389038551526,
   "diameter_px": 16.0,
@@ -1943,7 +1943,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9805459380149841,
+  "confidence": 0.9823166131973267,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 59°) — fotografuj go z góry"
@@ -1965,7 +1965,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9506441950798035,
+  "confidence": 0.9745526313781738,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -1986,7 +1986,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9918932914733887,
+  "confidence": 0.9859800934791565,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2007,7 +2007,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9722192287445068,
+  "confidence": 0.9789263010025024,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2028,7 +2028,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9939501285552979,
+  "confidence": 0.9966398477554321,
   "warnings": [
    "rezystor ma na zdjęciu tylko 45 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2050,7 +2050,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9729464054107666,
+  "confidence": 0.9914455413818359,
   "warnings": [
    "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2072,7 +2072,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9805487990379333,
+  "confidence": 0.9526838064193726,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2093,7 +2093,7 @@
   "label": "red black orange gold",
   "detected": true,
   "predicted": "red black orange gold",
-  "confidence": 0.9794896841049194,
+  "confidence": 0.9872706532478333,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2114,7 +2114,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9830964803695679,
+  "confidence": 0.9924208521842957,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2136,7 +2136,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9941942095756531,
+  "confidence": 0.9931338429450989,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2158,7 +2158,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.976787269115448,
+  "confidence": 0.9699594974517822,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2179,7 +2179,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9757311344146729,
+  "confidence": 0.9853432178497314,
   "warnings": [
    "rezystor ma na zdjęciu tylko 63 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2200,7 +2200,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9862831830978394,
+  "confidence": 0.9756686687469482,
   "warnings": [
    "rezystor ma na zdjęciu tylko 62 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2221,7 +2221,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9939452409744263,
+  "confidence": 0.9933289885520935,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2243,7 +2243,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9828929901123047,
+  "confidence": 0.9911665916442871,
   "warnings": [
    "rezystor ma na zdjęciu tylko 71 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2264,7 +2264,7 @@
   "label": "red red yellow gold",
   "detected": true,
   "predicted": "red red yellow gold",
-  "confidence": 0.9864908456802368,
+  "confidence": 0.911558210849762,
   "warnings": [
    "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2285,7 +2285,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9932727217674255,
+  "confidence": 0.989622175693512,
   "warnings": [
    "rezystor ma na zdjęciu tylko 107 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2306,7 +2306,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9779940843582153,
+  "confidence": 0.9829943776130676,
   "warnings": [
    "rezystor ma na zdjęciu tylko 115 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2327,7 +2327,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9751009941101074,
+  "confidence": 0.9949796199798584,
   "warnings": [
    "rezystor ma na zdjęciu tylko 105 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2348,7 +2348,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.989618718624115,
+  "confidence": 0.9881791472434998,
   "warnings": [
    "rezystor ma na zdjęciu tylko 134 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2369,7 +2369,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9916998147964478,
+  "confidence": 0.9950206875801086,
   "warnings": [
    "rezystor ma na zdjęciu tylko 132 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2390,7 +2390,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9910190105438232,
+  "confidence": 0.9591091871261597,
   "warnings": [
    "rezystor ma na zdjęciu tylko 99 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2411,7 +2411,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9895260334014893,
+  "confidence": 0.9905974864959717,
   "warnings": [
    "rezystor ma na zdjęciu tylko 64 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2432,7 +2432,7 @@
   "label": "red red brown gold",
   "detected": true,
   "predicted": "red red brown gold",
-  "confidence": 0.9524688124656677,
+  "confidence": 0.9399377703666687,
   "warnings": [
    "rezystor ma na zdjęciu tylko 121 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2453,7 +2453,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9880101084709167,
+  "confidence": 0.9920116662979126,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2474,7 +2474,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.990013062953949,
+  "confidence": 0.9923743009567261,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2495,7 +2495,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9825220704078674,
+  "confidence": 0.991646945476532,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2516,7 +2516,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9060141444206238,
+  "confidence": 0.9961256980895996,
   "warnings": [
    "rezystor ma na zdjęciu tylko 36 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2538,7 +2538,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9922922253608704,
+  "confidence": 0.9979885220527649,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2559,7 +2559,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9814931750297546,
+  "confidence": 0.9958426356315613,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2580,7 +2580,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9109328985214233,
+  "confidence": 0.8973821401596069,
   "warnings": [
    "rezystor ma na zdjęciu tylko 50 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2602,7 +2602,7 @@
   "label": "red red black gold",
   "detected": true,
   "predicted": "red red black gold",
-  "confidence": 0.9922231435775757,
+  "confidence": 0.9925751090049744,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2624,7 +2624,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9962108135223389,
+  "confidence": 0.9935604333877563,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2645,7 +2645,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9864131808280945,
+  "confidence": 0.9866376519203186,
   "warnings": [
    "rezystor ma na zdjęciu tylko 40 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2666,7 +2666,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9766066074371338,
+  "confidence": 0.9819501042366028,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2687,7 +2687,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9821752309799194,
+  "confidence": 0.9423224925994873,
   "warnings": [
    "rezystor ma na zdjęciu tylko 40 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -2709,7 +2709,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9775643944740295,
+  "confidence": 0.9748437404632568,
   "warnings": [
    "rezystor ma na zdjęciu tylko 46 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2730,7 +2730,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9815942645072937,
+  "confidence": 0.9936484694480896,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2751,7 +2751,7 @@
   "label": "red yellow orange gold",
   "detected": true,
   "predicted": "red yellow orange gold",
-  "confidence": 0.9757751226425171,
+  "confidence": 0.9944130778312683,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2772,7 +2772,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9456250071525574,
+  "confidence": 0.9691383838653564,
   "warnings": [
    "rezystor ma na zdjęciu tylko 69 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2793,7 +2793,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9234570264816284,
+  "confidence": 0.925453245639801,
   "warnings": [
    "rezystor ma na zdjęciu tylko 85 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2814,7 +2814,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9670245051383972,
+  "confidence": 0.9483487010002136,
   "warnings": [
    "rezystor ma na zdjęciu tylko 73 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2835,7 +2835,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9615753293037415,
+  "confidence": 0.9578260779380798,
   "warnings": [
    "rezystor ma na zdjęciu tylko 106 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2856,7 +2856,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9851348996162415,
+  "confidence": 0.9882506728172302,
   "warnings": [
    "rezystor ma na zdjęciu tylko 69 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2877,7 +2877,7 @@
   "label": "red violet yellow gold",
   "detected": true,
   "predicted": "red violet yellow gold",
-  "confidence": 0.9388467669487,
+  "confidence": 0.9340882301330566,
   "warnings": [
    "rezystor ma na zdjęciu tylko 78 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2897,15 +2897,15 @@
   "background": "ozcan",
   "label": "red violet black gold",
   "detected": true,
-  "predicted": "red violet black gold",
-  "confidence": 0.8776566982269287,
+  "predicted": "red violet brown gold",
+  "confidence": 0.9562389850616455,
   "warnings": [
    "rezystor ma na zdjęciu tylko 77 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": true,
+  "net_ok": false,
   "vlm_ok": false,
-  "app_ok": true,
-  "seq_ok": true,
+  "app_ok": false,
+  "seq_ok": false,
   "count_ok": true,
   "axis_px": 76.66159403508382,
   "tilt": 0.0,
@@ -2919,7 +2919,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.9806506633758545,
+  "confidence": 0.9303202629089355,
   "warnings": [
    "rezystor ma na zdjęciu tylko 107 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2940,7 +2940,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.9362667202949524,
+  "confidence": 0.9237245321273804,
   "warnings": [
    "rezystor ma na zdjęciu tylko 90 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2961,7 +2961,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.988970935344696,
+  "confidence": 0.9805862903594971,
   "warnings": [
    "rezystor ma na zdjęciu tylko 96 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -2982,7 +2982,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.94554603099823,
+  "confidence": 0.9590920209884644,
   "warnings": [
    "rezystor ma na zdjęciu tylko 107 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3003,7 +3003,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.9278882145881653,
+  "confidence": 0.9378237724304199,
   "warnings": [
    "rezystor ma na zdjęciu tylko 93 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3024,7 +3024,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.9280470609664917,
+  "confidence": 0.9678990840911865,
   "warnings": [
    "rezystor ma na zdjęciu tylko 92 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3045,7 +3045,7 @@
   "label": "red violet black gold",
   "detected": true,
   "predicted": "red violet black gold",
-  "confidence": 0.9061156511306763,
+  "confidence": 0.7208225131034851,
   "warnings": [
    "rezystor ma na zdjęciu tylko 84 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3066,7 +3066,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.8839836716651917,
+  "confidence": 0.9319407939910889,
   "warnings": [
    "rezystor ma na zdjęciu tylko 41 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3088,7 +3088,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.9541023969650269,
+  "confidence": 0.9137053489685059,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3110,7 +3110,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.9807561039924622,
+  "confidence": 0.980384349822998,
   "warnings": [
    "rezystor ma na zdjęciu tylko 46 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3131,16 +3131,17 @@
   "background": "ozcan",
   "label": "red red red brown",
   "detected": true,
-  "predicted": "red red red gold",
-  "confidence": 0.7843276262283325,
+  "predicted": "red red red brown gold",
+  "confidence": 0.49927031993865967,
   "warnings": [
-   "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
+   "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
+   "odczyt kolorów pasków jest niepewny"
   ],
-  "net_ok": true,
+  "net_ok": false,
   "vlm_ok": true,
-  "app_ok": true,
+  "app_ok": false,
   "seq_ok": false,
-  "count_ok": true,
+  "count_ok": false,
   "axis_px": 52.20153254455275,
   "tilt": 0.0,
   "diameter_px": 13.0,
@@ -3153,7 +3154,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.9730546474456787,
+  "confidence": 0.9710738658905029,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3174,7 +3175,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.8877557516098022,
+  "confidence": 0.6379212141036987,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3196,7 +3197,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.8266862034797668,
+  "confidence": 0.9836919903755188,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3217,7 +3218,7 @@
   "label": "red red red gold",
   "detected": true,
   "predicted": "red red red gold",
-  "confidence": 0.9254250526428223,
+  "confidence": 0.9511537551879883,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3238,7 +3239,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.9298414587974548,
+  "confidence": 0.9236723780632019,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -3257,7 +3258,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.8475565910339355,
+  "confidence": 0.9594922661781311,
   "warnings": [
    "rezystor ma na zdjęciu tylko 140 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3278,7 +3279,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.9800441265106201,
+  "confidence": 0.9822397232055664,
   "warnings": [
    "rezystor ma na zdjęciu tylko 117 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3299,7 +3300,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.9720160961151123,
+  "confidence": 0.9800348877906799,
   "warnings": [
    "rezystor ma na zdjęciu tylko 106 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3320,7 +3321,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.871208131313324,
+  "confidence": 0.8957545161247253,
   "warnings": [
    "rezystor ma na zdjęciu tylko 124 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 53°) — fotografuj go z góry"
@@ -3342,7 +3343,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.9505863785743713,
+  "confidence": 0.9589173793792725,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": false,
@@ -3361,7 +3362,7 @@
   "label": "red black gold gold",
   "detected": true,
   "predicted": "red black gold gold",
-  "confidence": 0.9661621451377869,
+  "confidence": 0.9633257389068604,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -3380,7 +3381,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9638352990150452,
+  "confidence": 0.9893585443496704,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3401,7 +3402,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9810947775840759,
+  "confidence": 0.994192361831665,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3423,7 +3424,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9840800166130066,
+  "confidence": 0.9826531410217285,
   "warnings": [
    "rezystor ma na zdjęciu tylko 64 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3444,7 +3445,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9825640320777893,
+  "confidence": 0.9928688406944275,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3465,7 +3466,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.833924412727356,
+  "confidence": 0.7992210984230042,
   "warnings": [
    "rezystor ma na zdjęciu tylko 44 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 50°) — fotografuj go z góry"
@@ -3487,7 +3488,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9531790614128113,
+  "confidence": 0.9668931365013123,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3508,7 +3509,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9900244474411011,
+  "confidence": 0.9908238053321838,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3529,7 +3530,7 @@
   "label": "orange orange brown gold",
   "detected": true,
   "predicted": "orange orange brown gold",
-  "confidence": 0.9772003293037415,
+  "confidence": 0.9923382997512817,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -3551,7 +3552,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9902306199073792,
+  "confidence": 0.9890466332435608,
   "warnings": [
    "rezystor ma na zdjęciu tylko 84 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3572,7 +3573,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9843101501464844,
+  "confidence": 0.9796765446662903,
   "warnings": [
    "rezystor ma na zdjęciu tylko 84 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3593,7 +3594,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9949920177459717,
+  "confidence": 0.9980284571647644,
   "warnings": [
    "rezystor ma na zdjęciu tylko 83 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3614,7 +3615,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9890177845954895,
+  "confidence": 0.995660126209259,
   "warnings": [
    "rezystor ma na zdjęciu tylko 102 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 46°) — fotografuj go z góry"
@@ -3636,7 +3637,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9906716346740723,
+  "confidence": 0.9919631481170654,
   "warnings": [
    "rezystor ma na zdjęciu tylko 85 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3657,7 +3658,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9925859570503235,
+  "confidence": 0.9974525570869446,
   "warnings": [
    "rezystor ma na zdjęciu tylko 96 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3678,7 +3679,7 @@
   "label": "orange orange orange gold",
   "detected": true,
   "predicted": "orange orange orange gold",
-  "confidence": 0.9941921830177307,
+  "confidence": 0.9929751753807068,
   "warnings": [
    "rezystor ma na zdjęciu tylko 104 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3699,7 +3700,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9862123131752014,
+  "confidence": 0.9849942922592163,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3720,7 +3721,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9888240694999695,
+  "confidence": 0.9892829656600952,
   "warnings": [
    "rezystor ma na zdjęciu tylko 50 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3741,7 +3742,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9911935329437256,
+  "confidence": 0.9924982190132141,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 61°) — fotografuj go z góry"
@@ -3763,7 +3764,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9481180310249329,
+  "confidence": 0.9738119840621948,
   "warnings": [
    "rezystor ma na zdjęciu tylko 42 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3784,7 +3785,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9922426342964172,
+  "confidence": 0.9961566925048828,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3805,7 +3806,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9839470386505127,
+  "confidence": 0.9882314801216125,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3826,7 +3827,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.9230746626853943,
+  "confidence": 0.9888495802879333,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3847,7 +3848,7 @@
   "label": "orange white red gold",
   "detected": true,
   "predicted": "orange white red gold",
-  "confidence": 0.8601995706558228,
+  "confidence": 0.9856549501419067,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3868,7 +3869,7 @@
   "label": "yellow violet gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.9703219532966614,
+  "confidence": 0.9843028783798218,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": false,
@@ -3887,7 +3888,7 @@
   "label": "yellow blue gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.9802828431129456,
+  "confidence": 0.9895220398902893,
   "warnings": [
    "rezystor sfotografowany pod dużym kątem (ok. 46°) — fotografuj go z góry"
   ],
@@ -3908,7 +3909,7 @@
   "label": "yellow violet silver gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.981344997882843,
+  "confidence": 0.9903786778450012,
   "warnings": [
    "rezystor ma na zdjęciu tylko 139 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -3929,7 +3930,7 @@
   "label": "yellow blue gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.9752631187438965,
+  "confidence": 0.9822286367416382,
   "warnings": [
    "rezystor ma na zdjęciu tylko 147 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 50°) — fotografuj go z góry"
@@ -3951,7 +3952,7 @@
   "label": "yellow violet gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.9523438215255737,
+  "confidence": 0.9911971092224121,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -3970,7 +3971,7 @@
   "label": "yellow blue gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.984645664691925,
+  "confidence": 0.9936529994010925,
   "warnings": [
    "rezystor ma na zdjęciu tylko 141 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 48°) — fotografuj go z góry"
@@ -3992,7 +3993,7 @@
   "label": "yellow violet gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.9868618845939636,
+  "confidence": 0.9529111385345459,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -4011,7 +4012,7 @@
   "label": "yellow violet gray gold",
   "detected": true,
   "predicted": "yellow violet silver gold",
-  "confidence": 0.97090083360672,
+  "confidence": 0.9890806078910828,
   "warnings": [
    "rezystor sfotografowany pod dużym kątem (ok. 48°) — fotografuj go z góry"
   ],
@@ -4032,7 +4033,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9874246716499329,
+  "confidence": 0.994803249835968,
   "warnings": [
    "rezystor ma na zdjęciu tylko 59 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4053,7 +4054,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9794920682907104,
+  "confidence": 0.9746055603027344,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4074,7 +4075,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9384474754333496,
+  "confidence": 0.9681017398834229,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4095,7 +4096,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9888750910758972,
+  "confidence": 0.9877884984016418,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4116,7 +4117,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9767571091651917,
+  "confidence": 0.9842738509178162,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -4138,7 +4139,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9114901423454285,
+  "confidence": 0.5216788649559021,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -4160,7 +4161,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9862827062606812,
+  "confidence": 0.9787341952323914,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4181,7 +4182,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9637531042098999,
+  "confidence": 0.9867487549781799,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4202,7 +4203,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9825807809829712,
+  "confidence": 0.9942152500152588,
   "warnings": [
    "rezystor ma na zdjęciu tylko 103 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4223,7 +4224,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9707475900650024,
+  "confidence": 0.9845427870750427,
   "warnings": [
    "rezystor ma na zdjęciu tylko 92 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4244,7 +4245,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9799189567565918,
+  "confidence": 0.9780936241149902,
   "warnings": [
    "rezystor ma na zdjęciu tylko 95 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4265,7 +4266,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9877421259880066,
+  "confidence": 0.9903208017349243,
   "warnings": [
    "rezystor ma na zdjęciu tylko 86 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 62°) — fotografuj go z góry"
@@ -4287,7 +4288,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9887133836746216,
+  "confidence": 0.9851676225662231,
   "warnings": [
    "rezystor ma na zdjęciu tylko 98 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4308,7 +4309,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9862508773803711,
+  "confidence": 0.9891085624694824,
   "warnings": [
    "rezystor ma na zdjęciu tylko 91 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4329,7 +4330,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9271301031112671,
+  "confidence": 0.9507858753204346,
   "warnings": [
    "rezystor ma na zdjęciu tylko 113 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4350,7 +4351,7 @@
   "label": "yellow violet brown gold",
   "detected": true,
   "predicted": "yellow violet brown gold",
-  "confidence": 0.9901584386825562,
+  "confidence": 0.9934508204460144,
   "warnings": [
    "rezystor ma na zdjęciu tylko 106 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4371,7 +4372,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9899563789367676,
+  "confidence": 0.9888940453529358,
   "warnings": [
    "rezystor ma na zdjęciu tylko 58 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -4393,7 +4394,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9797821640968323,
+  "confidence": 0.9949294328689575,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4414,7 +4415,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.986085057258606,
+  "confidence": 0.9950639009475708,
   "warnings": [
    "rezystor ma na zdjęciu tylko 44 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 47°) — fotografuj go z góry"
@@ -4436,7 +4437,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9512969255447388,
+  "confidence": 0.9725096821784973,
   "warnings": [
    "rezystor ma na zdjęciu tylko 60 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4457,7 +4458,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9421696662902832,
+  "confidence": 0.937649130821228,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4478,7 +4479,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9830415844917297,
+  "confidence": 0.9820470809936523,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4499,7 +4500,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9871712923049927,
+  "confidence": 0.9933423399925232,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4520,7 +4521,7 @@
   "label": "yellow violet red gold",
   "detected": true,
   "predicted": "yellow violet red gold",
-  "confidence": 0.9836909770965576,
+  "confidence": 0.9919926524162292,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4541,7 +4542,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9916636943817139,
+  "confidence": 0.9958139657974243,
   "warnings": [
    "rezystor ma na zdjęciu tylko 98 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4562,7 +4563,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.996613085269928,
+  "confidence": 0.9956339597702026,
   "warnings": [
    "rezystor ma na zdjęciu tylko 120 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4583,7 +4584,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9876797199249268,
+  "confidence": 0.9931910037994385,
   "warnings": [
    "rezystor ma na zdjęciu tylko 144 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4604,7 +4605,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9836962819099426,
+  "confidence": 0.9960252642631531,
   "warnings": [
    "rezystor ma na zdjęciu tylko 136 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 52°) — fotografuj go z góry"
@@ -4626,7 +4627,7 @@
   "label": "green blue black red gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9904612302780151,
+  "confidence": 0.9961877465248108,
   "warnings": [
    "rezystor ma na zdjęciu tylko 141 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4647,7 +4648,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9876728653907776,
+  "confidence": 0.97691410779953,
   "warnings": [
    "rezystor ma na zdjęciu tylko 141 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4668,7 +4669,7 @@
   "label": "green blue orange gold",
   "detected": true,
   "predicted": "green blue orange gold",
-  "confidence": 0.9612333178520203,
+  "confidence": 0.9742870330810547,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -4687,7 +4688,7 @@
   "label": "green brown black brown brown",
   "detected": true,
   "predicted": "green brown black brown brown",
-  "confidence": 0.7651951313018799,
+  "confidence": 0.8982594609260559,
   "warnings": [
    "rezystor ma na zdjęciu tylko 43 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4708,7 +4709,7 @@
   "label": "green brown black brown brown",
   "detected": true,
   "predicted": "green brown black brown brown",
-  "confidence": 0.8191720247268677,
+  "confidence": 0.8562091588973999,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4729,7 +4730,7 @@
   "label": "green brown black brown brown",
   "detected": true,
   "predicted": "brown brown black orange green",
-  "confidence": 0.9623581171035767,
+  "confidence": 0.6768748164176941,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4750,7 +4751,7 @@
   "label": "green brown red gold",
   "detected": true,
   "predicted": "green brown red gold",
-  "confidence": 0.9896325469017029,
+  "confidence": 0.9807604551315308,
   "warnings": [
    "rezystor ma na zdjęciu tylko 86 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4771,7 +4772,7 @@
   "label": "green brown red gold",
   "detected": true,
   "predicted": "green brown red gold",
-  "confidence": 0.992725133895874,
+  "confidence": 0.9919805526733398,
   "warnings": [
    "rezystor ma na zdjęciu tylko 83 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4792,7 +4793,7 @@
   "label": "green brown black brown brown",
   "detected": true,
   "predicted": "brown brown black black brown",
-  "confidence": 0.9442772269248962,
+  "confidence": 0.8969171643257141,
   "warnings": [
    "rezystor ma na zdjęciu tylko 40 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4813,7 +4814,7 @@
   "label": "green brown red gold",
   "detected": true,
   "predicted": "green brown red gold",
-  "confidence": 0.9735450744628906,
+  "confidence": 0.9801396131515503,
   "warnings": [
    "rezystor ma na zdjęciu tylko 70 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4834,7 +4835,7 @@
   "label": "green brown red gold",
   "detected": true,
   "predicted": "green brown red gold",
-  "confidence": 0.851171612739563,
+  "confidence": 0.9863694310188293,
   "warnings": [
    "rezystor ma na zdjęciu tylko 73 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4855,7 +4856,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9906637668609619,
+  "confidence": 0.9858818650245667,
   "warnings": [
    "rezystor ma na zdjęciu tylko 70 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -4877,7 +4878,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9887387156486511,
+  "confidence": 0.9969402551651001,
   "warnings": [
    "rezystor ma na zdjęciu tylko 89 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4898,7 +4899,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.995116114616394,
+  "confidence": 0.9892246127128601,
   "warnings": [
    "rezystor ma na zdjęciu tylko 87 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4919,7 +4920,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9832766652107239,
+  "confidence": 0.9940656423568726,
   "warnings": [
    "rezystor ma na zdjęciu tylko 83 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4940,7 +4941,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9807208180427551,
+  "confidence": 0.9900912046432495,
   "warnings": [
    "rezystor ma na zdjęciu tylko 70 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4961,7 +4962,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9815708994865417,
+  "confidence": 0.9930299520492554,
   "warnings": [
    "rezystor ma na zdjęciu tylko 70 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -4982,7 +4983,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.9889129996299744,
+  "confidence": 0.992430567741394,
   "warnings": [
    "rezystor ma na zdjęciu tylko 91 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5003,7 +5004,7 @@
   "label": "green blue red gold",
   "detected": true,
   "predicted": "green blue red gold",
-  "confidence": 0.983548104763031,
+  "confidence": 0.9963110685348511,
   "warnings": [
    "rezystor ma na zdjęciu tylko 79 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5024,7 +5025,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9831819534301758,
+  "confidence": 0.9910643696784973,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -5046,7 +5047,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9823208451271057,
+  "confidence": 0.990429162979126,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5067,7 +5068,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9655716419219971,
+  "confidence": 0.9954265356063843,
   "warnings": [
    "rezystor ma na zdjęciu tylko 54 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5088,7 +5089,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9701228737831116,
+  "confidence": 0.9817678928375244,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -5110,7 +5111,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9844411611557007,
+  "confidence": 0.9877306222915649,
   "warnings": [
    "rezystor ma na zdjęciu tylko 50 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5131,7 +5132,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9146150350570679,
+  "confidence": 0.9567478895187378,
   "warnings": [
    "rezystor ma na zdjęciu tylko 47 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5152,7 +5153,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9367247223854065,
+  "confidence": 0.9531643390655518,
   "warnings": [
    "rezystor ma na zdjęciu tylko 48 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5173,7 +5174,7 @@
   "label": "blue red brown gold",
   "detected": true,
   "predicted": "blue red brown gold",
-  "confidence": 0.9568968415260315,
+  "confidence": 0.9001622796058655,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5194,7 +5195,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9783269762992859,
+  "confidence": 0.9619970917701721,
   "warnings": [
    "rezystor ma na zdjęciu tylko 142 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5215,7 +5216,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9908384084701538,
+  "confidence": 0.9768196940422058,
   "warnings": [
    "rezystor ma na zdjęciu tylko 116 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5236,7 +5237,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9677451848983765,
+  "confidence": 0.9722924828529358,
   "warnings": [
    "rezystor ma na zdjęciu tylko 141 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5257,7 +5258,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9751153588294983,
+  "confidence": 0.9549401998519897,
   "warnings": [
    "rezystor ma na zdjęciu tylko 139 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5278,7 +5279,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9435288906097412,
+  "confidence": 0.9560518860816956,
   "warnings": [
    "rezystor ma na zdjęciu tylko 137 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5299,7 +5300,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9685817956924438,
+  "confidence": 0.9583083391189575,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -5318,7 +5319,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9865480065345764,
+  "confidence": 0.9654818177223206,
   "warnings": [],
   "net_ok": true,
   "vlm_ok": true,
@@ -5337,7 +5338,7 @@
   "label": "blue gray orange gold",
   "detected": true,
   "predicted": "blue gray orange gold",
-  "confidence": 0.9876681566238403,
+  "confidence": 0.9881975650787354,
   "warnings": [
    "rezystor ma na zdjęciu tylko 139 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5358,7 +5359,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.9702248573303223,
+  "confidence": 0.9760023355484009,
   "warnings": [
    "rezystor ma na zdjęciu tylko 55 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 61°) — fotografuj go z góry"
@@ -5380,7 +5381,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.9706149697303772,
+  "confidence": 0.9731028079986572,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5401,7 +5402,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.9650492072105408,
+  "confidence": 0.9796594381332397,
   "warnings": [
    "rezystor ma na zdjęciu tylko 62 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5422,7 +5423,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.8081352710723877,
+  "confidence": 0.6523087024688721,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5443,7 +5444,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.9398414492607117,
+  "confidence": 0.9857827425003052,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 55°) — fotografuj go z góry"
@@ -5465,7 +5466,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.9791805148124695,
+  "confidence": 0.9920259118080139,
   "warnings": [
    "rezystor ma na zdjęciu tylko 64 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5485,15 +5486,15 @@
   "background": "ozcan",
   "label": "blue gray gold gold",
   "detected": true,
-  "predicted": "blue gray gold brown",
-  "confidence": 0.6817830204963684,
+  "predicted": "blue gray brown brown",
+  "confidence": 0.772283136844635,
   "warnings": [
    "rezystor ma na zdjęciu tylko 66 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "rezystor sfotografowany pod dużym kątem (ok. 51°) — fotografuj go z góry"
   ],
-  "net_ok": true,
+  "net_ok": false,
   "vlm_ok": false,
-  "app_ok": true,
+  "app_ok": false,
   "seq_ok": false,
   "count_ok": true,
   "axis_px": 65.73431371817918,
@@ -5508,7 +5509,7 @@
   "label": "blue gray gold gold",
   "detected": true,
   "predicted": "blue gray gold gold",
-  "confidence": 0.959740161895752,
+  "confidence": 0.9785420894622803,
   "warnings": [
    "rezystor ma na zdjęciu tylko 79 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5529,7 +5530,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.939752459526062,
+  "confidence": 0.9937751293182373,
   "warnings": [
    "rezystor ma na zdjęciu tylko 56 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5550,7 +5551,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.939429521560669,
+  "confidence": 0.9950491786003113,
   "warnings": [
    "rezystor ma na zdjęciu tylko 51 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5571,7 +5572,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.9603036642074585,
+  "confidence": 0.9935097098350525,
   "warnings": [
    "rezystor ma na zdjęciu tylko 49 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5592,7 +5593,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.9691030979156494,
+  "confidence": 0.9880149960517883,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5613,7 +5614,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.7574198842048645,
+  "confidence": 0.7039898037910461,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5634,7 +5635,7 @@
   "label": "violet green red gold",
   "detected": true,
   "predicted": "violet green red gold",
-  "confidence": 0.9523947834968567,
+  "confidence": 0.7499750256538391,
   "warnings": [
    "rezystor ma na zdjęciu tylko 53 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -5655,16 +5656,16 @@
   "background": "ozcan",
   "label": "violet green red gold",
   "detected": true,
-  "predicted": "violet green red gold gold",
-  "confidence": 0.5056396126747131,
+  "predicted": "violet green red gold",
+  "confidence": 0.9734353423118591,
   "warnings": [
    "rezystor ma na zdjęciu tylko 57 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
-  "count_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
+  "count_ok": true,
   "axis_px": 57.3149195236284,
   "tilt": 0.0,
   "diameter_px": 12.0,
@@ -5677,7 +5678,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9926614165306091,
+  "confidence": 0.9822944402694702,
   "warnings": [
    "rezystor ma na zdjęciu tylko 69 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -5699,7 +5700,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9781311750411987,
+  "confidence": 0.9882985949516296,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5720,7 +5721,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.94047611951828,
+  "confidence": 0.9122670292854309,
   "warnings": [
    "rezystor ma na zdjęciu tylko 77 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5740,15 +5741,15 @@
   "background": "ozcan",
   "label": "gray red brown gold",
   "detected": true,
-  "predicted": "gray red brown gold",
-  "confidence": 0.8990139365196228,
+  "predicted": "gray orange brown gold",
+  "confidence": 0.9451826810836792,
   "warnings": [
    "rezystor ma na zdjęciu tylko 106 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": true,
+  "net_ok": false,
   "vlm_ok": true,
-  "app_ok": true,
-  "seq_ok": true,
+  "app_ok": false,
+  "seq_ok": false,
   "count_ok": true,
   "axis_px": 106.0,
   "tilt": 17.562091573145047,
@@ -5762,7 +5763,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9572080969810486,
+  "confidence": 0.8856599926948547,
   "warnings": [
    "rezystor ma na zdjęciu tylko 86 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5783,7 +5784,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9721971154212952,
+  "confidence": 0.9616725444793701,
   "warnings": [
    "rezystor ma na zdjęciu tylko 85 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5804,7 +5805,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9909060597419739,
+  "confidence": 0.9964694976806641,
   "warnings": [
    "rezystor ma na zdjęciu tylko 83 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5825,7 +5826,7 @@
   "label": "gray red brown gold",
   "detected": true,
   "predicted": "gray red brown gold",
-  "confidence": 0.9666347503662109,
+  "confidence": 0.9894221425056458,
   "warnings": [
    "rezystor ma na zdjęciu tylko 88 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5846,7 +5847,7 @@
   "label": "gray red red gold",
   "detected": true,
   "predicted": "gray red red gold",
-  "confidence": 0.9687728881835938,
+  "confidence": 0.9940298199653625,
   "warnings": [
    "rezystor ma na zdjęciu tylko 73 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5889,7 +5890,7 @@
   "label": "gray red red gold",
   "detected": true,
   "predicted": "red red gold",
-  "confidence": 0.6950011253356934,
+  "confidence": 0.7714360356330872,
   "warnings": [
    "rezystor ma na zdjęciu tylko 40 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
    "zdjęcie rezystora jest nieostre"
@@ -5911,7 +5912,7 @@
   "label": "gray red red gold",
   "detected": true,
   "predicted": "gray red red gold",
-  "confidence": 0.9904841184616089,
+  "confidence": 0.992924690246582,
   "warnings": [
    "rezystor ma na zdjęciu tylko 52 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5932,7 +5933,7 @@
   "label": "gray red red gold",
   "detected": true,
   "predicted": "gray red red gold",
-  "confidence": 0.98264080286026,
+  "confidence": 0.9679778218269348,
   "warnings": [
    "rezystor ma na zdjęciu tylko 65 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
@@ -5952,16 +5953,15 @@
   "background": "ozcan",
   "label": "gray red red gold",
   "detected": true,
-  "predicted": "white red red gold",
-  "confidence": 0.45119088888168335,
+  "predicted": "gray red red gold",
+  "confidence": 0.9301973581314087,
   "warnings": [
-   "rezystor ma na zdjęciu tylko 68 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości",
-   "odczyt kolorów pasków jest niepewny"
+   "rezystor ma na zdjęciu tylko 68 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
   "count_ok": true,
   "axis_px": 68.41052550594829,
   "tilt": 0.0,
@@ -5974,16 +5974,16 @@
   "background": "ozcan",
   "label": "gray red red gold",
   "detected": true,
-  "predicted": "gray red red gold gold",
-  "confidence": 0.7956977486610413,
+  "predicted": "gray red red gold",
+  "confidence": 0.9856814742088318,
   "warnings": [
    "rezystor ma na zdjęciu tylko 56 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],
-  "net_ok": false,
+  "net_ok": true,
   "vlm_ok": false,
-  "app_ok": false,
-  "seq_ok": false,
-  "count_ok": false,
+  "app_ok": true,
+  "seq_ok": true,
+  "count_ok": true,
   "axis_px": 55.569775957799216,
   "tilt": 0.0,
   "diameter_px": 6.0,
@@ -5996,7 +5996,7 @@
   "label": "gray red red gold",
   "detected": true,
   "predicted": "gray red red gold",
-  "confidence": 0.9885525107383728,
+  "confidence": 0.9873668551445007,
   "warnings": [
    "rezystor ma na zdjęciu tylko 68 px długości (zalecane co najmniej 150 px) — zrób zdjęcie z bliższej odległości"
   ],

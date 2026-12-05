@@ -1,45 +1,45 @@
 # Evaluation — split `val_ozcan`
 
-Model trained 2026-11-27, validation at export: 97.0% value.
+Model trained 2026-12-05, validation at export: 98.5% value.
 
 | measure | value |
 |---|---|
 | resistors | 74 |
 | VLM gave a usable axis | 100.0% |
-| **value correct — band network** | **93.2%** |
-| value correct — app (network, VLM value when no reading) | 93.2% |
+| **value correct — band network** | **95.9%** |
+| value correct — app (network, VLM value when no reading) | 95.9% |
 | value correct — VLM alone | 48.6% |
-| exact band sequence | 90.5% |
-| band count | 95.9% |
+| exact band sequence | 93.2% |
+| band count | 98.6% |
 | readings with a warning | 68 (92%) |
-| value correct without / with a warning | 100.0% / 92.6% |
+| value correct without / with a warning | 100.0% / 95.6% |
 
 ## By body
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| other | 74 | 93.2% | 90.5% |
+| other | 74 | 95.9% | 93.2% |
 
 ## By background
 
 | group | n | value (network) | sequence |
 |---|---|---|---|
-| ozcan | 74 | 93.2% | 90.5% |
+| ozcan | 74 | 95.9% | 93.2% |
 
 ## Colour recall (sequence alignment)
 
 | colour | n | recall |
 |---|---|---|
-| gold | 70 | 95.7% |
+| gold | 70 | 98.6% |
 | brown | 54 | 96.3% |
 | red | 46 | 100.0% |
 | black | 38 | 100.0% |
 | orange | 20 | 100.0% |
-| green | 18 | 100.0% |
+| green | 18 | 94.4% |
 | yellow | 16 | 100.0% |
 | violet | 13 | 100.0% |
-| gray | 12 | 75.0% |
-| blue | 11 | 81.8% |
+| gray | 12 | 83.3% |
+| blue | 11 | 90.9% |
 | silver | 3 | 66.7% |
 | white | 2 | 100.0% |
 
@@ -47,10 +47,10 @@ Model trained 2026-11-27, validation at export: 97.0% value.
 
 | confidence | n | value correct |
 |---|---|---|
-| 0.0–0.5 | 1 | 0.0% |
-| 0.5–0.7 | 5 | 40.0% |
+| 0.0–0.5 | 0 | - |
+| 0.5–0.7 | 2 | 50.0% |
 | 0.7–0.9 | 9 | 100.0% |
-| 0.9–1.0 | 59 | 98.3% |
+| 0.9–1.0 | 63 | 96.8% |
 
 ## Warnings
 
@@ -99,7 +99,6 @@ Model trained 2026-11-27, validation at export: 97.0% value.
 | rezystor ma na zdjęciu tylko 85 px długości | 1 |
 | rezystor ma na zdjęciu tylko 55 px długości | 1 |
 | rezystor ma na zdjęciu tylko 127 px długości | 1 |
-| odczyt kolorów pasków jest niepewny | 1 |
 | rezystor ma na zdjęciu tylko 67 px długości | 1 |
 | rezystor ma na zdjęciu tylko 84 px długości | 1 |
 | rezystor ma na zdjęciu tylko 60 px długości | 1 |

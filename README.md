@@ -14,7 +14,7 @@ Engineering thesis, Wrocław University of Science and Technology.
 | `backend/models/` | trained network (`band_net.onnx`) and its parameters (`band_net.json`) |
 | `frontend/` | Flutter app (tested on the Android emulator) |
 | `training/` | network training (`train.py`, `model.py`) and evaluation (`evaluate.py`, `emulator_cv.py`) |
-| `training/runs/` | configuration of the final model and its latest results |
+| `training/runs/` | configuration of the final model and its current results (see `training/runs/README.md`) |
 | `testing/` | unit tests |
 
 The barrettotte photo set, the own board photos and the data derived from them (Gemini answers,
@@ -67,7 +67,7 @@ With the barrettotte data from the repository all tests pass except the one that
 | `search.py` | hyper-parameter search |
 | `evaluate.py`, `emulator_cv.py` | evaluation through the app's reading code; grouped cross-validation on board photos |
 | `calibrate.py` | warning thresholds of the exported model |
-| `runs/` | configuration of the final model (`frames.json`) and its latest results |
+| `runs/` | configuration of the final model (`frames.json`) and its current results; `runs/README.md` lists which files are current |
 
 From a fresh clone (barrettotte photos and board photos, no Gemini queries):
 
