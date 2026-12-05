@@ -1,0 +1,148 @@
+{
+ "image": "plytka/plytka_7.jpg",
+ "sha1": "0b3b8ac71c49a42db099489a8c89a08f02869c61",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 2000,
+ "height": 924,
+ "error": null,
+ "raw_text": "Resistor||THT|371 427 428 501|424 496 373 430\nResistor||THT|400 390 458 443|400 417 457 417\nResistor||THT|494 468 556 520|494 493 554 494\nResistor||THT|510 388 568 440|510 415 567 414\nResistor||THT|560 456 610 507|560 488 607 472\nResistor||THT|622 411 672 489|625 417 669 483",
+ "latency_s": 5.794,
+ "usage": {
+  "input": 1316,
+  "output": 227,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    742,
+    395,
+    856,
+    463
+   ],
+   "axis": [
+    [
+     848,
+     458
+    ],
+    [
+     746,
+     397
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    800,
+    360,
+    916,
+    409
+   ],
+   "axis": [
+    [
+     800,
+     385
+    ],
+    [
+     914,
+     385
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    988,
+    432,
+    1112,
+    480
+   ],
+   "axis": [
+    [
+     988,
+     456
+    ],
+    [
+     1108,
+     456
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    1020,
+    359,
+    1136,
+    407
+   ],
+   "axis": [
+    [
+     1020,
+     383
+    ],
+    [
+     1134,
+     383
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    1120,
+    421,
+    1220,
+    468
+   ],
+   "axis": [
+    [
+     1120,
+     451
+    ],
+    [
+     1214,
+     436
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    1244,
+    380,
+    1344,
+    452
+   ],
+   "axis": [
+    [
+     1250,
+     385
+    ],
+    [
+     1338,
+     446
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "image": "119aea0a-efb6-4817-a4ed-7129897c1cfb.jpg",
+ "sha1": "6a7e15219abbedcd6b86713ac5bc427788e394c7",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 947,
+ "height": 2048,
+ "error": null,
+ "raw_text": "LED||THT|407 60 750 269\nTransistor||THT|313 97 458 214\nResistor|220|THT|462 308 644 416|486 322 626 409\nResistor|47000|THT|187 477 357 598|289 486 211 590\nCapacitor||THT|0 0 85 91\nIC||THT|0 144 86 328\n",
+ "latency_s": 3.502,
+ "usage": {
+  "input": 1316,
+  "output": 162,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    385,
+    123,
+    710,
+    551
+   ],
+   "axis": null
+  },
+  {
+   "type": "Transistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    296,
+    199,
+    434,
+    438
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "220",
+   "technology": "THT",
+   "box": [
+    438,
+    631,
+    610,
+    852
+   ],
+   "axis": [
+    [
+     460,
+     659
+    ],
+    [
+     593,
+     838
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "47000",
+   "technology": "THT",
+   "box": [
+    177,
+    977,
+    338,
+    1225
+   ],
+   "axis": [
+    [
+     274,
+     995
+    ],
+    [
+     200,
+     1208
+    ]
+   ]
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    0,
+    0,
+    80,
+    186
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    0,
+    295,
+    81,
+    672
+   ],
+   "axis": null
+  }
+ ]
+}

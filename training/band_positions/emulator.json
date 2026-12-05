@@ -1,0 +1,2276 @@
+{
+ "emulator/06b8ff1f-dc3d-4c48-b2d7-e3c5691f82c4.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    39.0,
+    118.0
+   ],
+   [
+    98.0,
+    41.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0856,
+    "end": 0.1477
+   },
+   {
+    "colour": "violet",
+    "start": 0.31,
+    "end": 0.3927
+   },
+   {
+    "colour": "orange",
+    "start": 0.5245,
+    "end": 0.5808
+   },
+   {
+    "colour": "gold",
+    "start": 0.7061,
+    "end": 0.7602
+   }
+  ],
+  "time": "2026-11-24T12:56:28"
+ },
+ "emulator/06b8ff1f-dc3d-4c48-b2d7-e3c5691f82c4.jpg#7": {
+  "status": "ok",
+  "axis": [
+   [
+    36.0,
+    60.0
+   ],
+   [
+    135.0,
+    60.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.1672,
+    "end": 0.2176
+   },
+   {
+    "colour": "orange",
+    "start": 0.3487,
+    "end": 0.4092
+   },
+   {
+    "colour": "red",
+    "start": 0.5,
+    "end": 0.5605
+   },
+   {
+    "colour": "gold",
+    "start": 0.7353,
+    "end": 0.7958
+   }
+  ],
+  "time": "2026-11-24T12:56:32"
+ },
+ "emulator/0be95b0f-2f43-41a9-a6e2-9c62785cdfd5.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    296.0,
+    285.0
+   ],
+   [
+    108.0,
+    129.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0331,
+    "end": 0.115
+   },
+   {
+    "colour": "violet",
+    "start": 0.3321,
+    "end": 0.4222
+   },
+   {
+    "colour": "orange",
+    "start": 0.5901,
+    "end": 0.672
+   },
+   {
+    "colour": "gold",
+    "start": 0.8427,
+    "end": 0.9026
+   }
+  ],
+  "time": "2026-11-24T12:56:34"
+ },
+ "emulator/0be95b0f-2f43-41a9-a6e2-9c62785cdfd5.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    96.0,
+    120.0
+   ],
+   [
+    304.0,
+    185.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0031,
+    "end": 0.0489
+   },
+   {
+    "colour": "red",
+    "start": 0.2366,
+    "end": 0.3099
+   },
+   {
+    "colour": "red",
+    "start": 0.3832,
+    "end": 0.4519
+   },
+   {
+    "colour": "gold",
+    "start": 0.5777,
+    "end": 0.6379
+   }
+  ],
+  "time": "2026-11-24T12:56:39"
+ },
+ "emulator/119aea0a-efb6-4817-a4ed-7129897c1cfb.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    176.0,
+    97.0
+   ],
+   [
+    102.0,
+    310.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": -0.035,
+    "end": 0.0503
+   },
+   {
+    "colour": "violet",
+    "start": 0.2539,
+    "end": 0.3471
+   },
+   {
+    "colour": "orange",
+    "start": 0.5084,
+    "end": 0.6
+   },
+   {
+    "colour": "gold",
+    "start": 0.7519,
+    "end": 0.8119
+   }
+  ],
+  "time": "2026-11-24T12:56:52"
+ },
+ "emulator/1acd21d3-ef6e-4120-a429-11b0adf5fe0d.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    162.0,
+    94.0
+   ],
+   [
+    82.0,
+    252.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0652,
+    "end": 0.1318
+   },
+   {
+    "colour": "violet",
+    "start": 0.3535,
+    "end": 0.438
+   },
+   {
+    "colour": "orange",
+    "start": 0.6014,
+    "end": 0.7028
+   },
+   {
+    "colour": "gold",
+    "start": 0.8512,
+    "end": 0.9114
+   }
+  ],
+  "time": "2026-11-24T12:57:07"
+ },
+ "emulator/1acd21d3-ef6e-4120-a429-11b0adf5fe0d.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    134.0,
+    198.0
+   ],
+   [
+    80.0,
+    63.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": -0.0966,
+    "end": -0.0276
+   },
+   {
+    "colour": "red",
+    "start": 0.1862,
+    "end": 0.2966
+   },
+   {
+    "colour": "red",
+    "start": 0.3793,
+    "end": 0.4828
+   },
+   {
+    "colour": "gold",
+    "start": 0.5468,
+    "end": 0.6
+   }
+  ],
+  "time": "2026-11-24T12:57:10"
+ },
+ "emulator/25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    140.0,
+    354.0
+   ],
+   [
+    136.0,
+    104.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.07,
+    "end": 0.15
+   },
+   {
+    "colour": "orange",
+    "start": 0.286,
+    "end": 0.35
+   },
+   {
+    "colour": "red",
+    "start": 0.478,
+    "end": 0.542
+   },
+   {
+    "colour": "gold",
+    "start": 0.7621,
+    "end": 0.8373
+   }
+  ],
+  "time": "2026-11-24T12:57:15"
+ },
+ "emulator/25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    233.0,
+    183.0
+   ],
+   [
+    13.0,
+    113.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0105,
+    "end": 0.0841
+   },
+   {
+    "colour": "violet",
+    "start": 0.2834,
+    "end": 0.3657
+   },
+   {
+    "colour": "orange",
+    "start": 0.526,
+    "end": 0.604
+   },
+   {
+    "colour": "gold",
+    "start": 0.7615,
+    "end": 0.8162
+   }
+  ],
+  "time": "2026-11-24T12:57:18"
+ },
+ "emulator/25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    75.0,
+    105.0
+   ],
+   [
+    244.0,
+    158.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0433,
+    "end": 0.084
+   },
+   {
+    "colour": "red",
+    "start": 0.2625,
+    "end": 0.3362
+   },
+   {
+    "colour": "red",
+    "start": 0.3902,
+    "end": 0.4607
+   },
+   {
+    "colour": "gold",
+    "start": 0.5568,
+    "end": 0.617
+   }
+  ],
+  "time": "2026-11-24T12:57:36"
+ },
+ "emulator/5c824e41-e67c-404a-80fd-17e502755794.jpg#7": {
+  "status": "ok",
+  "axis": [
+   [
+    119.0,
+    55.0
+   ],
+   [
+    34.0,
+    55.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.0682,
+    "end": 0.1153
+   },
+   {
+    "colour": "red",
+    "start": 0.3059,
+    "end": 0.3765
+   },
+   {
+    "colour": "orange",
+    "start": 0.4579,
+    "end": 0.5412
+   },
+   {
+    "colour": "brown",
+    "start": 0.6118,
+    "end": 0.6824
+   }
+  ],
+  "time": "2026-11-24T12:57:41"
+ },
+ "emulator/5c824e41-e67c-404a-80fd-17e502755794.jpg#8": {
+  "status": "ok",
+  "axis": [
+   [
+    131.0,
+    106.0
+   ],
+   [
+    40.0,
+    48.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.3128,
+    "end": 0.3593
+   },
+   {
+    "colour": "red",
+    "start": 0.4944,
+    "end": 0.5502
+   },
+   {
+    "colour": "red",
+    "start": 0.6239,
+    "end": 0.6952
+   },
+   {
+    "colour": "brown",
+    "start": 0.8737,
+    "end": 0.9263
+   }
+  ],
+  "time": "2026-11-24T12:58:07"
+ },
+ "emulator/5c824e41-e67c-404a-80fd-17e502755794.jpg#9": {
+  "status": "ok",
+  "axis": [
+   [
+    43.0,
+    140.0
+   ],
+   [
+    94.0,
+    50.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.1661,
+    "end": 0.2339
+   },
+   {
+    "colour": "violet",
+    "start": 0.4081,
+    "end": 0.5048
+   },
+   {
+    "colour": "orange",
+    "start": 0.65,
+    "end": 0.7274
+   },
+   {
+    "colour": "gold",
+    "start": 0.8843,
+    "end": 0.9304
+   }
+  ],
+  "time": "2026-11-24T12:58:13"
+ },
+ "emulator/67a77fda-0934-41c5-9fed-65c10db029a3.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    133.0,
+    86.0
+   ],
+   [
+    186.0,
+    289.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.3481,
+    "end": 0.4081
+   },
+   {
+    "colour": "red",
+    "start": 0.5262,
+    "end": 0.5833
+   },
+   {
+    "colour": "red",
+    "start": 0.6643,
+    "end": 0.7357
+   },
+   {
+    "colour": "brown",
+    "start": 0.9119,
+    "end": 0.9595
+   }
+  ],
+  "time": "2026-11-24T12:58:17"
+ },
+ "emulator/67a77fda-0934-41c5-9fed-65c10db029a3.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    191.0,
+    106.0
+   ],
+   [
+    112.0,
+    323.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0278,
+    "end": 0.1058
+   },
+   {
+    "colour": "violet",
+    "start": 0.3094,
+    "end": 0.4047
+   },
+   {
+    "colour": "orange",
+    "start": 0.565,
+    "end": 0.6473
+   },
+   {
+    "colour": "gold",
+    "start": 0.8206,
+    "end": 0.8639
+   }
+  ],
+  "time": "2026-11-24T12:58:19"
+ },
+ "emulator/69fe3624-2215-4b95-a379-7d4b33599a08.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    31.0,
+    52.0
+   ],
+   [
+    102.0,
+    56.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.0609,
+    "end": 0.1201
+   },
+   {
+    "colour": "orange",
+    "start": 0.3189,
+    "end": 0.3754
+   },
+   {
+    "colour": "violet",
+    "start": 0.5542,
+    "end": 0.6106
+   },
+   {
+    "colour": "red",
+    "start": 0.8247,
+    "end": 0.8953
+   }
+  ],
+  "time": "2026-11-24T12:58:36"
+ },
+ "emulator/dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    292.0,
+    117.0
+   ],
+   [
+    84.0,
+    138.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0864,
+    "end": 0.1459
+   },
+   {
+    "colour": "red",
+    "start": 0.347,
+    "end": 0.4325
+   },
+   {
+    "colour": "red",
+    "start": 0.5327,
+    "end": 0.6243
+   },
+   {
+    "colour": "gold",
+    "start": 0.7966,
+    "end": 0.8545
+   }
+  ],
+  "time": "2026-11-24T12:58:48"
+ },
+ "emulator/dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    97.0,
+    113.0
+   ],
+   [
+    298.0,
+    262.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.054,
+    "end": 0.11
+   },
+   {
+    "colour": "violet",
+    "start": 0.302,
+    "end": 0.374
+   },
+   {
+    "colour": "orange",
+    "start": 0.518,
+    "end": 0.594
+   },
+   {
+    "colour": "gold",
+    "start": 0.7301,
+    "end": 0.7741
+   }
+  ],
+  "time": "2026-11-24T12:58:52"
+ },
+ "emulator/f7d3afe4-d308-49b5-8a29-199683cf7fc3.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    323.0,
+    129.0
+   ],
+   [
+    96.0,
+    129.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.1449,
+    "end": 0.2331
+   },
+   {
+    "colour": "orange",
+    "start": 0.3654,
+    "end": 0.4316
+   },
+   {
+    "colour": "red",
+    "start": 0.5596,
+    "end": 0.6257
+   },
+   {
+    "colour": "gold",
+    "start": 0.8507,
+    "end": 0.9169
+   }
+  ],
+  "time": "2026-11-24T12:59:04"
+ },
+ "emulator/fd47cc5e-660b-4d8c-a3c9-be77759c66b2.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    276.0,
+    117.0
+   ],
+   [
+    90.0,
+    123.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.1018,
+    "end": 0.204
+   },
+   {
+    "colour": "orange",
+    "start": 0.3493,
+    "end": 0.4408
+   },
+   {
+    "colour": "red",
+    "start": 0.5753,
+    "end": 0.6614
+   },
+   {
+    "colour": "gold",
+    "start": 0.9187,
+    "end": 0.9986
+   }
+  ],
+  "time": "2026-11-24T12:59:05"
+ },
+ "emulator/plytka/plytka_10.jpg#0": {
+  "status": "unclear",
+  "axis": [
+   [
+    48.0,
+    48.0
+   ],
+   [
+    164.0,
+    121.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "orange",
+    "start": 0.1232,
+    "end": 0.1671
+   },
+   {
+    "colour": "orange",
+    "start": 0.3061,
+    "end": 0.3573
+   },
+   {
+    "colour": "black",
+    "start": 0.4744,
+    "end": 0.5256
+   },
+   {
+    "colour": "black",
+    "start": 0.65,
+    "end": 0.6939
+   },
+   {
+    "colour": "brown",
+    "start": 0.8256,
+    "end": 0.95
+   }
+  ],
+  "time": "2026-11-24T12:59:15"
+ },
+ "emulator/plytka/plytka_10.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    42.0,
+    64.0
+   ],
+   [
+    162.0,
+    64.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.295,
+    "end": 0.3292
+   },
+   {
+    "colour": "black",
+    "start": 0.4329,
+    "end": 0.4824
+   },
+   {
+    "colour": "black",
+    "start": 0.5379,
+    "end": 0.5879
+   },
+   {
+    "colour": "yellow",
+    "start": 0.6278,
+    "end": 0.6834
+   },
+   {
+    "colour": "brown",
+    "start": 0.7352,
+    "end": 0.8087
+   }
+  ],
+  "time": "2026-11-24T12:59:38"
+ },
+ "emulator/plytka/plytka_10.jpg#2": {
+  "status": "unclear",
+  "axis": [
+   [
+    47.0,
+    69.0
+   ],
+   [
+    181.0,
+    69.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.0826,
+    "end": 0.2391
+   },
+   {
+    "colour": "brown",
+    "start": 0.2764,
+    "end": 0.3733
+   },
+   {
+    "colour": "black",
+    "start": 0.4106,
+    "end": 0.5894
+   },
+   {
+    "colour": "brown",
+    "start": 0.645,
+    "end": 0.705
+   },
+   {
+    "colour": "brown",
+    "start": 0.7609,
+    "end": 0.8727
+   }
+  ],
+  "time": "2026-11-24T12:59:40"
+ },
+ "emulator/plytka/plytka_10.jpg#3": {
+  "status": "unclear",
+  "axis": [
+   [
+    43.0,
+    65.0
+   ],
+   [
+    165.0,
+    65.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.0603,
+    "end": 0.1918
+   },
+   {
+    "colour": "brown",
+    "start": 0.3151,
+    "end": 0.3479
+   },
+   {
+    "colour": "black",
+    "start": 0.4509,
+    "end": 0.5781
+   },
+   {
+    "colour": "brown",
+    "start": 0.6452,
+    "end": 0.7048
+   },
+   {
+    "colour": "brown",
+    "start": 0.8411,
+    "end": 0.8658
+   }
+  ],
+  "time": "2026-11-24T12:59:42"
+ },
+ "emulator/plytka/plytka_10.jpg#4": {
+  "status": "unclear",
+  "axis": [
+   [
+    36.0,
+    56.0
+   ],
+   [
+    138.0,
+    56.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.1202,
+    "end": 0.1798
+   },
+   {
+    "colour": "black",
+    "start": 0.2492,
+    "end": 0.3672
+   },
+   {
+    "colour": "black",
+    "start": 0.4702,
+    "end": 0.5298
+   },
+   {
+    "colour": "brown",
+    "start": 0.5836,
+    "end": 0.7311
+   },
+   {
+    "colour": "brown",
+    "start": 0.8,
+    "end": 0.9574
+   }
+  ],
+  "time": "2026-11-24T12:59:44"
+ },
+ "emulator/plytka/plytka_10.jpg#5": {
+  "status": "unclear",
+  "axis": [
+   [
+    38.0,
+    38.0
+   ],
+   [
+    124.0,
+    103.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.0907,
+    "end": 0.2209
+   },
+   {
+    "colour": "red",
+    "start": 0.2674,
+    "end": 0.3605
+   },
+   {
+    "colour": "black",
+    "start": 0.4721,
+    "end": 0.5372
+   },
+   {
+    "colour": "black",
+    "start": 0.6488,
+    "end": 0.686
+   },
+   {
+    "colour": "brown",
+    "start": 0.8163,
+    "end": 0.8721
+   }
+  ],
+  "time": "2026-11-24T12:59:44"
+ },
+ "emulator/plytka/plytka_4.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    173.0,
+    68.0
+   ],
+   [
+    51.0,
+    65.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.2411,
+    "end": 0.2986
+   },
+   {
+    "colour": "yellow",
+    "start": 0.4055,
+    "end": 0.463
+   },
+   {
+    "colour": "black",
+    "start": 0.5205,
+    "end": 0.5781
+   },
+   {
+    "colour": "black",
+    "start": 0.6603,
+    "end": 0.71
+   },
+   {
+    "colour": "brown",
+    "start": 0.8082,
+    "end": 0.8575
+   }
+  ],
+  "time": "2026-11-24T12:59:49"
+ },
+ "emulator/plytka/plytka_4.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    41.0,
+    57.0
+   ],
+   [
+    135.0,
+    62.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "orange",
+    "start": 0.3177,
+    "end": 0.3701
+   },
+   {
+    "colour": "orange",
+    "start": 0.4704,
+    "end": 0.531
+   },
+   {
+    "colour": "black",
+    "start": 0.5956,
+    "end": 0.6593
+   },
+   {
+    "colour": "black",
+    "start": 0.718,
+    "end": 0.7605
+   },
+   {
+    "colour": "gold",
+    "start": 0.9373,
+    "end": 0.9798
+   }
+  ],
+  "time": "2026-11-24T13:00:12"
+ },
+ "emulator/plytka/plytka_4.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    150.0,
+    63.0
+   ],
+   [
+    44.0,
+    63.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.1755,
+    "end": 0.2417
+   },
+   {
+    "colour": "brown",
+    "start": 0.3637,
+    "end": 0.4204
+   },
+   {
+    "colour": "black",
+    "start": 0.4858,
+    "end": 0.533
+   },
+   {
+    "colour": "brown",
+    "start": 0.613,
+    "end": 0.6599
+   },
+   {
+    "colour": "brown",
+    "start": 0.7646,
+    "end": 0.8353
+   }
+  ],
+  "time": "2026-11-24T13:00:30"
+ },
+ "emulator/plytka/plytka_4.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    42.0,
+    62.0
+   ],
+   [
+    144.0,
+    64.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.1423,
+    "end": 0.2051
+   },
+   {
+    "colour": "brown",
+    "start": 0.3082,
+    "end": 0.3574
+   },
+   {
+    "colour": "black",
+    "start": 0.4546,
+    "end": 0.4924
+   },
+   {
+    "colour": "brown",
+    "start": 0.5836,
+    "end": 0.6328
+   },
+   {
+    "colour": "brown",
+    "start": 0.741,
+    "end": 0.8197
+   }
+  ],
+  "time": "2026-11-24T13:00:38"
+ },
+ "emulator/plytka/plytka_4.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    40.0,
+    60.0
+   ],
+   [
+    134.0,
+    74.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0632,
+    "end": 0.1263
+   },
+   {
+    "colour": "brown",
+    "start": 0.2526,
+    "end": 0.3158
+   },
+   {
+    "colour": "black",
+    "start": 0.4125,
+    "end": 0.4546
+   },
+   {
+    "colour": "black",
+    "start": 0.5158,
+    "end": 0.5895
+   },
+   {
+    "colour": "red",
+    "start": 0.696,
+    "end": 0.7524
+   }
+  ],
+  "time": "2026-11-24T13:00:47"
+ },
+ "emulator/plytka/plytka_4.jpg#5": {
+  "status": "ok",
+  "axis": [
+   [
+    114.0,
+    133.0
+   ],
+   [
+    50.0,
+    48.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.2141,
+    "end": 0.2516
+   },
+   {
+    "colour": "red",
+    "start": 0.3527,
+    "end": 0.4129
+   },
+   {
+    "colour": "black",
+    "start": 0.4859,
+    "end": 0.5422
+   },
+   {
+    "colour": "black",
+    "start": 0.6078,
+    "end": 0.6547
+   },
+   {
+    "colour": "brown",
+    "start": 0.7203,
+    "end": 0.7766
+   }
+  ],
+  "time": "2026-11-24T13:00:50"
+ },
+ "emulator/plytka/plytka_5.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    53.0,
+    51.0
+   ],
+   [
+    163.0,
+    125.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "orange",
+    "start": 0.2132,
+    "end": 0.266
+   },
+   {
+    "colour": "orange",
+    "start": 0.3642,
+    "end": 0.417
+   },
+   {
+    "colour": "black",
+    "start": 0.4774,
+    "end": 0.5
+   },
+   {
+    "colour": "black",
+    "start": 0.5679,
+    "end": 0.6057
+   },
+   {
+    "colour": "brown",
+    "start": 0.7574,
+    "end": 0.7903
+   }
+  ],
+  "time": "2026-11-24T13:01:00"
+ },
+ "emulator/plytka/plytka_5.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    45.0,
+    67.0
+   ],
+   [
+    167.0,
+    69.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.2164,
+    "end": 0.2658
+   },
+   {
+    "colour": "black",
+    "start": 0.3808,
+    "end": 0.4219
+   },
+   {
+    "colour": "black",
+    "start": 0.4959,
+    "end": 0.5534
+   },
+   {
+    "colour": "yellow",
+    "start": 0.6169,
+    "end": 0.6767
+   },
+   {
+    "colour": "brown",
+    "start": 0.7425,
+    "end": 0.8329
+   }
+  ],
+  "time": "2026-11-24T13:01:04"
+ },
+ "emulator/plytka/plytka_5.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    45.0,
+    67.0
+   ],
+   [
+    167.0,
+    71.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.1753,
+    "end": 0.2247
+   },
+   {
+    "colour": "brown",
+    "start": 0.3233,
+    "end": 0.3644
+   },
+   {
+    "colour": "black",
+    "start": 0.4466,
+    "end": 0.4795
+   },
+   {
+    "colour": "brown",
+    "start": 0.5616,
+    "end": 0.611
+   },
+   {
+    "colour": "brown",
+    "start": 0.7096,
+    "end": 0.7671
+   }
+  ],
+  "time": "2026-11-24T13:01:05"
+ },
+ "emulator/plytka/plytka_5.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    47.0,
+    70.0
+   ],
+   [
+    169.0,
+    71.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.2822,
+    "end": 0.3315
+   },
+   {
+    "colour": "brown",
+    "start": 0.4548,
+    "end": 0.4877
+   },
+   {
+    "colour": "black",
+    "start": 0.5699,
+    "end": 0.5945
+   },
+   {
+    "colour": "brown",
+    "start": 0.6685,
+    "end": 0.726
+   },
+   {
+    "colour": "green",
+    "start": 0.8275,
+    "end": 0.8904
+   }
+  ],
+  "time": "2026-11-24T13:01:09"
+ },
+ "emulator/plytka/plytka_5.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    42.0,
+    66.0
+   ],
+   [
+    154.0,
+    64.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.1374,
+    "end": 0.197
+   },
+   {
+    "colour": "brown",
+    "start": 0.2985,
+    "end": 0.3522
+   },
+   {
+    "colour": "black",
+    "start": 0.4239,
+    "end": 0.4776
+   },
+   {
+    "colour": "black",
+    "start": 0.5224,
+    "end": 0.5851
+   },
+   {
+    "colour": "red",
+    "start": 0.6478,
+    "end": 0.7284
+   }
+  ],
+  "time": "2026-11-24T13:01:10"
+ },
+ "emulator/plytka/plytka_5.jpg#5": {
+  "status": "ok",
+  "axis": [
+   [
+    43.0,
+    47.0
+   ],
+   [
+    135.0,
+    116.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.1739,
+    "end": 0.2261
+   },
+   {
+    "colour": "red",
+    "start": 0.3043,
+    "end": 0.3652
+   },
+   {
+    "colour": "black",
+    "start": 0.4435,
+    "end": 0.4783
+   },
+   {
+    "colour": "black",
+    "start": 0.545,
+    "end": 0.605
+   },
+   {
+    "colour": "brown",
+    "start": 0.6696,
+    "end": 0.7217
+   }
+  ],
+  "time": "2026-11-24T13:01:15"
+ },
+ "emulator/plytka/plytka_6.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    35.0,
+    54.0
+   ],
+   [
+    109.0,
+    42.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.08,
+    "end": 0.1733
+   },
+   {
+    "colour": "black",
+    "start": 0.3067,
+    "end": 0.3867
+   },
+   {
+    "colour": "black",
+    "start": 0.4667,
+    "end": 0.56
+   },
+   {
+    "colour": "yellow",
+    "start": 0.6443,
+    "end": 0.72
+   },
+   {
+    "colour": "brown",
+    "start": 0.8133,
+    "end": 0.92
+   }
+  ],
+  "time": "2026-11-24T13:01:22"
+ },
+ "emulator/plytka/plytka_6.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    34.0,
+    48.0
+   ],
+   [
+    108.0,
+    45.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0551,
+    "end": 0.1494
+   },
+   {
+    "colour": "brown",
+    "start": 0.3112,
+    "end": 0.3787
+   },
+   {
+    "colour": "black",
+    "start": 0.473,
+    "end": 0.5404
+   },
+   {
+    "colour": "brown",
+    "start": 0.6348,
+    "end": 0.7292
+   },
+   {
+    "colour": "green",
+    "start": 0.8584,
+    "end": 0.9393
+   }
+  ],
+  "time": "2026-11-24T13:01:24"
+ },
+ "emulator/plytka/plytka_6.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    38.0,
+    55.0
+   ],
+   [
+    122.0,
+    50.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.1079,
+    "end": 0.1673
+   },
+   {
+    "colour": "brown",
+    "start": 0.2861,
+    "end": 0.3574
+   },
+   {
+    "colour": "black",
+    "start": 0.4595,
+    "end": 0.508
+   },
+   {
+    "colour": "brown",
+    "start": 0.6153,
+    "end": 0.6696
+   },
+   {
+    "colour": "brown",
+    "start": 0.822,
+    "end": 0.8918
+   }
+  ],
+  "time": "2026-11-24T13:01:34"
+ },
+ "emulator/plytka/plytka_6.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    39.0,
+    95.0
+   ],
+   [
+    97.0,
+    38.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.0041,
+    "end": 0.0776
+   },
+   {
+    "colour": "brown",
+    "start": 0.2461,
+    "end": 0.2951
+   },
+   {
+    "colour": "black",
+    "start": 0.3959,
+    "end": 0.4449
+   },
+   {
+    "colour": "black",
+    "start": 0.5306,
+    "end": 0.5918
+   },
+   {
+    "colour": "red",
+    "start": 0.7114,
+    "end": 0.7727
+   }
+  ],
+  "time": "2026-11-24T13:01:38"
+ },
+ "emulator/plytka/plytka_6.jpg#5": {
+  "status": "ok",
+  "axis": [
+   [
+    30.0,
+    42.0
+   ],
+   [
+    92.0,
+    40.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": -0.0064,
+    "end": 0.0442
+   },
+   {
+    "colour": "red",
+    "start": 0.1799,
+    "end": 0.2316
+   },
+   {
+    "colour": "black",
+    "start": 0.2941,
+    "end": 0.3535
+   },
+   {
+    "colour": "black",
+    "start": 0.461,
+    "end": 0.5027
+   },
+   {
+    "colour": "brown",
+    "start": 0.5567,
+    "end": 0.6075
+   }
+  ],
+  "time": "2026-11-24T13:02:04"
+ },
+ "emulator/plytka/plytka_7.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    148.0,
+    105.0
+   ],
+   [
+    46.0,
+    44.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.169,
+    "end": 0.212
+   },
+   {
+    "colour": "black",
+    "start": 0.3432,
+    "end": 0.3767
+   },
+   {
+    "colour": "black",
+    "start": 0.4399,
+    "end": 0.4841
+   },
+   {
+    "colour": "orange",
+    "start": 0.5148,
+    "end": 0.5652
+   },
+   {
+    "colour": "orange",
+    "start": 0.6473,
+    "end": 0.6983
+   }
+  ],
+  "time": "2026-11-24T13:02:38"
+ },
+ "emulator/plytka/plytka_7.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    42.0,
+    66.0
+   ],
+   [
+    162.0,
+    66.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.2064,
+    "end": 0.2488
+   },
+   {
+    "colour": "brown",
+    "start": 0.3195,
+    "end": 0.3612
+   },
+   {
+    "colour": "black",
+    "start": 0.426,
+    "end": 0.465
+   },
+   {
+    "colour": "brown",
+    "start": 0.536,
+    "end": 0.5707
+   },
+   {
+    "colour": "brown",
+    "start": 0.6645,
+    "end": 0.7108
+   }
+  ],
+  "time": "2026-11-24T13:02:53"
+ },
+ "emulator/plytka/plytka_7.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    40.0,
+    64.0
+   ],
+   [
+    154.0,
+    64.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.3248,
+    "end": 0.3882
+   },
+   {
+    "colour": "brown",
+    "start": 0.4861,
+    "end": 0.5224
+   },
+   {
+    "colour": "black",
+    "start": 0.5898,
+    "end": 0.6247
+   },
+   {
+    "colour": "brown",
+    "start": 0.7007,
+    "end": 0.7418
+   },
+   {
+    "colour": "green",
+    "start": 0.8322,
+    "end": 0.8781
+   }
+  ],
+  "time": "2026-11-24T13:03:15"
+ },
+ "emulator/plytka/plytka_7.jpg#5": {
+  "status": "ok",
+  "axis": [
+   [
+    44.0,
+    43.0
+   ],
+   [
+    132.0,
+    104.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.205,
+    "end": 0.2486
+   },
+   {
+    "colour": "red",
+    "start": 0.3223,
+    "end": 0.3702
+   },
+   {
+    "colour": "black",
+    "start": 0.4116,
+    "end": 0.4728
+   },
+   {
+    "colour": "black",
+    "start": 0.5683,
+    "end": 0.5989
+   },
+   {
+    "colour": "brown",
+    "start": 0.6529,
+    "end": 0.7179
+   }
+  ],
+  "time": "2026-11-24T13:03:35"
+ },
+ "emulator/plytka/plytka_8.jpg#6": {
+  "status": "ok",
+  "axis": [
+   [
+    26.0,
+    22.0
+   ],
+   [
+    78.0,
+    39.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.147,
+    "end": 0.18
+   },
+   {
+    "colour": "red",
+    "start": 0.288,
+    "end": 0.353
+   },
+   {
+    "colour": "orange",
+    "start": 0.4258,
+    "end": 0.472
+   },
+   {
+    "colour": "brown",
+    "start": 0.5331,
+    "end": 0.6208
+   }
+  ],
+  "time": "2026-11-24T13:04:09"
+ },
+ "emulator/plytka/plytka_8.jpg#7": {
+  "status": "unclear",
+  "axis": [
+   [
+    20.0,
+    63.0
+   ],
+   [
+    46.0,
+    21.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.1195,
+    "end": 0.1805
+   },
+   {
+    "colour": "violet",
+    "start": 0.3576,
+    "end": 0.4186
+   },
+   {
+    "colour": "orange",
+    "start": 0.5862,
+    "end": 0.6472
+   },
+   {
+    "colour": "gold",
+    "start": 0.8051,
+    "end": 1.0085
+   }
+  ],
+  "time": "2026-11-24T13:04:16"
+ },
+ "emulator/plytka/plytka_9.jpg#0": {
+  "status": "ok",
+  "axis": [
+   [
+    165.0,
+    64.0
+   ],
+   [
+    45.0,
+    66.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.1292,
+    "end": 0.2125
+   },
+   {
+    "colour": "yellow",
+    "start": 0.2958,
+    "end": 0.3542
+   },
+   {
+    "colour": "black",
+    "start": 0.4125,
+    "end": 0.4708
+   },
+   {
+    "colour": "black",
+    "start": 0.5458,
+    "end": 0.6042
+   },
+   {
+    "colour": "brown",
+    "start": 0.7125,
+    "end": 0.7708
+   }
+  ],
+  "time": "2026-11-24T13:04:18"
+ },
+ "emulator/plytka/plytka_9.jpg#1": {
+  "status": "ok",
+  "axis": [
+   [
+    55.0,
+    52.0
+   ],
+   [
+    167.0,
+    114.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "orange",
+    "start": 0.2312,
+    "end": 0.2935
+   },
+   {
+    "colour": "orange",
+    "start": 0.4026,
+    "end": 0.4494
+   },
+   {
+    "colour": "black",
+    "start": 0.5039,
+    "end": 0.5506
+   },
+   {
+    "colour": "black",
+    "start": 0.618,
+    "end": 0.6675
+   },
+   {
+    "colour": "brown",
+    "start": 0.8156,
+    "end": 0.8623
+   }
+  ],
+  "time": "2026-11-24T13:04:24"
+ },
+ "emulator/plytka/plytka_9.jpg#2": {
+  "status": "ok",
+  "axis": [
+   [
+    161.0,
+    64.0
+   ],
+   [
+    45.0,
+    60.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.158,
+    "end": 0.2151
+   },
+   {
+    "colour": "brown",
+    "start": 0.3101,
+    "end": 0.3791
+   },
+   {
+    "colour": "black",
+    "start": 0.4482,
+    "end": 0.5018
+   },
+   {
+    "colour": "brown",
+    "start": 0.5604,
+    "end": 0.6209
+   },
+   {
+    "colour": "brown",
+    "start": 0.7331,
+    "end": 0.7935
+   }
+  ],
+  "time": "2026-11-24T13:04:29"
+ },
+ "emulator/plytka/plytka_9.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    47.0,
+    61.0
+   ],
+   [
+    169.0,
+    68.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "green",
+    "start": 0.1245,
+    "end": 0.1816
+   },
+   {
+    "colour": "brown",
+    "start": 0.2714,
+    "end": 0.3286
+   },
+   {
+    "colour": "black",
+    "start": 0.4102,
+    "end": 0.443
+   },
+   {
+    "colour": "brown",
+    "start": 0.5163,
+    "end": 0.5653
+   },
+   {
+    "colour": "brown",
+    "start": 0.6714,
+    "end": 0.7367
+   }
+  ],
+  "time": "2026-11-24T13:04:32"
+ },
+ "emulator/plytka/plytka_9.jpg#4": {
+  "status": "ok",
+  "axis": [
+   [
+    138.0,
+    54.0
+   ],
+   [
+    42.0,
+    87.0
+   ]
+  ],
+  "reversed": false,
+  "bands": [
+   {
+    "colour": "red",
+    "start": 0.2787,
+    "end": 0.3377
+   },
+   {
+    "colour": "black",
+    "start": 0.4262,
+    "end": 0.4852
+   },
+   {
+    "colour": "black",
+    "start": 0.5443,
+    "end": 0.6033
+   },
+   {
+    "colour": "brown",
+    "start": 0.682,
+    "end": 0.741
+   },
+   {
+    "colour": "brown",
+    "start": 0.8984,
+    "end": 0.9279
+   }
+  ],
+  "time": "2026-11-24T13:04:34"
+ },
+ "emulator/plytka/plytka_9.jpg#5": {
+  "status": "ok",
+  "axis": [
+   [
+    140.0,
+    97.0
+   ],
+   [
+    46.0,
+    44.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "brown",
+    "start": 0.3605,
+    "end": 0.4256
+   },
+   {
+    "colour": "black",
+    "start": 0.4814,
+    "end": 0.5186
+   },
+   {
+    "colour": "black",
+    "start": 0.6023,
+    "end": 0.6581
+   },
+   {
+    "colour": "red",
+    "start": 0.7218,
+    "end": 0.7698
+   },
+   {
+    "colour": "red",
+    "start": 0.8442,
+    "end": 0.9
+   }
+  ],
+  "time": "2026-11-24T13:04:37"
+ },
+ "emulator/testing.jpg#3": {
+  "status": "ok",
+  "axis": [
+   [
+    47.0,
+    41.0
+   ],
+   [
+    95.0,
+    137.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.1318,
+    "end": 0.1837
+   },
+   {
+    "colour": "red",
+    "start": 0.3698,
+    "end": 0.4349
+   },
+   {
+    "colour": "orange",
+    "start": 0.5372,
+    "end": 0.6023
+   },
+   {
+    "colour": "brown",
+    "start": 0.7047,
+    "end": 0.7698
+   }
+  ],
+  "time": "2026-11-24T13:04:40"
+ },
+ "emulator/testing3.jpg#7": {
+  "status": "ok",
+  "axis": [
+   [
+    28.0,
+    46.0
+   ],
+   [
+    105.0,
+    48.0
+   ]
+  ],
+  "reversed": true,
+  "bands": [
+   {
+    "colour": "gold",
+    "start": 0.1073,
+    "end": 0.1705
+   },
+   {
+    "colour": "red",
+    "start": 0.35,
+    "end": 0.4152
+   },
+   {
+    "colour": "orange",
+    "start": 0.5196,
+    "end": 0.5848
+   },
+   {
+    "colour": "brown",
+    "start": 0.6891,
+    "end": 0.7674
+   }
+  ],
+  "time": "2026-11-24T13:04:48"
+ }
+}

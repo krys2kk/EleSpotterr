@@ -1,0 +1,850 @@
+{
+ "image": "testing2.jpg",
+ "sha1": "f8056434d8e614946ad49479215c8d1a0636da3d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 1024,
+ "height": 662,
+ "error": null,
+ "raw_text": "IC||SMD|374 473 527 671\nIC||SMD|441 748 541 857\nIC||SMD|580 827 674 863\nIC||SMD|629 164 809 256\nCapacitor||THT|683 54 742 143\nCapacitor||THT|740 54 797 141\nCapacitor||THT|849 253 936 368\nCapacitor||THT|787 318 852 396\nCapacitor||THT|846 369 934 479\nCapacitor||THT|734 374 795 454\nCapacitor||THT|675 383 732 458\nCapacitor||THT|622 384 675 449\nCapacitor||THT|559 385 607 448\nCapacitor||THT|556 454 606 517\nCapacitor||THT|800 635 869 717\nCapacitor||THT|873 490 923 553\nCapacitor||THT|873 561 927 627\nCapacitor||THT|799 407 844 466\nCapacitor||THT|197 894 263 969\nCapacitor||SMD|322 541 347 596\nCapacitor||SMD|455 221 475 277\nCapacitor||SMD|477 222 497 277\nCapacitor||SMD|501 224 522 278\nCapacitor||SMD|524 227 544 278\nCapacitor||SMD|546 228 566 278\nCapacitor||SMD|388 839 425 897\nCapacitor||SMD|403 769 427 827\nCapacitor||SMD|559 650 580 699\nCapacitor||SMD|585 650 603 699\nCapacitor||SMD|608 650 626 698\nCapacitor||SMD|628 653 646 701\nCapacitor||SMD|631 727 646 786\nCapacitor||SMD|700 600 719 634\nCapacitor||SMD|700 637 719 667\nCapacitor||SMD|699 669 719 704\nDiode||SMD|415 258 440 334\nDiode||THT|728 689 757 763\nDiode||THT|761 689 790 763\nTransistor||THT|815 709 869 769\nResistor||SMD|755 839 779 897\nResistor||SMD|779 839 802 898\nResistor|150|SMD|777 901 802 951\nResistor||SMD|927 900 964 918\nResistor||SMD|927 809 964 828\nResistor||SMD|928 775 964 794\nResistor||SMD|928 743 964 761\nResistor||SMD|929 707 964 725\nResistor||SMD|933 667 964 686\nResistor|221|SMD|628 328 644 372\nResistor|273|SMD|649 328 665 372\nResistor|123|SMD|739 326 756 370\nResistor|273|SMD|763 326 780 370\nResistor|511|SMD|815 84 831 128\nResistor|203|SMD|881 202 899 250\nResistor|203|SMD|904 202 922 250\nResistor|203|SMD|927 202 944 249\nResistor|105|SMD|949 275 968 322\nResistor|105|SMD|949 350 968 396\nResistor|105|SMD|949 421 967 467\nResistor|752|SMD|936 484 964 502\nResistor|221|SMD|95 621 118 667\nResistor|221|SMD|95 877 117 925\nResistor|150|SMD|139 808 159 854\nResistor|511|SMD|770 592 787 637\nResistor|103|SMD|612 558 629 603\nResistor|103|SMD|612 594 629 638\nResistor|102|SMD|628 468 646 517\nResistor|472|SMD|608 468 625 517\nResistor|472|SMD|598 517 613 560",
+ "latency_s": 13.803,
+ "usage": {
+  "input": 1304,
+  "output": 1627,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    383,
+    313,
+    540,
+    444
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    452,
+    495,
+    554,
+    567
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    594,
+    547,
+    690,
+    571
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    644,
+    109,
+    828,
+    169
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    699,
+    36,
+    760,
+    95
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    758,
+    36,
+    816,
+    93
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    869,
+    167,
+    958,
+    244
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    806,
+    211,
+    872,
+    262
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    866,
+    244,
+    956,
+    317
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    752,
+    248,
+    814,
+    301
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    691,
+    254,
+    750,
+    303
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    637,
+    254,
+    691,
+    297
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    572,
+    255,
+    622,
+    297
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    569,
+    301,
+    621,
+    342
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    819,
+    420,
+    890,
+    475
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    894,
+    324,
+    945,
+    366
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    894,
+    371,
+    949,
+    415
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    818,
+    269,
+    864,
+    308
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    202,
+    592,
+    269,
+    641
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    330,
+    358,
+    355,
+    395
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    466,
+    146,
+    486,
+    183
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    488,
+    147,
+    509,
+    183
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    513,
+    148,
+    535,
+    184
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    537,
+    150,
+    557,
+    184
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    559,
+    151,
+    580,
+    184
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    397,
+    555,
+    435,
+    594
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    413,
+    509,
+    437,
+    547
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    572,
+    430,
+    594,
+    463
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    599,
+    430,
+    617,
+    463
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    623,
+    430,
+    641,
+    462
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    643,
+    432,
+    662,
+    464
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    646,
+    481,
+    662,
+    520
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    717,
+    397,
+    736,
+    420
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    717,
+    422,
+    736,
+    442
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    716,
+    443,
+    736,
+    466
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    425,
+    171,
+    451,
+    221
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    745,
+    456,
+    775,
+    505
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    779,
+    456,
+    809,
+    505
+   ],
+   "axis": null
+  },
+  {
+   "type": "Transistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    835,
+    469,
+    890,
+    509
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    773,
+    555,
+    798,
+    594
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    798,
+    555,
+    821,
+    594
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "150",
+   "technology": "SMD",
+   "box": [
+    796,
+    596,
+    821,
+    630
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    949,
+    596,
+    987,
+    608
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    949,
+    536,
+    987,
+    548
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    950,
+    513,
+    987,
+    526
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    950,
+    492,
+    987,
+    504
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    951,
+    468,
+    987,
+    480
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "SMD",
+   "box": [
+    955,
+    442,
+    987,
+    454
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "221",
+   "technology": "SMD",
+   "box": [
+    643,
+    217,
+    659,
+    246
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "273",
+   "technology": "SMD",
+   "box": [
+    665,
+    217,
+    681,
+    246
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "123",
+   "technology": "SMD",
+   "box": [
+    757,
+    216,
+    774,
+    245
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "273",
+   "technology": "SMD",
+   "box": [
+    781,
+    216,
+    799,
+    245
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "511",
+   "technology": "SMD",
+   "box": [
+    835,
+    56,
+    851,
+    85
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "203",
+   "technology": "SMD",
+   "box": [
+    902,
+    134,
+    921,
+    166
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "203",
+   "technology": "SMD",
+   "box": [
+    926,
+    134,
+    944,
+    166
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "203",
+   "technology": "SMD",
+   "box": [
+    949,
+    134,
+    967,
+    165
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "105",
+   "technology": "SMD",
+   "box": [
+    972,
+    182,
+    991,
+    213
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "105",
+   "technology": "SMD",
+   "box": [
+    972,
+    232,
+    991,
+    262
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "105",
+   "technology": "SMD",
+   "box": [
+    972,
+    279,
+    990,
+    309
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "752",
+   "technology": "SMD",
+   "box": [
+    958,
+    320,
+    987,
+    332
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "221",
+   "technology": "SMD",
+   "box": [
+    97,
+    411,
+    121,
+    442
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "221",
+   "technology": "SMD",
+   "box": [
+    97,
+    581,
+    120,
+    612
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "150",
+   "technology": "SMD",
+   "box": [
+    142,
+    535,
+    163,
+    565
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "511",
+   "technology": "SMD",
+   "box": [
+    788,
+    392,
+    806,
+    422
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "103",
+   "technology": "SMD",
+   "box": [
+    627,
+    369,
+    644,
+    399
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "103",
+   "technology": "SMD",
+   "box": [
+    627,
+    393,
+    644,
+    422
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "102",
+   "technology": "SMD",
+   "box": [
+    643,
+    310,
+    662,
+    342
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "472",
+   "technology": "SMD",
+   "box": [
+    623,
+    310,
+    640,
+    342
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "472",
+   "technology": "SMD",
+   "box": [
+    612,
+    342,
+    628,
+    371
+   ],
+   "axis": null
+  }
+ ]
+}

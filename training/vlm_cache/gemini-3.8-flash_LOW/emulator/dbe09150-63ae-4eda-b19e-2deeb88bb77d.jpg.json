@@ -1,0 +1,121 @@
+{
+ "image": "dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg",
+ "sha1": "c616d91a2cf8739cb4f3a8544d69d4fd2591e6dc",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 947,
+ "height": 2048,
+ "error": null,
+ "raw_text": "LED||THT|0 340 256 453\nResistor|220|THT|302 423 543 479|532 444 313 454\nResistor|27000|THT|537 571 771 668|547 583 759 656\nIC||THT|0 621 262 822\nResistor|2200|THT|209 813 309 919|220 914 263 818\nDiode||THT|738 863 1000 955\n",
+ "latency_s": 4.26,
+ "usage": {
+  "input": 1316,
+  "output": 190,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    0,
+    696,
+    242,
+    928
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "220",
+   "technology": "THT",
+   "box": [
+    286,
+    866,
+    514,
+    981
+   ],
+   "axis": [
+    [
+     504,
+     909
+    ],
+    [
+     296,
+     930
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "27000",
+   "technology": "THT",
+   "box": [
+    509,
+    1169,
+    730,
+    1368
+   ],
+   "axis": [
+    [
+     518,
+     1194
+    ],
+    [
+     719,
+     1343
+    ]
+   ]
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    0,
+    1272,
+    248,
+    1683
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "2200",
+   "technology": "THT",
+   "box": [
+    198,
+    1665,
+    293,
+    1882
+   ],
+   "axis": [
+    [
+     208,
+     1872
+    ],
+    [
+     249,
+     1675
+    ]
+   ]
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    699,
+    1767,
+    947,
+    1956
+   ],
+   "axis": null
+  }
+ ]
+}

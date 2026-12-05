@@ -1,0 +1,79 @@
+﻿no;photo;detection;bands;use;group;note
+0;06b8ff1f-dc3d-4c48-b2d7-e3c5691f82c4.jpg;4;red violet orange gold;1;bezowe;"27k; pewnosc srednia"
+1;06b8ff1f-dc3d-4c48-b2d7-e3c5691f82c4.jpg;5;gold red red brown;0;bezowe;odwrocone
+2;06b8ff1f-dc3d-4c48-b2d7-e3c5691f82c4.jpg;7;brown orange red gold;1;bezowe;1300
+3;0be95b0f-2f43-41a9-a6e2-9c62785cdfd5.jpg;0;red violet orange gold;1;bezowe;"27k; pewnosc wysoka"
+4;0be95b0f-2f43-41a9-a6e2-9c62785cdfd5.jpg;1;brown red red gold;1;bezowe;"1200; pewnosc wysoka"
+5;119aea0a-efb6-4817-a4ed-7129897c1cfb.jpg;2;;0;bezowe;
+6;119aea0a-efb6-4817-a4ed-7129897c1cfb.jpg;3;red violet orange gold;1;bezowe;"27k; pewnosc srednia"
+7;1acd21d3-ef6e-4120-a429-11b0adf5fe0d.jpg;0;red violet orange gold;1;bezowe;"27k; pewnosc srednia"
+8;1acd21d3-ef6e-4120-a429-11b0adf5fe0d.jpg;1;brown red red gold;1;bezowe;"1.2k; niepewne - moze 2.2k"
+9;25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg;0;brown orange red gold;1;bezowe;1300
+10;25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg;1;red violet orange gold;1;bezowe;"27k; pewnosc wysoka"
+11;25f676b7-14cc-4ebd-9867-7f20b1d7c705.jpg;2;brown red red gold;1;bezowe;1200
+12;5c824e41-e67c-404a-80fd-17e502755794.jpg;7;gold red orange brown;1;bezowe;odwrocona oś
+13;5c824e41-e67c-404a-80fd-17e502755794.jpg;8;brown red red gold;1;bezowe;"1.2k; pewnosc srednia"
+14;5c824e41-e67c-404a-80fd-17e502755794.jpg;9;red violet orange gold;1;bezowe;"zła oś; pewnosc srednia"
+15;67a77fda-0934-41c5-9fed-65c10db029a3.jpg;3;brown red red gold;1;bezowe;"1.2k; pewnosc srednia"
+16;67a77fda-0934-41c5-9fed-65c10db029a3.jpg;4;red violet orange gold;1;bezowe;"zła oś; pewnosc srednia"
+17;69fe3624-2215-4b95-a379-7d4b33599a08.jpg;3;red violet orange gold;1;bezowe;"zła oś; rozmyte - prawdopodobnie 27k"
+18;69fe3624-2215-4b95-a379-7d4b33599a08.jpg;4;brown red red gold;0;bezowe;"zła oś; rozmyte - prawdopodobnie 2.2k"
+19;b2f38534-36a7-4379-8b09-e21eba85bf01.jpg;3;;0;bezowe;nieczytelne
+20;b2f38534-36a7-4379-8b09-e21eba85bf01.jpg;5;;0;bezowe;
+21;dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg;1;brown red red gold;1;bezowe;"1.2k; pewnosc srednia"
+22;dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg;2;red violet orange gold;1;bezowe;"27k; pewnosc wysoka"
+23;dbe09150-63ae-4eda-b19e-2deeb88bb77d.jpg;4;brown orange red gold;0;bezowe;zła oś
+24;f7d3afe4-d308-49b5-8a29-199683cf7fc3.jpg;1;brown orange red gold;1;bezowe;odwrocona oś
+25;fd47cc5e-660b-4d8c-a3c9-be77759c66b2.jpg;1;brown orange red gold;1;bezowe;odwrocona oś
+26;plytka/plytka_10.jpg;0;orange orange black black brown;1;niebieskie;"330; bardzo rozmyte"
+27;plytka/plytka_10.jpg;1;brown black black yellow brown;1;niebieskie;"1M; bardzo rozmyte"
+28;plytka/plytka_10.jpg;2;green brown black brown brown;1;niebieskie;"5100; bardzo rozmyte"
+29;plytka/plytka_10.jpg;3;green brown black brown brown;1;niebieskie;"5100; bardzo rozmyte"
+30;plytka/plytka_10.jpg;4;red black black brown brown;1;niebieskie;"2000; bardzo rozmyte"
+31;plytka/plytka_10.jpg;5;red red black black brown;1;niebieskie;"220; bardzo rozmyte"
+32;plytka/plytka_4.jpg;0;brown black black yellow brown;1;niebieskie;1M
+33;plytka/plytka_4.jpg;1;orange orange black black gold;1;niebieskie;330
+34;plytka/plytka_4.jpg;2;green brown black brown brown;1;niebieskie;odwrocona oś
+35;plytka/plytka_4.jpg;3;green brown black brown brown;1;niebieskie;5100
+36;plytka/plytka_4.jpg;4;red black black brown brown;1;niebieskie;odwrocona oś
+37;plytka/plytka_4.jpg;5;red red black black brown;1;niebieskie;220
+38;plytka/plytka_5.jpg;0;orange orange black black brown;1;niebieskie;330
+39;plytka/plytka_5.jpg;1;brown black black yellow brown;1;niebieskie;odwrócona oś
+40;plytka/plytka_5.jpg;2;green brown black brown brown;1;niebieskie;odwrócona oś
+41;plytka/plytka_5.jpg;3;green brown black brown brown;1;niebieskie;5100
+42;plytka/plytka_5.jpg;4;red black black brown brown;1;niebieskie;2000
+43;plytka/plytka_5.jpg;5;red red black black brown;1;niebieskie;220
+44;plytka/plytka_6.jpg;0;;0;niebieskie;duplikat/poza plytka
+45;plytka/plytka_6.jpg;1;brown black black yellow brown;1;niebieskie;odwrócona oś
+46;plytka/plytka_6.jpg;2;green brown black brown brown;1;niebieskie;5100
+47;plytka/plytka_6.jpg;3;green brown black brown brown;1;niebieskie;odwrocona oś
+48;plytka/plytka_6.jpg;4;red black black brown brown;1;niebieskie;odwrócona oś
+49;plytka/plytka_6.jpg;5;red red black black brown;1;niebieskie;220
+50;plytka/plytka_7.jpg;0;orange orange black black brown;1;niebieskie;"rozmyte; rozmyte"
+51;plytka/plytka_7.jpg;1;brown black black yellow brown;0;niebieskie;zła oś
+52;plytka/plytka_7.jpg;2;green brown black brown brown;1;niebieskie;"5100; rozmyte"
+53;plytka/plytka_7.jpg;3;green brown black brown brown;1;niebieskie;"odwrócona oś; rozmyte"
+54;plytka/plytka_7.jpg;4;red black black brown brown;0;niebieskie;"nieczytelne; rozmyte"
+55;plytka/plytka_7.jpg;5;red red black black brown;1;niebieskie;"220; rozmyte"
+56;plytka/plytka_8.jpg;0;;0;niebieskie;
+57;plytka/plytka_8.jpg;1;;0;niebieskie;za male, niejednoznaczne przypisanie
+58;plytka/plytka_8.jpg;2;;0;niebieskie;za male, niejednoznaczne przypisanie
+59;plytka/plytka_8.jpg;3;;0;niebieskie;za male, niejednoznaczne przypisanie
+60;plytka/plytka_8.jpg;4;;0;niebieskie;za male, niejednoznaczne przypisanie
+61;plytka/plytka_8.jpg;5;;0;niebieskie;
+62;plytka/plytka_8.jpg;6;gold red orange brown;1;bezowe;odwrócona oś
+63;plytka/plytka_8.jpg;7;gold orange violet red;1;bezowe;odwrócona oś
+64;plytka/plytka_9.jpg;0;brown black black yellow brown;1;niebieskie;odwrócona oś
+65;plytka/plytka_9.jpg;1;orange orange black black brown;1;niebieskie;330
+66;plytka/plytka_9.jpg;2;green brown black brown brown;1;niebieskie;5100
+67;plytka/plytka_9.jpg;3;green brown black brown brown;1;niebieskie;odwrócona oś
+68;plytka/plytka_9.jpg;4;red black black brown brown;1;niebieskie;odwrócona oś
+69;plytka/plytka_9.jpg;5;red red black black brown;1;niebieskie;220
+70;testing.jpg;3;brown orange red gold;1;bezowe;1300
+71;testing.jpg;4;;0;bezowe;
+72;testing.jpg;5;;0;bezowe;
+73;testing3.jpg;7;gold red orange brown;1;bezowe;odwrócona oś
+74;testing3.jpg;8;;0;bezowe;zła oś
+75;testing3.jpg;9;;0;bezowe;zła oś
+76;testing4.jpg;4;;0;bezowe;
+77;testing4.jpg;5;;0;bezowe;zła oś

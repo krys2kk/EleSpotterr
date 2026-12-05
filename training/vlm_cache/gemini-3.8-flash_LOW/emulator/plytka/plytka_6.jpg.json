@@ -1,0 +1,196 @@
+{
+ "image": "plytka/plytka_6.jpg",
+ "sha1": "987ba68a210b64c86f1be5cd50f012efac0fd6ee",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 2000,
+ "height": 924,
+ "error": null,
+ "raw_text": "Resistor|1000|THT|347 460 395 533|385 524 353 470\nResistor|1000|THT|379 448 424 494|383 477 420 464\nResistor|1000|THT|494 444 540 488|498 468 535 464\nResistor|1000|THT|469 486 520 535|473 513 515 508\nResistor|1000|THT|544 449 583 534|549 521 578 459\nResistor|1000|THT|609 447 649 487|613 469 644 466\nCapacitor||THT|574 761 614 863\nLED||THT|645 832 769 998\nIC||THT|454 876 572 1000\nConnector||THT|163 942 217 1000",
+ "latency_s": 5.167,
+ "usage": {
+  "input": 1316,
+  "output": 345,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    694,
+    425,
+    790,
+    492
+   ],
+   "axis": [
+    [
+     770,
+     484
+    ],
+    [
+     706,
+     434
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    758,
+    414,
+    848,
+    456
+   ],
+   "axis": [
+    [
+     766,
+     441
+    ],
+    [
+     840,
+     429
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    988,
+    410,
+    1080,
+    451
+   ],
+   "axis": [
+    [
+     996,
+     432
+    ],
+    [
+     1070,
+     429
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    938,
+    449,
+    1040,
+    494
+   ],
+   "axis": [
+    [
+     946,
+     474
+    ],
+    [
+     1030,
+     469
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    1088,
+    415,
+    1166,
+    493
+   ],
+   "axis": [
+    [
+     1098,
+     481
+    ],
+    [
+     1156,
+     424
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    1218,
+    413,
+    1298,
+    450
+   ],
+   "axis": [
+    [
+     1226,
+     433
+    ],
+    [
+     1288,
+     431
+    ]
+   ]
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    1148,
+    703,
+    1228,
+    797
+   ],
+   "axis": null
+  },
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    1290,
+    769,
+    1538,
+    922
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    908,
+    809,
+    1144,
+    924
+   ],
+   "axis": null
+  },
+  {
+   "type": "Connector",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    326,
+    870,
+    434,
+    924
+   ],
+   "axis": null
+  }
+ ]
+}

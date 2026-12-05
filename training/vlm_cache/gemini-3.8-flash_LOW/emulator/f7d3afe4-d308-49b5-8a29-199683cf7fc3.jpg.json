@@ -1,0 +1,91 @@
+{
+ "image": "f7d3afe4-d308-49b5-8a29-199683cf7fc3.jpg",
+ "sha1": "c5c782472cc42f882c5d2749b791502707054f7f",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 947,
+ "height": 2048,
+ "error": null,
+ "raw_text": "IC|NE555P|THT|462 110 962 344\nResistor|230|THT|323 398 600 448|580 422 340 422\nDiode||THT|703 729 828 858\nDiode||THT|180 782 375 906\nCapacitor||THT|604 887 810 1000",
+ "latency_s": 4.093,
+ "usage": {
+  "input": 1316,
+  "output": 136,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "IC",
+   "value": "NE555P",
+   "technology": "THT",
+   "box": [
+    438,
+    225,
+    911,
+    705
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "230",
+   "technology": "THT",
+   "box": [
+    306,
+    815,
+    568,
+    918
+   ],
+   "axis": [
+    [
+     549,
+     864
+    ],
+    [
+     322,
+     864
+    ]
+   ]
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    666,
+    1493,
+    784,
+    1757
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    170,
+    1602,
+    355,
+    1855
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    572,
+    1817,
+    767,
+    2048
+   ],
+   "axis": null
+  }
+ ]
+}

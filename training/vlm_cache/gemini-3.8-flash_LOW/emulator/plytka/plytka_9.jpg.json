@@ -1,0 +1,148 @@
+{
+ "image": "plytka/plytka_9.jpg",
+ "sha1": "76bdb0af06011d27ce1ebe64b4523691b0f3f79d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 2000,
+ "height": 924,
+ "error": null,
+ "raw_text": "Resistor|10000|THT|325 375 389 423|386 397 326 399\nResistor|10000|THT|287 407 353 490|292 414 348 482\nResistor|10000|THT|464 388 528 439|524 413 466 409\nResistor|10000|THT|441 475 506 523|443 495 504 502\nResistor|10000|THT|521 454 577 516|572 473 524 509\nResistor|10000|THT|594 423 649 497|645 487 598 430",
+ "latency_s": 4.042,
+ "usage": {
+  "input": 1316,
+  "output": 263,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    650,
+    346,
+    778,
+    391
+   ],
+   "axis": [
+    [
+     772,
+     367
+    ],
+    [
+     652,
+     369
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    574,
+    376,
+    706,
+    453
+   ],
+   "axis": [
+    [
+     584,
+     383
+    ],
+    [
+     696,
+     445
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    928,
+    359,
+    1056,
+    406
+   ],
+   "axis": [
+    [
+     1048,
+     382
+    ],
+    [
+     932,
+     378
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    882,
+    439,
+    1012,
+    483
+   ],
+   "axis": [
+    [
+     886,
+     457
+    ],
+    [
+     1008,
+     464
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    1042,
+    419,
+    1154,
+    477
+   ],
+   "axis": [
+    [
+     1144,
+     437
+    ],
+    [
+     1048,
+     470
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "10000",
+   "technology": "THT",
+   "box": [
+    1188,
+    391,
+    1298,
+    459
+   ],
+   "axis": [
+    [
+     1290,
+     450
+    ],
+    [
+     1196,
+     397
+    ]
+   ]
+  }
+ ]
+}

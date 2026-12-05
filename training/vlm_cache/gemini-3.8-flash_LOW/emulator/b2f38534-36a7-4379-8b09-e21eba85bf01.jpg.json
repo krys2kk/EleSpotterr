@@ -1,0 +1,124 @@
+{
+ "image": "b2f38534-36a7-4379-8b09-e21eba85bf01.jpg",
+ "sha1": "6d5884a6ba8a190fd7b49d82ec2f01d9a1c54d29",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 945,
+ "height": 2048,
+ "error": null,
+ "raw_text": "Potentiometer||THT|0 464 290 601\nCapacitor||THT|241 528 327 581\nDiode||THT|232 597 412 632\nResistor||THT|412 648 569 686|417 667 562 671\nIC||THT|563 652 743 707\nResistor||THT|626 677 726 724|630 717 722 683\nLED||THT|744 644 883 726",
+ "latency_s": 3.747,
+ "usage": {
+  "input": 1316,
+  "output": 183,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Potentiometer",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    0,
+    950,
+    274,
+    1231
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    228,
+    1081,
+    309,
+    1190
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    219,
+    1223,
+    389,
+    1294
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    389,
+    1327,
+    538,
+    1405
+   ],
+   "axis": [
+    [
+     394,
+     1366
+    ],
+    [
+     531,
+     1374
+    ]
+   ]
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    532,
+    1335,
+    702,
+    1448
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    592,
+    1386,
+    686,
+    1483
+   ],
+   "axis": [
+    [
+     595,
+     1468
+    ],
+    [
+     682,
+     1399
+    ]
+   ]
+  },
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    703,
+    1319,
+    834,
+    1487
+   ],
+   "axis": null
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "image": "testing.jpg",
+ "sha1": "ac9364acb83464d0de6cfccfe24ac5cf623763f1",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 980,
+ "height": 1920,
+ "error": null,
+ "raw_text": "LED||THT|717 636 886 701\nTransistor||THT|710 579 873 644\nIC||THT|574 425 801 536\nResistor|1000|THT|485 431 549 486|494 433 543 483\nResistor|330|THT|649 601 692 696|687 608 653 690\nResistor|470|THT|622 414 650 519|629 511 635 417\nDiode||THT|529 217 573 320\nDiode||THT|449 97 476 208\nCapacitor||THT|524 105 561 223\nCapacitor||THT|544 888 580 973\nConnector||THT|192 497 296 636",
+ "latency_s": 4.719,
+ "usage": {
+  "input": 1296,
+  "output": 300,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    703,
+    1221,
+    868,
+    1346
+   ],
+   "axis": null
+  },
+  {
+   "type": "Transistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    696,
+    1112,
+    856,
+    1236
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    563,
+    816,
+    785,
+    1029
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    475,
+    828,
+    538,
+    933
+   ],
+   "axis": [
+    [
+     484,
+     831
+    ],
+    [
+     532,
+     927
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "330",
+   "technology": "THT",
+   "box": [
+    636,
+    1154,
+    678,
+    1336
+   ],
+   "axis": [
+    [
+     673,
+     1167
+    ],
+    [
+     640,
+     1325
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "470",
+   "technology": "THT",
+   "box": [
+    610,
+    795,
+    637,
+    996
+   ],
+   "axis": [
+    [
+     616,
+     981
+    ],
+    [
+     622,
+     801
+    ]
+   ]
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    518,
+    417,
+    562,
+    614
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    440,
+    186,
+    466,
+    399
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    514,
+    202,
+    550,
+    428
+   ],
+   "axis": null
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    533,
+    1705,
+    568,
+    1868
+   ],
+   "axis": null
+  },
+  {
+   "type": "Connector",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    188,
+    954,
+    290,
+    1221
+   ],
+   "axis": null
+  }
+ ]
+}

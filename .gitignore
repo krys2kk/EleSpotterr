@@ -65,21 +65,24 @@ Thumbs.db
 ## Datasets (see README.md, section Training data)
 ##   datasets/barrettotte-mikroskop/ - Kaggle "Resistors" (barrettotte, MIT): IN the repository
 ##   datasets/ozcan/                 - Kaggle "Resistor Dataset" (ODbL database, photos (c) the authors): not redistributable
-##   datasets/emulator/              - own photos of boards + their labels (emulator_labels.csv): not in the repository
+##   datasets/emulator/              - own photos of boards + their labels (emulator_labels.csv): IN the repository
 ##   training/data/                  - old location of the board photos
 datasets/*
 !datasets/barrettotte-mikroskop/
+!datasets/emulator/
 training/data/
 
-## Data derived from the photos: only what belongs to the barrettotte set is in the repository
-## (its VLM answers and band positions); crops and profiles are rebuilt by crops.py / profiles.py
+## Data derived from the photos: what belongs to the barrettotte set and the own board photos is in the
+## repository (VLM answers and band positions); crops and profiles are rebuilt by crops.py / profiles.py
 training/vlm_cache/*
 !training/vlm_cache/gemini-3.8-flash_LOW/
 training/vlm_cache/gemini-3.8-flash_LOW/*
 !training/vlm_cache/gemini-3.8-flash_LOW/archive/
+!training/vlm_cache/gemini-3.8-flash_LOW/emulator/
 training/band_positions.json
 training/band_positions/*
 !training/band_positions/archive.json
+!training/band_positions/emulator.json
 training/emulator_labels*.csv
 training/labels/
 training/crops/

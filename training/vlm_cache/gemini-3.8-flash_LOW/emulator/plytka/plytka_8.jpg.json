@@ -1,0 +1,238 @@
+{
+ "image": "plytka/plytka_8.jpg",
+ "sha1": "99b69fe604603494f495c78442a5bca40453a963",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 2000,
+ "height": 924,
+ "error": null,
+ "raw_text": "Resistor||THT|374 513 399 555|376 517 395 550\nResistor||THT|395 504 433 534|400 507 428 531\nResistor||THT|441 517 472 546|445 520 468 543\nResistor||THT|488 531 512 590|491 536 509 586\nResistor||THT|461 547 488 584|464 551 484 580\nResistor||THT|428 541 454 577|431 546 450 573\nResistor||THT|393 874 425 898|396 877 422 895\nResistor||THT|452 913 468 966|453 962 466 917\nCapacitor||THT|450 803 463 850\nLED||THT|467 807 496 857\nTransistor||THT|460 773 483 821\nIC||THT|407 778 448 864",
+ "latency_s": 6.555,
+ "usage": {
+  "input": 1316,
+  "output": 390,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    748,
+    474,
+    798,
+    513
+   ],
+   "axis": [
+    [
+     752,
+     478
+    ],
+    [
+     790,
+     508
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    790,
+    466,
+    866,
+    493
+   ],
+   "axis": [
+    [
+     800,
+     468
+    ],
+    [
+     856,
+     491
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    882,
+    478,
+    944,
+    505
+   ],
+   "axis": [
+    [
+     890,
+     480
+    ],
+    [
+     936,
+     502
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    976,
+    491,
+    1024,
+    545
+   ],
+   "axis": [
+    [
+     982,
+     495
+    ],
+    [
+     1018,
+     541
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    922,
+    505,
+    976,
+    540
+   ],
+   "axis": [
+    [
+     928,
+     509
+    ],
+    [
+     968,
+     536
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    856,
+    500,
+    908,
+    533
+   ],
+   "axis": [
+    [
+     862,
+     505
+    ],
+    [
+     900,
+     529
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    786,
+    808,
+    850,
+    830
+   ],
+   "axis": [
+    [
+     792,
+     810
+    ],
+    [
+     844,
+     827
+    ]
+   ]
+  },
+  {
+   "type": "Resistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    904,
+    844,
+    936,
+    893
+   ],
+   "axis": [
+    [
+     906,
+     889
+    ],
+    [
+     932,
+     847
+    ]
+   ]
+  },
+  {
+   "type": "Capacitor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    900,
+    742,
+    926,
+    785
+   ],
+   "axis": null
+  },
+  {
+   "type": "LED",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    934,
+    746,
+    992,
+    792
+   ],
+   "axis": null
+  },
+  {
+   "type": "Transistor",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    920,
+    714,
+    966,
+    759
+   ],
+   "axis": null
+  },
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    814,
+    719,
+    896,
+    798
+   ],
+   "axis": null
+  }
+ ]
+}

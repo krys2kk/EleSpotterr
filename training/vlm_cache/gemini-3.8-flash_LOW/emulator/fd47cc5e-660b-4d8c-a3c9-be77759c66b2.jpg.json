@@ -1,0 +1,79 @@
+{
+ "image": "fd47cc5e-660b-4d8c-a3c9-be77759c66b2.jpg",
+ "sha1": "c9240322e7cb7677045730d974cf3efbacc00e4d",
+ "config": {
+  "prompt_version": "v2-lines",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "LOW",
+  "media_resolution": null
+ },
+ "width": 947,
+ "height": 2048,
+ "error": null,
+ "raw_text": "IC||THT|407 175 838 382\nResistor|1000|THT|287 431 539 481|509 456 313 459\nDiode||THT|691 751 832 878\nDiode||THT|189 822 357 951",
+ "latency_s": 3.639,
+ "usage": {
+  "input": 1316,
+  "output": 107,
+  "thinking": null
+ },
+ "detections": [
+  {
+   "type": "IC",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    385,
+    358,
+    794,
+    782
+   ],
+   "axis": null
+  },
+  {
+   "type": "Resistor",
+   "value": "1000",
+   "technology": "THT",
+   "box": [
+    272,
+    883,
+    510,
+    985
+   ],
+   "axis": [
+    [
+     482,
+     934
+    ],
+    [
+     296,
+     940
+    ]
+   ]
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    654,
+    1538,
+    788,
+    1798
+   ],
+   "axis": null
+  },
+  {
+   "type": "Diode",
+   "value": "",
+   "technology": "THT",
+   "box": [
+    179,
+    1683,
+    338,
+    1948
+   ],
+   "axis": null
+  }
+ ]
+}
