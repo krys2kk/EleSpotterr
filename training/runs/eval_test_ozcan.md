@@ -143,4 +143,4 @@ Model trained 2026-12-05, validation at export: 98.5% value.
 | rezystor ma na zdjęciu tylko 89 px długości | 1 |
 | rezystor ma na zdjęciu tylko 87 px długości | 1 |
 | rezystor ma na zdjęciu tylko 116 px długości | 1 |
-| rezystor ma na zdjęciu tylko 88 px długości | 1 |
+| rezystor ma na zdjęciu tylko 88 px długości | 1 | 

@@ -63,4 +63,4 @@ Model trained 2026-12-05, validation at export: 98.5% value.
 
 | warning | n |
 |---|---|
-| rezystor sfotografowany pod dużym kątem | 1 |
+| rezystor sfotografowany pod dużym kątem | 1 | 

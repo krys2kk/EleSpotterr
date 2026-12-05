@@ -87,4 +87,4 @@ The exported model was fine-tuned on these photos, so this is its fit to trainin
 | rezystor ma na zdjęciu tylko 49 px długości | 1 |
 | rezystor ma na zdjęciu tylko 128 px długości | 1 |
 | rezystor ma na zdjęciu tylko 116 px długości | 1 |
-| rezystor ma na zdjęciu tylko 77 px długości | 1 |
+| rezystor ma na zdjęciu tylko 77 px długości | 1 | 

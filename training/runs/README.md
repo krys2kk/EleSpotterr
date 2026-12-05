@@ -23,4 +23,4 @@ These files belong to the model in `backend/models/` (trained 2026-12-05, config
 | File | What it is |
 |---|---|
 | `search.jsonl`, `best.json` | earlier hyper-parameter search with the CTC loss, barrettotte only |
-| `models/ozcan_only*/` | experiment: network trained on the Resistor Dataset only (thesis 6.2) |
+| `models/ozcan_only*/` | experiment: network trained on the Resistor Dataset only (thesis 6.2) | 

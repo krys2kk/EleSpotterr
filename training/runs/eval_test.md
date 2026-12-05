@@ -64,4 +64,4 @@ Old pipeline on the 127-photo subset (incl. the now excluded 4B-1R-T5): band rea
 | warning | n |
 |---|---|
 | rezystor sfotografowany pod dużym kątem | 17 |
-| odczyt kolorów pasków jest niepewny | 4 |
+| odczyt kolorów pasków jest niepewny | 4 | 
