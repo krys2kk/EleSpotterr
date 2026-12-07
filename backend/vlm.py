@@ -1,9 +1,4 @@
-"""
-VLM (Gemini) call; one line per component -> px of the original img:
-    type|value|tech|x1 y1 x2 y2[|ax1 ay1 ax2 ay2]   (axis only for banded THT resistors, from the reading end)
-Lines instead of a JSON schema (S. Pai, Projektowanie aplikacji LLM, Helion 2026, p. 153): fewer tokens;
-JSON answers still parsed.
-"""
+"""Gemini query and parsing of its line answers (Pai 2026, p. 153). Used by pipeline.py and training/vlm_cache.py."""
 
 from __future__ import annotations
 
@@ -65,11 +60,7 @@ CHECK_TIMEOUT_S = 5.0
 
 
 def check_model(client: genai.Client, model: str, timeout_s: float = CHECK_TIMEOUT_S) -> None:
-    """
-    Is the model reachable with this key? models.get only reads the model's metadata: no image, no
-    tokens, ~0.1-0.3 s. It catches no network, a bad key and a retired model name; it cannot tell
-    that a model is overloaded (503), which only a real request shows.
-    """
+    """Model reachable with this key (metadata only, no tokens). Used in pipeline.gemini_status."""
     client.models.get(model=model, config=types.GetModelConfig(
         http_options=types.HttpOptions(timeout=int(timeout_s * 1000))))
 
@@ -110,10 +101,6 @@ def query(client: genai.Client, image_bytes: bytes, mime_type: str, config: VlmC
     return VlmResponse(raw_text=response.text or "", model=config.model, latency_s=latency, usage=usage)
 
 
-# --------------------------------------------------------------------------------------------
-# parsing
-# --------------------------------------------------------------------------------------------
-
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 # max overshoot of an axis end past its box (fraction); good axes ~10 %, wrong frame 50 %+
 AXIS_BOX_TOLERANCE = 0.15
@@ -137,7 +124,7 @@ def _contains(box: Sequence[float], axis: Sequence[float], tolerance: float = AX
 
 
 def _box_in_axis_order(box: list[float], axis: Optional[list[float]]) -> list[float]:
-    """3.8-flash sometimes gives the box y-first (Gemini native) but the axis x-first: use the box that contains the axis."""
+    """Box swapped to x-first if only then it contains the axis. Used in parse."""
     if axis is None or _contains(box, axis):
         return box
     transposed = [box[1], box[0], box[3], box[2]]
@@ -151,7 +138,7 @@ def _item(kind: str, value, tech: str, numbers: list[float]) -> _RawItem:
 
 
 def _parse_json(text: str) -> list[_RawItem]:
-    """Fallback for JSON answers (~0.5 % of 3.8-flash)."""
+    """Fallback for JSON answers. Used in _parse_lines."""
     start, end = text.find("["), text.rfind("]")
     try:
         data = json.loads(text[start:end + 1]) if start != -1 else []
@@ -168,7 +155,7 @@ def _parse_json(text: str) -> list[_RawItem]:
 
 
 def _parse_lines(text: str) -> list[_RawItem]:
-    """type|value|tech + 4 (box) or 8 (box + axis) numbers, any separators."""
+    """Answer lines -> raw items (box or box + axis). Used in parse."""
     items = []
     for line in text.splitlines():
         fields = [f.strip() for f in line.strip().strip("`").split("|")]
@@ -180,13 +167,12 @@ def _parse_lines(text: str) -> list[_RawItem]:
     return items or _parse_json(text)
 
 
-# Gemini grid 0-1000, x and y normalised separately (a single 1000/max(W, H) scale put 97/897 axes
-# ~half a body off); values > 1000 = answer in px
+# Gemini grid 0-1000, x and y normalised separately; values > 1000 = answer in px
 MODEL_GRID_MAX = 1000.0
 
 
 def detect_frame(xs: list[float], ys: list[float], width: int, height: int) -> tuple[float, float]:
-    """(frame_w, frame_h) of the VLM's numbers."""
+    """Coordinate frame of the answer (0-1000 grid or px). Used in parse."""
     if xs + ys and max(xs + ys) > MODEL_GRID_MAX + 0.5:
         return float(width), float(height)
     return MODEL_GRID_MAX, MODEL_GRID_MAX
@@ -197,7 +183,7 @@ def _to_px(x: float, y: float, frame, width: int, height: int) -> tuple[int, int
 
 
 def parse(text: str, width: int, height: int) -> list[Detection]:
-    """VLM text -> detections in px; axis outside its box dropped (verifier, Pai, p. 251)."""
+    """Answer -> detections in px, bad axes dropped (Pai 2026, p. 251). Used in pipeline.py and vlm_cache.py."""
     items = _parse_lines(text)
     xs, ys = [], []
     for it in items:

@@ -134,7 +134,6 @@ class _ResultScreenState extends State<ResultScreen> {
                     _containRect(input: imageSize, output: available);
                 final scale = fitted.width / imageSize.width;
 
-                // backend gives original img px: just scale to the displayed frame
                 final axes = <(Offset, Offset)>[];
                 for (final c in widget.components) {
                   if (c.axis == null) continue;
@@ -219,7 +218,6 @@ class _ComponentBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // skip invalid / empty rects
     if (rect.width <= 1 || rect.height <= 1) return const SizedBox.shrink();
 
     return Positioned(

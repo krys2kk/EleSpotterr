@@ -1,10 +1,10 @@
-"""split_items: only the requested photo sets in train/val."""
+"""split_items keeps only the requested photo sets. Run by pytest."""
 import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from training.train import split_items  # noqa: E402
+from training.train import split_items
 
 
 def _item(source, split, flagged=False):

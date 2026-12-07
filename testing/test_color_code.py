@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend.bands.color_code import GRAY_SILVER, choose_direction, decode  # noqa: E402
-from training.datasets import archive_samples  # noqa: E402
+from backend.bands.color_code import GRAY_SILVER, choose_direction, decode
+from training.datasets import archive_samples
 
 GS = GRAY_SILVER
 
@@ -33,7 +33,7 @@ def test_gold_cannot_be_a_digit():
 
 
 def test_direction_follows_the_code_structure():
-    r = choose_direction(["gold", "red", "green", "brown"])  # profile order, read reversed
+    r = choose_direction(["gold", "red", "green", "brown"])
     assert r is not None and r.reversed and r.ohms == pytest.approx(1500)
 
 
@@ -46,11 +46,10 @@ def test_every_archive_label_decodes_with_merged_gray_silver():
 
 
 def test_gap_before_tolerance_band_decides_when_both_directions_are_valid():
-    profile_order = ["brown", "black", "black", "red", "brown"]  # 10 kOhm forwards, 120 Ohm backwards
-    tolerance_last = [10, 20, 30, 40, 60]   # widest gap at the end
-    tolerance_first = [10, 30, 40, 50, 60]  # widest gap at the start
+    profile_order = ["brown", "black", "black", "red", "brown"]
+    tolerance_last = [10, 20, 30, 40, 60]
+    tolerance_first = [10, 30, 40, 50, 60]
     assert choose_direction(profile_order, centres=tolerance_last).ohms == pytest.approx(10000)
     assert choose_direction(profile_order, centres=tolerance_first).ohms == pytest.approx(120)
-    # equal gaps: VLM direction decides
     assert choose_direction(profile_order, centres=[10, 20, 30, 40, 50]).ohms == pytest.approx(10000)
     assert choose_direction(profile_order, vlm_direction_is_forward=False, centres=[10, 20, 30, 40, 50]).ohms == pytest.approx(120)

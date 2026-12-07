@@ -1,4 +1,4 @@
-"""ONNX export = PyTorch model."""
+"""ONNX export gives the same output as the PyTorch model. Run by pytest."""
 
 import sys
 from pathlib import Path
@@ -8,10 +8,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 torch = pytest.importorskip("torch")
-from backend.bands.band_net import BandNetModel  # noqa: E402
-from backend.bands.features import ProfileParams  # noqa: E402
-from training.model import BandNet, ModelParams  # noqa: E402
-from training.train import RunConfig, export  # noqa: E402
+from backend.bands.band_net import BandNetModel
+from backend.bands.features import ProfileParams
+from training.model import BandNet, ModelParams
+from training.train import RunConfig, export
 
 
 @pytest.mark.parametrize("gru", [0, 32])

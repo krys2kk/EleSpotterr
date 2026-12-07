@@ -1,11 +1,5 @@
-"""
-Guardrails: warnings only, never change the reading (R. Avila, I. Ahmad, Architektura systemów AI,
-Helion 2026, p. 17).
-- size: axis < MIN_AXIS_PX px in the photo;
-- angle: tilt ~ arccos(R / R0), R = length / diameter, R0 calibrated on val (roll around the axis undetectable);
-- sharpness: Laplacian variance / contrast;
-- confidence: weakest NN band below a val-calibrated threshold.
-"""
+"""Warnings about photo quality, never change the reading (Avila, Ahmad 2026, p. 17).
+Used by reader.py and training/calibrate.py."""
 
 from __future__ import annotations
 
@@ -32,15 +26,12 @@ class Geometry:
 
 
 def body_diameter(image_rgb: np.ndarray, start, end) -> Optional[float]:
-    """
-    Body diameter across the axis, None if no edge found.
-    Bands wrap around the body -> rows close in colour to the axis row (median over the middle half) = body.
-    """
+    """Body diameter across the axis, None if no edge found. Used in check (angle warning)."""
     length = math.dist(start, end)
     half = int(0.5 * length) + 2
     strip = straighten(image_rgb, start, end, half).astype(np.float32) / 255.0
     luv = cv2.cvtColor(strip, cv2.COLOR_RGB2Luv)
-    luv[..., 0] *= 0.3  # cylinder shading changes L* more than colour
+    luv[..., 0] *= 0.3
     cols = slice(int(0.25 * luv.shape[1]), max(int(0.75 * luv.shape[1]), int(0.25 * luv.shape[1]) + 1))
     centre = np.median(luv[half - 1:half + 2, cols], axis=0)
     row_dist = np.median(np.linalg.norm(luv[:, cols] - centre, axis=2), axis=1)
@@ -52,7 +43,7 @@ def body_diameter(image_rgb: np.ndarray, start, end) -> Optional[float]:
     while bottom < len(row_dist) - 1 and row_dist[bottom + 1] < threshold:
         bottom += 1
     if top == 0 or bottom == len(row_dist) - 1:
-        return None  # body reaches the strip edge: bg too similar
+        return None
     diameter = float(bottom - top + 1)
     return diameter if 0.1 * length <= diameter <= 0.9 * length else None
 
@@ -61,7 +52,7 @@ SHARPNESS_LENGTH = 160  # px: body resampled to this length -> resolution-indepe
 
 
 def sharpness(image_rgb: np.ndarray, start, end) -> float:
-    """Laplacian variance of the body at a fixed scale / contrast."""
+    """Laplacian variance of the body / contrast. Used in check, calibrate.py and evaluate.py."""
     length = math.dist(start, end)
     ribbon = straighten(image_rgb, start, end, max(2, int(0.15 * length)))
     scale = SHARPNESS_LENGTH / max(1.0, length)

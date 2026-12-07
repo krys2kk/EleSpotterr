@@ -1,18 +1,5 @@
-"""
-Labelled photos. Source names "archive" / "ozcan" kept in keys and caches.
-
-datasets/barrettotte-mikroskop/ ("archive"): Kaggle "Resistors" by barrettotte, MIT,
-https://www.kaggle.com/datasets/barrettotte/resistors. USB microscope, labels in train.csv.
-Split as for the old pipeline (seed 20261012, per class 1 val / 5 train / 4 test). EXCLUDED_CLASSES
-removed after the split.
-
-datasets/emulator/ ("emulator"): own board photos, several resistors per photo, labels in its emulator_labels.csv.
-
-datasets/ozcan/ ("ozcan"): Kaggle "Resistor Dataset" by E. Özcan, İ. Önalan (AI & DL Lab, Karabük Univ.),
-https://www.kaggle.com/datasets/eralpozcan/resistor-dataset. ODbL 1.0, contents © authors: not in
-the repo (unpack the zip there); cite when used. 700x700 px, label = folder value, colours from the
-hand review. Similar photos -> random split within a value may inflate test.
-"""
+"""Photo sets, labels and splits: Kaggle "Resistors" (barrettotte, MIT), "Resistor Dataset" (Özcan, Önalan,
+ODbL 1.0, not in the repo), own board photos. Used by crops.py, vlm_cache.py, profiles.py, evaluate.py."""
 
 from __future__ import annotations
 
@@ -74,7 +61,7 @@ class ArchiveSample:
 
 
 def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUDED_CLASSES) -> list[ArchiveSample]:
-    """All barrettotte photos or one split: train / val / dev (= train + val) / test."""
+    """barrettotte photos of one split. Used in crops.py, vlm_cache.py, profiles.py, evaluate.py."""
     with open(ARCHIVE / "train.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
@@ -89,13 +76,12 @@ def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUD
         rels = sorted(by_class[cls])
         rng.shuffle(rels)
         for i, rel in enumerate(rels):
-            # first DEV_PER_CLASS = old "dev"; its first = val
             split_of[rel] = "val" if i == 0 else "train" if i < DEV_PER_CLASS else "test"
 
     samples = []
     for r in rows:
         rel = r["rel"]
-        if rel.split("/")[1] in excluded:  # after the draw, so it doesn't change
+        if rel.split("/")[1] in excluded:
             continue
         match = _INDEX_RE.search(rel)
         samples.append(ArchiveSample(
@@ -129,7 +115,7 @@ class OzcanSample:
 
 
 def ozcan_root(base: Path = OZCAN) -> Path:
-    """Dir w/ the value folders: `base` or the single folder from the zip."""
+    """Folder with the value folders. Used in ozcan_samples."""
     if any((base / name).is_dir() for name in OZCAN_VALUES):
         return base
     inner = [d for d in base.iterdir() if d.is_dir() and any((d / name).is_dir() for name in OZCAN_VALUES)] \
@@ -140,7 +126,7 @@ def ozcan_root(base: Path = OZCAN) -> Path:
 
 
 def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSample]:
-    """OZCAN_PER_CLASS per folder split OZCAN_SPLIT, + OZCAN_EXTRA_PER_CLASS train (seed + 1); [] if not unpacked."""
+    """Drawn Resistor Dataset photos with splits. Used in crops.py, vlm_cache.py, profiles.py."""
     try:
         root = ozcan_root(base)
     except FileNotFoundError:
@@ -165,7 +151,7 @@ def ozcan_samples(split: str | None = None, base: Path = OZCAN) -> list[OzcanSam
 
 
 def photo_path(source: str, rel: str) -> Path:
-    """(source, relative path) -> full path."""
+    """(source, relative path) -> full path. Used in evaluate.py."""
     if source == "archive":
         return ARCHIVE / rel
     if source == "ozcan":
@@ -185,7 +171,7 @@ LABEL_FIELDS = ["no", "photo", "detection", "bands", "use", "group", "note"]
 
 
 def read_label_rows(path: Path = EMULATOR_LABELS) -> list[dict]:
-    """Label rows; ";" + UTF-8 BOM for Polish Excel; old "," files incl. Excel damage (cp1250, trailing ";", quoted lines)."""
+    """Rows of a label CSV (also Excel-damaged files). Used in emulator_labels."""
     if not path.exists():
         return []
     raw = path.read_bytes()
@@ -218,7 +204,7 @@ def write_label_rows(rows: list[dict], path: Path = EMULATOR_LABELS) -> None:
 
 
 def _ohms_hint(note: str):
-    """Value at the start of a note ("27k; ...", "1.2k") in ohms, or None."""
+    """Value at the start of a label note. Used in _reading_order."""
     match = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*([kKmM]?)", note or "")
     if not match:
         return None
@@ -226,7 +212,7 @@ def _ohms_hint(note: str):
 
 
 def _reading_order(bands: tuple[str, ...], note: str) -> tuple[str, ...]:
-    """Label in reading or axis order -> the valid one; if both valid, the one matching the note; else as written."""
+    """Label in reading order (the valid direction). Used in emulator_labels."""
     from backend.bands.color_code import GRAY_SILVER, decode
 
     def value(seq):
@@ -245,7 +231,7 @@ def _reading_order(bands: tuple[str, ...], note: str) -> tuple[str, ...]:
 
 
 def emulator_labels() -> list[EmulatorLabel]:
-    """Usable rows of emulator_labels.csv, reading order."""
+    """Usable board-photo labels. Used in profiles.py."""
     labels = []
     for r in read_label_rows():
         if r.get("use", "").lower() not in ("1", "yes", "tak", "true"):

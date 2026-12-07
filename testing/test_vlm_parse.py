@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend.vlm import parse  # noqa: E402
+from backend.vlm import parse
 
 
 def test_line_format():
@@ -11,7 +11,6 @@ def test_line_format():
 
 
 def test_box_written_y_first_is_transposed():
-    # real gemini-3.8-flash answer: box as "ymin xmin|ymax xmax", axis x-first
     (d,) = parse("Resistor|100000|THT|287 234|484 718|348 421 685 332", 1000, 1000)
     assert d.box == (234, 287, 718, 484)
     assert d.axis == ((348, 421), (685, 332))
@@ -29,7 +28,6 @@ def test_marking_or_package_in_value_field():
     ic, tr, pkg = parse(text, 1000, 1000)
     assert ic.value == "LM358" and ic.axis is None and not ic.is_banded_resistor
     assert tr.value == "TO-92" and tr.technology == "SMD" and tr.box == (700, 420, 740, 470)
-    # digits in the marking must not leak into the geometry
     assert pkg.value == "DIP-8" and pkg.box == (10, 20, 110, 60)
 
 

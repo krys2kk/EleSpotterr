@@ -1,4 +1,4 @@
-"""EleSpotter API: component identification from photos."""
+"""FastAPI app: /health and /identify endpoints. Used by uvicorn (backend.api:app) and backend/__init__.py."""
 
 import logging
 
@@ -19,17 +19,14 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    """
-    The server is up (any 200 answer), plus whether Gemini is reachable: a metadata check of each
-    model, cached for a minute (pipeline.gemini_status), so no image and no tokens are spent.
-    """
+    """Server up + Gemini reachability per model (cached metadata check). Called by the Flutter app."""
     models = gemini_status()
     return {"status": "ok",
             "gemini": {"available": any(v == "ok" for v in models.values()), "models": models}}
 
 @app.post("/identify", response_model=list[IdResponse])
 async def identify_from_image(file: UploadFile = File(...)):
-    """Image (JPEG/PNG/WebP, max 10 MB) -> identified components."""
+    """Photo -> identified components. Called by the Flutter app (api_service.dart)."""
     content = await file.read()
 
     is_valid, mime_type, error = validate_image(
@@ -41,7 +38,7 @@ async def identify_from_image(file: UploadFile = File(...)):
 
     try:
         components = identify_components(content, mime_type=mime_type)
-    except VlmUnavailable as e:  # every model failed: a service problem, not a bad request
+    except VlmUnavailable as e:
         log.error("vision model unavailable for %s: %s", file.filename, e)
         raise HTTPException(status_code=503, detail=f"Vision model unavailable: {e!s}")
     except Exception as e:

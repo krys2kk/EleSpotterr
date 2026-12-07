@@ -2,9 +2,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from training.datasets import _reading_order, read_label_rows, write_label_rows  # noqa: E402
+from training.datasets import _reading_order, read_label_rows, write_label_rows
 
-# Polish Excel output: cp1250, trailing ";", quoted lines
 EXCEL_SAVED = (
     "no,photo,detection,bands,use,group,note;\r\n"
     "13,a.jpg,1,red violet orange gold,1,bezowe, zła oś; pewnosc srednia\r\n"
@@ -34,5 +33,4 @@ def test_round_trip_in_excel_friendly_format(tmp_path):
 def test_labels_written_along_a_reversed_axis_are_put_in_reading_order():
     assert _reading_order(("gold", "red", "orange", "brown"), "") == ("brown", "orange", "red", "gold")
     assert _reading_order(("green", "brown", "black", "brown", "brown"), "5100") == ("green", "brown", "black", "brown", "brown")
-    # both directions valid, the value in the note decides
     assert _reading_order(("brown", "brown", "black", "brown", "green"), "5100") == ("green", "brown", "black", "brown", "brown")

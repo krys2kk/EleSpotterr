@@ -1,8 +1,5 @@
-"""
-Band NN inference (ONNX) + greedy decoding: argmax per column, merge runs, drop blank; run = band.
-Best-path CTC decoding (Graves et al., ICML 2006, https://www.cs.toronto.edu/~graves/icml_2006.pdf);
-greedy decoding is enough for short outputs (S. Pai, Projektowanie aplikacji LLM, Helion 2026, p. 149).
-"""
+"""Band NN inference (ONNX) and greedy decoding (Graves et al. 2006; Pai 2026, p. 149).
+Used by reader.py, training/evaluate.py, training/calibrate.py."""
 
 from __future__ import annotations
 
@@ -28,7 +25,7 @@ class Band:
 
 
 def greedy_decode(log_probs: np.ndarray, classes: tuple[str, ...]) -> list[Band]:
-    """(T, 1 + classes) log-probs -> bands in profile order."""
+    """Log-probs -> bands (argmax per column, runs merged, blank dropped). Used in reader.py and train.py."""
     best = log_probs.argmax(axis=1)
     probs = np.exp(log_probs)
     bands, t = [], 0
@@ -43,7 +40,7 @@ def greedy_decode(log_probs: np.ndarray, classes: tuple[str, ...]) -> list[Band]
 
 
 class BandNetModel:
-    """Exported NN + its profile params and thresholds."""
+    """Exported NN with its profile params and thresholds. Used in reader.py, evaluate.py, calibrate.py."""
 
     def __init__(self, model_dir: Path = MODEL_DIR):
         import onnxruntime as ort
@@ -55,7 +52,7 @@ class BandNetModel:
         self._session = ort.InferenceSession(str(model_dir / "band_net.onnx"), providers=["CPUExecutionProvider"])
 
     def log_probs(self, profiles: np.ndarray) -> np.ndarray:
-        """(3, T) or (batch, 3, T) -> (T, classes) or (batch, T, classes)."""
+        """Profile(s) -> per-column log-probs. Used in reader.py."""
         single = profiles.ndim == 2
         batch = profiles[None] if single else profiles
         out = self._session.run(None, {"profile": batch.astype(np.float32)})[0]

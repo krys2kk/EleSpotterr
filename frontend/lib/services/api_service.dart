@@ -1,4 +1,4 @@
-// photos -> backend; JSON over HTTP (R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6)
+// Photo -> backend over HTTP (R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6). Used by home_screen.dart.
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:frontend/models/component.dart';
 
-/// An error with a message ready to show to the user.
+/// Error with a message for the user. Shown by home_screen.dart.
 class ApiException implements Exception {
   const ApiException(this.message);
   final String message;
@@ -18,12 +18,12 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// /health did not answer: the backend is not running or cannot be reached.
+/// Backend not reachable. Thrown by checkHealth.
 class ServerUnavailableException extends ApiException {
   const ServerUnavailableException(super.message);
 }
 
-/// The backend runs, but none of its Gemini models can be reached.
+/// No Gemini model reachable. Thrown by checkHealth.
 class VisionModelUnavailableException extends ApiException {
   const VisionModelUnavailableException(super.message);
 }
@@ -45,7 +45,7 @@ class ApiService {
   Uri get _healthUri => Uri.parse('$_baseUrl/health');
   Uri get _identifyUri => Uri.parse('$_baseUrl/identify');
 
-  /// Throws [ServerUnavailableException] or [VisionModelUnavailableException]; returns when both are up.
+  /// Checks backend and Gemini, throws if either is down. Used in identify.
   Future<void> checkHealth() async {
     final http.Response response;
     try {
@@ -75,7 +75,7 @@ class ApiService {
     }
   }
 
-  /// Image -> /health check -> /identify -> components.
+  /// Image -> components (health check, then /identify). Used in home_screen.dart.
   Future<List<Component>> identify(File imageFile) async {
     await checkHealth();
     try {

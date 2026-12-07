@@ -1,11 +1,4 @@
-"""
-Hyperparam search on val, one group at a time (model + optimiser -> profile -> aug), each from the best so far.
-    python training/search.py            # all stages -> training/runs/search.jsonl
-    python training/search.py --final    # best configs x 3 seeds -> training/runs/best.json
-    python training/search.py --stability [config.json] --seeds 5
-    python training/search.py --seed-grid [config.json] --seeds 3   # init seed x aug. seed
-Val = 127 resistors: < ~2 pp is noise.
-"""
+"""Hyperparameter search on validation -> training/runs/search*.jsonl. Run from the command line."""
 
 from __future__ import annotations
 
@@ -22,8 +15,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from training.profiles import labelled_items  # noqa: E402
-from training.train import RunConfig, fit, split_items  # noqa: E402
+from training.profiles import labelled_items
+from training.train import RunConfig, fit, split_items
 
 RUNS = ROOT / "training" / "runs"
 LOG = RUNS / "search.jsonl"
@@ -76,7 +69,7 @@ def _best(records: list[dict]) -> RunConfig:
 
 
 def _archive_split():
-    """Search w/o emulator, so logged runs stay comparable."""
+    """Train/val without board photos. Used in search, final, stability, seed_grid."""
     return split_items(labelled_items(), use_emulator=False)
 
 
@@ -104,7 +97,7 @@ def search(n_model: int = 14) -> None:
 
 
 def final(top: int = 4, seeds: int = 3) -> None:
-    """Best `top` NNs (model + optimiser) x `seeds` seeds, keep the best mean (some seeds stay on the CTC plateau)."""
+    """Best configs x several seeds -> best.json. Used with --final."""
     train_items, val_items = _archive_split()
     best_per_network: dict[str, dict] = {}
     for r in _logged():
@@ -129,7 +122,7 @@ def final(top: int = 4, seeds: int = 3) -> None:
 
 
 def stability(config: RunConfig, seeds: int) -> list[float]:
-    """One config, several seeds: converges every time?"""
+    """One config with several seeds. Used with --stability."""
     train_items, val_items = _archive_split()
     values = [_run(replace(config, train=replace(config.train, seed=s)), "stability", train_items, val_items)["val"]["value"]
               for s in range(seeds)]
@@ -138,7 +131,7 @@ def stability(config: RunConfig, seeds: int) -> list[float]:
 
 
 def seed_grid(config: RunConfig, seeds: int) -> None:
-    """Value acc. per (init seed, aug. bank seed): bad column = augmentations, bad row = optimisation."""
+    """Init seed x augmentation seed grid. Used with --seed-grid."""
     train_items, val_items = _archive_split()
     rows = []
     for init in range(seeds):
@@ -166,10 +159,7 @@ def _frames_key(r: dict) -> tuple:
 
 
 def search_frames() -> None:
-    """
-    Search for the current setup: per-column loss, both photo sets, stage 1 only (no board photos),
-    each group varied around the best so far; ranked by val agreement, then value.
-    """
+    """Search around the final model (frames.json). Used with --frames."""
     base = RunConfig.from_dict(json.loads((RUNS / "frames.json").read_text(encoding="utf-8")))
     train_items, val_items = split_items(labelled_items(), use_emulator=False)
     print(f"train {len(train_items)}, val {len(val_items)}", flush=True)

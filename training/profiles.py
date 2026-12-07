@@ -1,7 +1,4 @@
-"""
-Labelled resistors + precomputed profile banks: V aug. variants per resistor (1 plain for eval)
-+ marked spans in profile columns, cached in training/profiles/ by hash of all inputs.
-"""
+"""Labelled resistors and cached profile banks with augmentations. Used by train.py, evaluate.py, calibrate.py."""
 
 from __future__ import annotations
 
@@ -17,12 +14,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.bands.color_code import CLASSES, GRAY_SILVER  # noqa: E402
-from backend.bands.features import ProfileParams, column_of, profile  # noqa: E402
-from training.augment import AugParams, augment  # noqa: E402
-from training.crops import CropRecord, load_index, read_crop  # noqa: E402
-from training.datasets import archive_samples, emulator_labels, ozcan_samples  # noqa: E402
-from training.positions import FLAGGED, Span, load_positions, reproject, spans, spans_array  # noqa: E402
+from backend.bands.color_code import CLASSES, GRAY_SILVER
+from backend.bands.features import ProfileParams, column_of, profile
+from training.augment import AugParams, augment
+from training.crops import CropRecord, load_index, read_crop
+from training.datasets import archive_samples, emulator_labels, ozcan_samples
+from training.positions import FLAGGED, Span, load_positions, reproject, spans, spans_array
 
 BANKS = ROOT / "training" / "profiles"
 # 2: key incl. crop + axis; 3: marked spans stored too
@@ -46,25 +43,22 @@ class Item:
 
     @property
     def flagged(self) -> bool:
-        """bad_axis / unclear: not in train, val, calibration."""
+        """Marked as bad axis or unclear. Used in train.py, evaluate.py, calibrate.py."""
         return self.mark is not None and self.mark.get("status") in FLAGGED
 
     @property
     def spans(self) -> Optional[list[Span]]:
-        """Marked (NN class, start, end) in axis fractions, physical order."""
+        """Marked bands in axis fractions. Used in bank and train.fit."""
         return spans(self.mark)
 
     @property
     def target(self) -> list[int]:
-        """Label as NN class indices (blank 0, gray/silver merged)."""
+        """Label as NN class indices. Used in train.fit."""
         return [CLASSES.index(GRAY_SILVER if c in ("gray", "silver") else c) + 1 for c in self.bands]
 
 
 def labelled_items() -> list[Item]:
-    """
-    All labelled resistors w/ crop record (misses incl.) and marks; flagged incl. (callers drop them).
-    ozcan label = reviewed colours (empty if not reviewed), ohms from them, else from the folder.
-    """
+    """All labelled resistors with crops and marks. Used in train.py, search.py, evaluate.py, calibrate.py."""
     from backend.bands.color_code import decode
 
     def value(bands) -> Optional[float]:
@@ -78,15 +72,15 @@ def labelled_items() -> list[Item]:
     items = []
     for rec in load_index():
         mark = marks.get(rec.key)
-        if mark is not None and mark.get("axis") != rec.axis:  # older VLM axis
+        if mark is not None and mark.get("axis") != rec.axis:
             mark = None
         if rec.source == "archive":
-            if rec.photo not in archive:  # excluded class
+            if rec.photo not in archive:
                 continue
             s = archive[rec.photo]
             items.append(Item(rec, s.bands, s.ohms, s.split, s.cls, s.body, s.background, mark))
         elif rec.source == "ozcan":
-            if rec.photo not in ozcan:  # no longer in the sample
+            if rec.photo not in ozcan:
                 continue
             s = ozcan[rec.photo]
             physical = [b["colour"] for b in mark["bands"]] if mark and mark.get("status") == "ok" else []
@@ -104,7 +98,7 @@ def _columns(marked: list[Span], params: ProfileParams) -> np.ndarray:
 
 
 def _one(args) -> tuple[np.ndarray, np.ndarray]:
-    """(V, 3, T) profiles, (V, MAX_BANDS, 3) marked spans in each variant's columns."""
+    """Profiles and marked spans of one resistor's variants. Used in bank."""
     record, marked, profile_params, aug_params, variants, seed = args
     marked = marked or []
     image = read_crop(record)
@@ -122,7 +116,7 @@ def _one(args) -> tuple[np.ndarray, np.ndarray]:
 
 def bank(items: list[Item], profile_params: ProfileParams, aug_params: Optional[AugParams],
          variants: int = 1, seed: int = 0, workers: int = 8) -> tuple[np.ndarray, np.ndarray]:
-    """(N, V, 3, T) profiles, (N, V, MAX_BANDS, 3) spans [NN class, start col, end col] (0 = none). Detected only."""
+    """Profiles of all variants of many resistors, cached. Used in train.fit."""
     key = json.dumps({"v": BANK_VERSION,
                       "items": [[it.record.key, it.record.crop, it.record.axis, it.spans] for it in items],
                       "profile": profile_params.to_dict(), "aug": aug_params.to_dict() if aug_params else None,

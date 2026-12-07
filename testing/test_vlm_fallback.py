@@ -1,4 +1,4 @@
-"""Fallback between Gemini models, the cached Gemini check and the /health and /identify answers."""
+"""Gemini fallback, cached model check and /health, /identify answers. Run by pytest."""
 
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend import api, pipeline, vlm  # noqa: E402
+from backend import api, pipeline, vlm
 
 MAIN, SPARE = (c.model for c in vlm.FALLBACK_CONFIGS)
 

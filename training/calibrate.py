@@ -1,10 +1,4 @@
-"""
-Guardrail thresholds -> band_net.json "thresholds", from val (w/o flagged) via the app path (ONNX, full photos).
-    python training/calibrate.py   # recalibrate w/o retraining
-- low_confidence: below it readings are more often wrong (barrettotte val);
-- body_ratio: median length / diameter = R0 (barrettotte val);
-- min_sharpness: 2nd percentile over barrettotte + ozcan val (small ozcan bodies score far lower at 160 px).
-"""
+"""Warning thresholds from validation, written to band_net.json. Used by train.py --export and emulator_cv.py."""
 
 from __future__ import annotations
 
@@ -16,14 +10,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.bands import guardrails  # noqa: E402
-from backend.bands.band_net import MODEL_DIR, BandNetModel  # noqa: E402
-from training.evaluate import evaluate_item  # noqa: E402
-from training.profiles import labelled_items  # noqa: E402
+from backend.bands import guardrails
+from backend.bands.band_net import MODEL_DIR, BandNetModel
+from training.evaluate import evaluate_item
+from training.profiles import labelled_items
 
 
 def low_confidence_threshold(conf: np.ndarray, correct: np.ndarray, default: float = 0.5) -> float:
-    """Largest t with < 50 % correct readings below it."""
+    """Largest confidence with < 50 % correct readings below it. Used in calibrate."""
     best = None
     for t in np.unique(np.round(conf, 3)):
         below = conf < t
@@ -33,7 +27,7 @@ def low_confidence_threshold(conf: np.ndarray, correct: np.ndarray, default: flo
 
 
 def calibrate(model_dir: Path = MODEL_DIR) -> dict:
-    """Compute the thresholds for the model in `model_dir` and write them into its band_net.json."""
+    """Computes and saves the thresholds of a model. Used in train.py and emulator_cv.py."""
     model = BandNetModel(model_dir)
     images: dict = {}
     val = [it for it in labelled_items()

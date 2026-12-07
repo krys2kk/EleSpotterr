@@ -1,9 +1,5 @@
-"""
-End-to-end eval as in the app: cached VLM answer -> reader on the full photo -> value (VLM value as fallback).
-    python training/evaluate.py --split val|test|old127|emulator [--source ozcan] [--model-dir DIR]
--> training/runs/eval_<split>[_ozcan].md (or DIR). old127 = test subset of the old pipeline (126 w/o 4B-1R-T5).
-Flagged resistors: out of val/train, kept in test/old127/emulator (a bad VLM axis is a real app error).
-"""
+"""End-to-end evaluation as in the app -> training/runs/eval_*.md. Run from the command line;
+evaluate_item used by calibrate.py and emulator_cv.py."""
 
 from __future__ import annotations
 
@@ -19,18 +15,18 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.bands.band_net import BandNetModel  # noqa: E402
-from backend.bands.reader import read  # noqa: E402
-from training import vlm_cache  # noqa: E402
-from training.datasets import archive_samples, photo_path  # noqa: E402
-from training.profiles import Item, labelled_items  # noqa: E402
+from backend.bands.band_net import BandNetModel
+from backend.bands.reader import read
+from training import vlm_cache
+from training.datasets import archive_samples, photo_path
+from training.profiles import Item, labelled_items
 
 RUNS = ROOT / "training" / "runs"
 OLD_PIPELINE = {"band reader, Gemini axes refined": 0.740, "app (reader, VLM fallback)": 0.764}
 
 
 def old127_keys() -> set[str]:
-    """1 test photo per class, rotating bg (as for the old pipeline)."""
+    """One test photo per class (old 127-photo subset). Used for --split old127."""
     by_class: dict[str, list] = defaultdict(list)
     for s in archive_samples("test"):
         by_class[s.cls].append(s)
@@ -71,7 +67,7 @@ def evaluate_item(it: Item, model: BandNetModel, images: dict) -> dict:
     path = photo_path(it.record.source, it.record.photo)
     if path not in images:
         with Image.open(path) as im:
-            images.clear()  # 1 photo in memory (emulator photos hold several resistors)
+            images.clear()
             images[path] = np.asarray(ImageOps.exif_transpose(im).convert("RGB"))
     result = read(images[path], tuple(det["axis"][0]), tuple(det["axis"][1]), model)
     r = result.reading
@@ -154,7 +150,7 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, default=None,
                         help="evaluate the model exported there instead of backend/models; reports are written there too")
     args = parser.parse_args()
-    items = [it for it in labelled_items() if it.bands]  # ozcan: reviewed only
+    items = [it for it in labelled_items() if it.bands]
     if args.split == "old127":
         keys = old127_keys()
         items = [it for it in items if it.record.source == "archive" and it.record.photo in keys]

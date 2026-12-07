@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from training import datasets  # noqa: E402
-from training.datasets import OZCAN_PER_CLASS, OZCAN_SPLIT, ozcan_samples  # noqa: E402
+from training import datasets
+from training.datasets import OZCAN_PER_CLASS, OZCAN_SPLIT, ozcan_samples
 
 
 def test_ozcan_sample_is_fixed_and_split_10_2_8(monkeypatch):
@@ -17,7 +17,6 @@ def test_ozcan_sample_is_fixed_and_split_10_2_8(monkeypatch):
     assert len({s.rel for s in samples}) == len(samples)
     monkeypatch.setattr(datasets, "OZCAN_EXTRA_PER_CLASS", 0)
     first = datasets.ozcan_samples()
-    # extra draw: 1st sample + split unchanged, only train photos added
     assert set(first) <= set(samples)
     assert all(s.split == "train" for s in set(samples) - set(first))
     per_folder = Counter(s.cls for s in first)

@@ -1,8 +1,5 @@
-"""
-Resistor reading from the VLM axis: profile -> NN -> colour code, + guardrails.
-Pipeline stages per R. Avila, I. Ahmad (Architektura systemów AI, Helion 2026, pp. 109-112).
-Shared by the API and training/evaluate.py, so eval = app.
-"""
+"""Resistor reading: profile -> NN -> colour code + warnings (Avila, Ahmad 2026, pp. 109-112).
+Used by pipeline.py and training/evaluate.py."""
 
 from __future__ import annotations
 

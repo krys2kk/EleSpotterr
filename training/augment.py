@@ -1,7 +1,4 @@
-"""
-Random crop distortions before profiling, each mimicking real photos: VLM axis off, reversed direction,
-colour cast / white balance, exposure, blur, noise, and a 40-150 px resistor (board photos).
-"""
+"""Random crop distortions mimicking real photos. Used by profiles.py (profile banks)."""
 
 from __future__ import annotations
 
@@ -31,7 +28,7 @@ class AugParams:
 
 def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generator,
             p: AugParams) -> tuple[np.ndarray, Point, Point, float]:
-    """-> (img, new start, new end, scale); input point (x, y) is at (x, y) * scale in the output."""
+    """Distorted crop + new axis ends + scale. Used in profiles.py."""
     img = image.astype(np.float32)
     length = math.dist(start, end)
     scale = 1.0
@@ -53,8 +50,8 @@ def augment(image: np.ndarray, start: Point, end: Point, rng: np.random.Generato
         img += rng.normal(0, rng.uniform(0, p.noise), size=img.shape)
     img = np.clip(img, 0, 255).astype(np.uint8)
 
-    ux, uy = (end[0] - start[0]) / length, (end[1] - start[1]) / length  # unit vector along
-    nx, ny = -uy, ux                                                      # and across
+    ux, uy = (end[0] - start[0]) / length, (end[1] - start[1]) / length
+    nx, ny = -uy, ux
 
     def jitter(pt: Point) -> Point:
         a = rng.uniform(-p.endpoint_jitter, p.endpoint_jitter) * length

@@ -1,4 +1,4 @@
-"""Backend utils."""
+"""Image checks, loading and value formatting. Used by api.py and pipeline.py."""
 
 import io
 from typing import Tuple
@@ -13,14 +13,13 @@ def validate_image(
     content: bytes,
     content_type: str | None = None,
 ) -> Tuple[bool, str, str]:
-    """-> (is_valid, mime_type, error_message); error_message empty if valid."""
+    """Checks type and size of an upload. Used in api.py."""
     if len(content) > MAX_FILE_SIZE_BYTES:
         return False, "", f"File too large. Maximum size is {MAX_FILE_SIZE_BYTES // (1024 * 1024)} MB."
 
     if not content:
         return False, "", "Empty file."
 
-    # format from magic bytes
     detected_mime = _detect_mime_from_bytes(content)
     if not detected_mime:
         return False, "", "Unsupported image format. Use JPEG, JPG, PNG, or WebP."
@@ -32,7 +31,7 @@ def validate_image(
 
 
 def _detect_mime_from_bytes(data: bytes) -> str | None:
-    """MIME type from magic bytes."""
+    """MIME type from magic bytes. Used in validate_image."""
     if len(data) < 12:
         return None
     if data[:2] == b"\xff\xd8":
@@ -48,7 +47,7 @@ _PREFIXES = ((1e12, "T"), (1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, 
 
 
 def format_value(value: str) -> str:
-    """VLM value in base units -> SI prefix ("1500" -> "1.5k", "0.0001" -> "100µ"); markings ("LM358") unchanged."""
+    """VLM value in base units -> SI prefix ("1500" -> "1.5k"). Used in pipeline.py."""
     text = (value or "").strip()
     try:
         number = float(text.replace(",", "."))
@@ -57,7 +56,7 @@ def format_value(value: str) -> str:
     if number == 0 or number != number or abs(number) == float("inf"):
         return text
     for factor, prefix in _PREFIXES:
-        mantissa = float(f"{abs(number) / factor:.4g}")  # 4 significant digits, then pick the prefix
+        mantissa = float(f"{abs(number) / factor:.4g}")
         if mantissa >= 1 or factor == _PREFIXES[-1][0]:
             if mantissa >= 1000 and factor != _PREFIXES[0][0]:
                 continue
@@ -66,9 +65,8 @@ def format_value(value: str) -> str:
 
 
 def load_image_from_bytes(data: bytes):
-    """Bytes -> RGB PIL image."""
+    """Bytes -> RGB image, EXIF-rotated. Used in pipeline.py."""
     img = Image.open(io.BytesIO(data))
-    # apply EXIF orientation like Flutter does, so geometry matches what the user sees
     img = ImageOps.exif_transpose(img)
     if img.mode != "RGB":
         img = img.convert("RGB")

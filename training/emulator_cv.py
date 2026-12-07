@@ -1,9 +1,4 @@
-"""
-Grouped cross-val on emulator photos: a fold holds out a whole group (same physical resistors), not a photo.
-    python training/emulator_cv.py --config training/runs/frames.json
-Rows: model w/o emulator -> all emulator; per group: model w/ the other groups -> that group.
--> training/runs/emulator_cv.md
-"""
+"""Grouped cross-validation on board photos -> training/runs/emulator_cv.md. Run from the command line."""
 
 from __future__ import annotations
 
@@ -17,11 +12,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.bands.band_net import BandNetModel  # noqa: E402
-from training.calibrate import calibrate  # noqa: E402
-from training.evaluate import evaluate_item  # noqa: E402
-from training.profiles import labelled_items  # noqa: E402
-from training.train import RunConfig, export, fit, split_items  # noqa: E402
+from backend.bands.band_net import BandNetModel
+from training.calibrate import calibrate
+from training.evaluate import evaluate_item
+from training.profiles import labelled_items
+from training.train import RunConfig, export, fit, split_items
 
 RUNS = ROOT / "training" / "runs"
 

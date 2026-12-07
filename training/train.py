@@ -1,9 +1,4 @@
-"""
-Train BandNet on cached profile banks; --export writes backend/models.
-    python training/train.py --config training/runs/frames.json --export
-Selection on val only (flagged excluded); test only in evaluate.py.
-"frames": per-column marks, epoch w/ best val agreement; "ctc": colour sequence only (older).
-"""
+"""Two-stage BandNet training, export to backend/models (--export). Run from the command line; fit used by search.py."""
 
 from __future__ import annotations
 
@@ -22,13 +17,13 @@ import torch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.bands.band_net import MODEL_DIR, greedy_decode  # noqa: E402
-from backend.bands.color_code import CLASSES, choose_direction  # noqa: E402
-from backend.bands.features import ProfileParams  # noqa: E402
-from training.augment import AugParams  # noqa: E402
-from training.model import BandNet, ModelParams, ctc_loss_either_direction, frame_loss  # noqa: E402
-from training.positions import frame_targets  # noqa: E402
-from training.profiles import Item, bank, labelled_items  # noqa: E402
+from backend.bands.band_net import MODEL_DIR, greedy_decode
+from backend.bands.color_code import CLASSES, choose_direction
+from backend.bands.features import ProfileParams
+from training.augment import AugParams
+from training.model import BandNet, ModelParams, ctc_loss_either_direction, frame_loss
+from training.positions import frame_targets
+from training.profiles import Item, bank, labelled_items
 
 
 @dataclass(frozen=True)
@@ -61,7 +56,6 @@ class RunConfig:
 
     @staticmethod
     def from_dict(d: dict) -> "RunConfig":
-        # older logged runs: CTC "min", raw inputs
         train = {"loss": "ctc", "direction_loss": "min", **d["train"]}
         model = {"standardise_inputs": False, "zero_init_head": False, **d["model"]}
         return RunConfig(ModelParams(**model), ProfileParams(**d["profile"]),
@@ -69,10 +63,7 @@ class RunConfig:
 
 
 def score(log_probs: np.ndarray, items: list[Item], spans: np.ndarray | None = None) -> dict:
-    """
-    Value / sequence / band count acc. of decoded NN output; for marked resistors also
-    agreement = mean sum p*t per column, frame_acc = share of columns w/ argmax = marked class.
-    """
+    """Value, sequence and band-count accuracy and agreement on val. Used in fit."""
     value = sequence = count = 0
     for lp, it in zip(log_probs, items):
         bands = greedy_decode(lp, CLASSES)
@@ -102,7 +93,7 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
 
 def split_items(items: list[Item], use_emulator: bool = True,
                 sources: tuple[str, ...] = ("archive", "ozcan")) -> tuple[list[Item], list[Item]]:
-    """Train/val from `sources` (+ emulator); w/o undetected, flagged, unlabelled."""
+    """Train/val items of the chosen photo sets. Used in main, search.py, emulator_cv.py."""
     usable = [it for it in items if it.detected and not it.flagged and it.bands]
     train = [it for it in usable if (it.split == "train" and it.record.source in sources)
              or (use_emulator and it.split == "emulator")]
@@ -111,7 +102,7 @@ def split_items(items: list[Item], use_emulator: bool = True,
 
 
 def colour_weights(items: list[Item], exponent: float) -> np.ndarray:
-    """Sampling prob. per resistor, higher for rare colours."""
+    """Sampling weights favouring rare colours. Used in fit."""
     counts: dict[int, int] = {}
     for it in items:
         for c in it.target:
@@ -124,7 +115,7 @@ def _epoch(model: BandNet, x_train: np.ndarray, spans: np.ndarray, targets: list
            schedule, rng: np.random.Generator, batch: int, freeze_batchnorm: bool, tp: "TrainParams",
            probabilities: np.ndarray | None = None) -> float:
     model.train()
-    if freeze_batchnorm:  # keep stage-1 BN stats; boards = other domain
+    if freeze_batchnorm:
         for m in model.modules():
             if isinstance(m, torch.nn.BatchNorm1d):
                 m.eval()
@@ -153,25 +144,22 @@ STAGE1_CACHE = ROOT / "training" / "runs" / "stage1_cache"
 
 def _stage1_key(config: RunConfig, archive: list[Item], val_items: list[Item]) -> str:
     settings = config.to_dict()
-    for name in ("finetune_epochs", "finetune_lr", "emulator_weight"):  # stage 2 only
+    for name in ("finetune_epochs", "finetune_lr", "emulator_weight"):
         settings["train"].pop(name)
     items = [[it.record.key, it.record.crop, it.record.axis, it.spans] for it in archive + val_items]
     return hashlib.sha1(json.dumps({"v": 2, "config": settings, "items": items}, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def _selection_key(metrics: dict, loss: float, kind: str) -> tuple:
-    """Stage-1 epoch choice: agreement ("frames") or value ("ctc")."""
+    """Stage-1 epoch ranking. Used in fit."""
     if kind == "frames":
         return metrics.get("agreement", 0.0), metrics["value"], metrics["sequence"]
     return metrics["value"], metrics["sequence"], -loss
 
 
 def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbose: bool = True):
-    """
-    Stage 1: photo sets, one-cycle LR, best val epoch kept. Stage 2 (if emulator): fine-tune on all,
-    small cosine LR, frozen BN, last epoch kept. "frames": marked resistors only.
-    -> (model, val metrics, per-epoch history)
-    """
+    """Trains stage 1 (photo sets) and stage 2 (board photos) -> model, metrics, history.
+    Used in main, search.py, emulator_cv.py."""
     tp = config.train
     torch.manual_seed(tp.seed)
     rng = np.random.default_rng(tp.seed)
@@ -205,7 +193,6 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
     targets = [torch.tensor(it.target, dtype=torch.long) for it in archive]
     draws = np.arange(len(archive))
 
-    # stage 1 cached (no emulator dependence), RNG states incl. -> stage 2 identical to an uncached run
     cache = STAGE1_CACHE / f"{_stage1_key(config, archive, val_items)}.pt"
     if cache.exists():
         saved = torch.load(cache, weights_only=False)

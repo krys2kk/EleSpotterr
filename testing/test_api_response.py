@@ -4,13 +4,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pytest
 
-from backend.pipeline import _to_response  # noqa: E402
-from backend.utils import format_value  # noqa: E402
-from backend.vlm import Detection  # noqa: E402
+from backend.pipeline import _to_response
+from backend.utils import format_value
+from backend.vlm import Detection
 
 
 def test_location_is_x_y_width_height():
-    # a part without bands needs no image
     d = Detection("IC", "LM358", "THT", (10, 20, 110, 60), None)
     assert _to_response(d, None).location == (10, 20, 100, 40)
 

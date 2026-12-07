@@ -8,15 +8,14 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend.bands.features import ProfileParams, column_of, fraction_of, profile, profile_luv  # noqa: E402
-from training.datasets import EXCLUDED_CLASSES, archive_samples  # noqa: E402
-from training.model import frame_loss  # noqa: E402
-from training.positions import frame_targets, load_positions, reproject, save_position, spans_array  # noqa: E402
+from backend.bands.features import ProfileParams, column_of, fraction_of, profile, profile_luv
+from training.datasets import EXCLUDED_CLASSES, archive_samples
+from training.model import frame_loss
+from training.positions import frame_targets, load_positions, reproject, save_position, spans_array
 
 
 @pytest.mark.parametrize("params", [ProfileParams(), ProfileParams(length=96, extend=0.2)])
 def test_axis_fraction_and_profile_column_are_inverse(params):
-    # axis ends sit `extend` inside the profile; extended ends = first/last column edge
     assert column_of(-params.extend, params) == pytest.approx(0)
     assert column_of(1 + params.extend, params) == pytest.approx(params.length)
     for f in (-0.05, 0.0, 0.37, 1.0, 1.08):
@@ -40,7 +39,7 @@ def test_save_position_round_trip(tmp_path):
              "bands": [{"colour": "brown", "start": 0.1, "end": 0.2}], "time": "t"}
     save_position("archive/a.jpg#0", first, path)
     save_position("archive/b.jpg#0", {**first, "status": "bad_axis"}, path)
-    save_position("archive/a.jpg#0", {**first, "reversed": True}, path)  # replaces, no duplicate
+    save_position("archive/a.jpg#0", {**first, "reversed": True}, path)
     data = load_positions(path)
     assert set(data) == {"archive/a.jpg#0", "archive/b.jpg#0"}
     assert data["archive/a.jpg#0"]["reversed"] is True
@@ -58,16 +57,14 @@ def test_reproject_same_axis_is_identity():
 
 def test_reproject_reversed_axis_mirrors_and_keeps_physical_order():
     out = reproject(MARKED, AXIS, (110, 20), (10, 20))
-    assert [c for c, _, _ in out] == [5, 2]  # sorted along the new axis
+    assert [c for c, _, _ in out] == [5, 2]
     assert out[0][1:] == pytest.approx((0.5, 0.6)) and out[1][1:] == pytest.approx((0.8, 0.9))
 
 
 def test_reproject_moved_ends_and_shrunk_crop():
-    # crop halved; the new axis starts 10 px (scaled) later and is 40 px long: f' = (f * 100 - 20) / 80
     out = reproject(MARKED, AXIS, (15.0, 10.0), (55.0, 10.0), scale=0.5)
     assert out[0][1:] == pytest.approx(((10 - 20) / 80, (20 - 20) / 80))
     assert out[1][1:] == pytest.approx(((40 - 20) / 80, (50 - 20) / 80))
-    # sideways shift: positions along the axis unchanged
     assert reproject(MARKED, AXIS, (10, 25), (110, 25)) == pytest.approx(MARKED)
 
 
@@ -77,11 +74,11 @@ def test_frame_targets_cover_marked_columns():
     assert t.shape == (10, 12)
     assert np.allclose(t.sum(-1), 1)
     assert np.allclose(t[2:4, 3], 1) and np.allclose(t[[0, 1, 4, 5, 9], 0], 1)
-    assert t[6, 7] == pytest.approx(0.5) and t[6, 0] == pytest.approx(0.5)   # band starts mid-column
+    assert t[6, 7] == pytest.approx(0.5) and t[6, 0] == pytest.approx(0.5)
     assert t[7, 7] == pytest.approx(1.0)
     assert t[8, 7] == pytest.approx(0.25) and t[8, 0] == pytest.approx(0.75)
     batched = frame_targets(np.stack([spans, spans_array([])]), 10, 12)
-    assert np.allclose(batched[0], t) and np.allclose(batched[1, :, 0], 1)  # no marks: all blank
+    assert np.allclose(batched[0], t) and np.allclose(batched[1, :, 0], 1)
 
 
 def test_frame_loss_is_zero_for_a_perfect_prediction_and_grows_otherwise():

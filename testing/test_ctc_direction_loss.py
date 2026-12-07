@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 torch = pytest.importorskip("torch")
-from training.model import ctc_loss_either_direction  # noqa: E402
+from training.model import ctc_loss_either_direction
 
 
 def test_mixture_lies_between_min_and_min_plus_log2():
@@ -16,7 +16,6 @@ def test_mixture_lies_between_min_and_min_plus_log2():
                torch.tensor([1, 1, 1, 2, 2]), torch.tensor([3, 3, 2, 11]), torch.tensor([5, 2, 1, 2, 2])]
     hard = ctc_loss_either_direction(log_probs, targets, mode="min")
     soft = ctc_loss_either_direction(log_probs, targets, mode="mixture")
-    # per sample: min <= -log(p1/2 + p2/2) <= min + log 2, then divided by the label length
     assert hard.item() - 1e-5 <= soft.item() <= hard.item() + math.log(2) / min(len(t) for t in targets) + 1e-5
 
 

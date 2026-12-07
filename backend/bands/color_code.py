@@ -1,10 +1,5 @@
-"""
-Band colours -> resistance (IEC 60062).
-
-NN merges gray/silver; resolved by band role: digit -> gray, multiplier/tolerance -> silver, tempco -> invalid.
-Direction: valid > plausible > E24/E96 > tolerance band at the end w/ the larger gap > VLM direction
-(gap rule 91.4 % vs VLM 71.3 % on train). Per HiRes (AlHamidi et al., 2026, https://arxiv.org/abs/2606.30179).
-"""
+"""Band colours -> resistance (IEC 60062) and reading direction (HiRes, AlHamidi et al. 2026).
+Used by reader.py and training (labels, scoring)."""
 
 from __future__ import annotations
 
@@ -69,7 +64,7 @@ class Reading:
 
 
 def resolve_roles(colours: list[str]) -> Optional[list[str]]:
-    """Merged class -> gray/silver; None if a colour can't play its role."""
+    """Merged gray/silver class -> gray or silver by band role. Used in decode."""
     roles = ROLES.get(len(colours))
     if roles is None:
         return None
@@ -84,7 +79,7 @@ def resolve_roles(colours: list[str]) -> Optional[list[str]]:
 
 
 def decode(colours: list[str], reversed_: bool = False) -> Optional[Reading]:
-    """Colours in reading order -> Reading; None if not a valid 3-6 band code."""
+    """Colours in reading order -> Reading, None if not a valid code. Used in choose_direction and training."""
     bands = resolve_roles(colours)
     if bands is None:
         return None
@@ -94,13 +89,13 @@ def decode(colours: list[str], reversed_: bool = False) -> Optional[Reading]:
     for colour in bands[:n_digits]:
         base = base * 10 + DIGIT[colour]
     ohms = base * MULTIPLIER[bands[n_digits]]
-    tolerance = TOLERANCE[bands[n_digits + 1]] if n >= 4 else 20.0  # 3-band: +-20 %
+    tolerance = TOLERANCE[bands[n_digits + 1]] if n >= 4 else 20.0
     tempco = TEMPCO[bands[5]] if n == 6 else None
     return Reading(bands, ohms, tolerance, tempco, reversed_)
 
 
 def tolerance_at_end(centres: Optional[list[float]]) -> Optional[bool]:
-    """True/False: last/first band has the larger gap; None if equal/unknown."""
+    """Which end has the larger gap (tolerance band). Used in choose_direction."""
     if centres is None or len(centres) not in (4, 5):
         return None
     gap_first, gap_last = centres[1] - centres[0], centres[-1] - centres[-2]
@@ -109,7 +104,7 @@ def tolerance_at_end(centres: Optional[list[float]]) -> Optional[bool]:
 
 def choose_direction(colours: list[str], vlm_direction_is_forward: bool = True,
                      centres: Optional[list[float]] = None) -> Optional[Reading]:
-    """Reading direction for colours in profile order; `centres` (band positions) for the gap rule."""
+    """Picks the reading direction of colours in profile order. Used in reader.py and train.py."""
     candidates = [r for r in (decode(colours, False), decode(colours[::-1], True)) if r is not None]
     if not candidates:
         return None
@@ -123,7 +118,7 @@ def choose_direction(colours: list[str], vlm_direction_is_forward: bool = True,
 
 
 def format_resistance(ohms: float) -> str:
-    """1500 -> "1.5k", 1e6 -> "1M", 0.47 -> "0.47"."""
+    """Ohms -> short text (1500 -> "1.5k"). Used in Reading.value_str."""
     if ohms >= 1e6:
         return f"{ohms / 1e6:g}M"
     if ohms >= 1e3:
@@ -132,13 +127,13 @@ def format_resistance(ohms: float) -> str:
 
 
 def mantissa3(ohms: float) -> int:
-    """Significant digits as 100..999 (1.5k -> 150); exact for colour codes (<= 3 significant digits)."""
+    """Significant digits as 100..999. Used in is_standard_value."""
     m = round(ohms / 10 ** math.floor(math.log10(ohms)) * 100)
     return m // 10 if m >= 1000 else m * 10 if m < 100 else m
 
 
 def is_standard_value(ohms: float, series: str = "E24") -> bool:
-    """Exact match with a value of the series (no tolerance): 1.7k is neither E24 nor E96."""
+    """Exact match with an E-series value. Used in Reading.standard (direction choice)."""
     if ohms <= 0:
         return False
     return mantissa3(ohms) in {"E24": E24, "E96": E96}[series]

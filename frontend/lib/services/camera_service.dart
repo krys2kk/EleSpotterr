@@ -6,7 +6,7 @@ class CameraService {
 
   final ImagePicker _picker;
 
-  /// Camera photo, or null if cancelled / error.
+  /// Camera photo, null if cancelled. Used in home_screen.dart.
   Future<XFile?> takePhoto() async {
     try {
       final image = await _picker.pickImage(source: ImageSource.camera);
@@ -17,7 +17,7 @@ class CameraService {
     }
   }
 
-  /// Image from the gallery.
+  /// Gallery image, null if cancelled. Used in home_screen.dart.
   Future<XFile?> selectImageFromGallery() async {
     try {
       final image = await _picker.pickImage(source: ImageSource.gallery);

@@ -1,7 +1,4 @@
-"""
-Components on a photo: VLM (type, value, THT/SMD, box, resistor axis)
--> banded THT resistors: band reading replaces the VLM value, guardrails add warnings.
-"""
+"""Photo -> components: VLM answer, band reading for banded THT resistors. Used by api.py."""
 
 from __future__ import annotations
 
@@ -36,7 +33,7 @@ def _get_client():
 
 
 class VlmUnavailable(RuntimeError):
-    """No configured vision model answered (network, key, overload or timeout)."""
+    """No Gemini model answered. Raised in _ask_vlm, handled in api.py."""
 
 
 STATUS_MAX_AGE_S = 60.0
@@ -47,10 +44,7 @@ _status_lock = threading.Lock()
 
 
 def gemini_status(max_age_s: float = STATUS_MAX_AGE_S) -> dict[str, str]:
-    """
-    {model: "ok" | reason} for every model in FALLBACK_CONFIGS, from vlm.check_model (metadata only,
-    no generation). Cached for max_age_s, so /health and /identify do not ask Google every time.
-    """
+    """Cached reachability of each Gemini model. Used in api.py (/health) and _ask_vlm."""
     global _status, _status_time
     with _status_lock:
         all_ok = all(v == "ok" for v in _status.values())
@@ -61,7 +55,7 @@ def gemini_status(max_age_s: float = STATUS_MAX_AGE_S) -> dict[str, str]:
             try:
                 vlm.check_model(_get_client(), config.model)
                 status[config.model] = "ok"
-            except Exception as exc:  # no network, bad/missing key, unknown model
+            except Exception as exc:
                 status[config.model] = f"{type(exc).__name__}: {exc}"[:200]
                 log.warning("Gemini check %s failed: %s", config.model, status[config.model])
         _status, _status_time = status, time.monotonic()
@@ -69,11 +63,7 @@ def gemini_status(max_age_s: float = STATUS_MAX_AGE_S) -> dict[str, str]:
 
 
 def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
-    """
-    Fallback model + error logging (Avila, Ahmad, Architektura systemów AI, pp. 32-33). A model the
-    recent check found unreachable is skipped; each request has its own timeout (VlmConfig.timeout_s),
-    so a hung connection moves on to the next model.
-    """
+    """Asks Gemini models in order, skipping unreachable ones (Avila, Ahmad 2026, pp. 32-33). Used in identify."""
     status = gemini_status()
     errors = []
     for config in vlm.FALLBACK_CONFIGS:
@@ -85,14 +75,14 @@ def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
             response = vlm.query(_get_client(), image_bytes, mime_type, config)
             log.info("%s: %.1f s, tokens %s", config.model, response.latency_s, response.usage)
             return response
-        except Exception as exc:  # overloaded / timeout / network: next config
+        except Exception as exc:
             log.warning("%s failed: %r", config.model, exc)
             errors.append(f"{config.model}: {type(exc).__name__}")
     raise VlmUnavailable("; ".join(errors))
 
 
 def _rect(box: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
-    """(x1, y1, x2, y2) -> (x, y, w, h) as CvRect (Rafajłowicz 2009, p. 46); API only, corners already clipped."""
+    """Corners -> (x, y, w, h) like CvRect (Rafajłowicz 2009, p. 46). Used in _to_response."""
     x1, y1, x2, y2 = box
     return x1, y1, x2 - x1, y2 - y1
 

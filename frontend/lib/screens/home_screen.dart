@@ -18,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late Animation<Offset> _topRightSlideAnimation;
   late Animation<Offset> _bottomLeftSlideAnimation;
 
-  /// ApiService errors already carry a message for the user (server down, Gemini down, timeout).
+  /// Error text shown to the user. Used in the photo handlers.
   String _errorMessage(Object e) {
     if (e is ApiException) return e.message;
     if (e is SocketException) return 'Brak połączenia z siecią. Sprawdź sieć i spróbuj ponownie.';
