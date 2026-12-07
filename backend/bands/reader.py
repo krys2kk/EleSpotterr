@@ -1,5 +1,6 @@
 """Resistor reading: profile -> NN -> colour code + warnings (Avila, Ahmad 2026, pp. 109-112).
 Used by pipeline.py and training/evaluate.py."""
+# Praca: podrozdz. 4.4 „Odczyt sekwencji pasków”
 
 from __future__ import annotations
 

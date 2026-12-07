@@ -1,4 +1,5 @@
 """Hyperparameter search on validation -> training/runs/search*.jsonl. Run from the command line."""
+# Praca: podrozdz. 5.7 „Dobór hiperparametrów”
 
 from __future__ import annotations
 
@@ -121,6 +122,7 @@ def final(top: int = 4, seeds: int = 3) -> None:
     print(f"written {BEST}: {_diff(best)}")
 
 
+# Praca: pkt 5.2.5 „Inicjalizacja warstwy wyjściowej”
 def stability(config: RunConfig, seeds: int) -> list[float]:
     """One config with several seeds. Used with --stability."""
     train_items, val_items = _archive_split()

@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 4.2.3 „Parsowanie i przeliczanie współrzędnych”
 import sys
 from pathlib import Path
 

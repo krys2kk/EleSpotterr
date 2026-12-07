@@ -1,4 +1,5 @@
 """Warning thresholds from validation, written to band_net.json. Used by train.py --export and emulator_cv.py."""
+# Praca: podrozdz. 5.8 „Kalibracja progów”
 
 from __future__ import annotations
 

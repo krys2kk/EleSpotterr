@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 5.3.2 „Zdjęcia rezystorów z płytek z wieloma komponentami”
 import sys
 from pathlib import Path
 

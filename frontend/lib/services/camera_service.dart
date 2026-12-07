@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.2 „Pozyskanie zdjęcia”
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 

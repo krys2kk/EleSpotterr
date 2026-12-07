@@ -1,5 +1,6 @@
 """Photo sets, labels and splits: Kaggle "Resistors" (barrettotte, MIT), "Resistor Dataset" (Özcan, Önalan,
 ODbL 1.0, not in the repo), own board photos. Used by crops.py, vlm_cache.py, profiles.py, evaluate.py."""
+# Praca: podrozdz. 5.3 „Zbiór danych”
 
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ OZCAN = DATASETS / "ozcan"
 
 # folder -> ohms, explicit (no common pattern: "3R9K" = 3.9 k, "5K61-4W" = 5.6 k 1/4 W);
 # "4700Mohm" unknown -> None, set in the hand review
+# Praca: pkt 5.3.1 „Zdjęcia pojedynczych rezystorów”
 OZCAN_VALUES: dict[str, float | None] = {
     "100R_1-4W": 100, "10R_1W": 10, "10R_2W": 10, "10_1-4W": 10, "11M_1-2W": 11e6,
     "150R_1-4W": 150, "150R_1-8W": 150, "15R_1-4W": 15, "180K_1-2W": 180e3, "1K_1-4W": 1e3,
@@ -28,6 +30,7 @@ OZCAN_VALUES: dict[str, float | None] = {
     "5K61-4W": 5.6e3, "620R_1-4W": 620, "68K_1W": 68e3, "6R8_1-4W": 6.8, "7K5_1-4W": 7.5e3,
     "820R_1-4W": 820, "8K2_1-4W": 8.2e3,
 }
+# Praca: pkt 5.3.3 „Podział na zbiory”
 OZCAN_PER_CLASS = 20             # photos per folder
 OZCAN_SPLIT = (10, 2, 8)         # train / val / test, as barrettotte (5 / 1 / 4)
 OZCAN_EXTRA_PER_CLASS = 14       # 2nd draw from the rest, train only (1st draw unchanged)
@@ -60,6 +63,7 @@ class ArchiveSample:
         return BACKGROUNDS[self.index % 5]
 
 
+# Praca: pkt 5.3.1 „Zdjęcia pojedynczych rezystorów”; pkt 5.3.3 „Podział na zbiory”
 def archive_samples(split: str | None = None, excluded: tuple[str, ...] = EXCLUDED_CLASSES) -> list[ArchiveSample]:
     """barrettotte photos of one split. Used in crops.py, vlm_cache.py, profiles.py, evaluate.py."""
     with open(ARCHIVE / "train.csv", encoding="utf-8") as f:
@@ -159,6 +163,7 @@ def photo_path(source: str, rel: str) -> Path:
     return EMULATOR / rel
 
 
+# Praca: pkt 5.3.2 „Zdjęcia rezystorów z płytek z wieloma komponentami”; pkt 5.3.4 „Etykietowanie”
 @dataclass(frozen=True)
 class EmulatorLabel:
     photo: str                # relative to datasets/emulator/

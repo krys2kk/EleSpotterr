@@ -21,6 +21,9 @@ The barrettotte photo set, the own board photos and the data derived from them (
 hand-marked band positions) are in the repository, so the network can be trained and evaluated on them
 from a fresh clone. The "Resistor Dataset" is not (see [Training data](#training-data)).
 
+Comments starting with `Praca:` point to the thesis sections (number and title) that describe the
+code below them. They were generated with Claude Code (Anthropic) and checked by the author.
+
 ## Server
 
 ```

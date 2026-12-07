@@ -1,4 +1,5 @@
 """Labelled resistors and cached profile banks with augmentations. Used by train.py, evaluate.py, calibrate.py."""
+# Praca: pkt 5.3.5 „Przygotowanie danych”
 
 from __future__ import annotations
 
@@ -114,6 +115,7 @@ def _one(args) -> tuple[np.ndarray, np.ndarray]:
     return np.stack(profiles), np.stack(columns)
 
 
+# Praca: podrozdz. 5.4 „Augmentacja danych”
 def bank(items: list[Item], profile_params: ProfileParams, aug_params: Optional[AugParams],
          variants: int = 1, seed: int = 0, workers: int = 8) -> tuple[np.ndarray, np.ndarray]:
     """Profiles of all variants of many resistors, cached. Used in train.fit."""

@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 5.3.1 „Zdjęcia pojedynczych rezystorów”; pkt 5.3.3 „Podział na zbiory”
 import sys
 from collections import Counter
 from pathlib import Path

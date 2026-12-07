@@ -1,5 +1,6 @@
 """End-to-end evaluation as in the app -> training/runs/eval_*.md. Run from the command line;
 evaluate_item used by calibrate.py and emulator_cv.py."""
+# Praca: podrozdz. 6.1 „Metodyka”; pkt 6.1.1 „Metryki”; podrozdz. 6.3 „Wyniki odczytu wartości”
 
 from __future__ import annotations
 

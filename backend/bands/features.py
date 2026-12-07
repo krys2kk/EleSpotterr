@@ -1,5 +1,6 @@
 """Colour profile along the body axis (HiRes, AlHamidi et al. 2026; Rafajłowicz 2009 = Rafajłowicz et al.,
 Algorytmy przetwarzania obrazów..., PWr 2009). Used by reader.py, guardrails.py and training."""
+# Praca: podrozdz. 4.3 „Ekstrakcja profilu barwnego”
 
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ class ProfileParams:
         return asdict(self)
 
 
+# Praca: pkt 4.3.1 „Obrócenie obrazu wokół początku osi korpusu”
 def extend_axis(start: Point, end: Point, fraction: float) -> tuple[Point, Point]:
     dx, dy = end[0] - start[0], end[1] - start[1]
     return (start[0] - fraction * dx, start[1] - fraction * dy), (end[0] + fraction * dx, end[1] + fraction * dy)
@@ -42,6 +44,7 @@ def straighten(image_rgb: np.ndarray, start: Point, end: Point, half_width: int)
                           flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
 
+# Praca: pkt 4.3.2 „Wyostrzanie”
 def unsharp_mask(image: np.ndarray, sigma: float, amount: float) -> np.ndarray:
     if amount <= 0:
         return image
@@ -50,6 +53,7 @@ def unsharp_mask(image: np.ndarray, sigma: float, amount: float) -> np.ndarray:
     return np.clip(img + amount * (img - blurred), 0, 255)
 
 
+# Praca: pkt 4.3.4 „Redukcja do profilu jednowymiarowego”
 def column_of(fraction: float, params: ProfileParams) -> float:
     """Axis fraction -> profile column. Used in training/positions.py and profiles.py."""
     return (fraction + params.extend) / (1 + 2 * params.extend) * params.length
@@ -60,6 +64,7 @@ def fraction_of(column: float, params: ProfileParams) -> float:
     return column / params.length * (1 + 2 * params.extend) - params.extend
 
 
+# Praca: pkt 4.3.3 „Zmiana przestrzeni barw”
 def ribbon_luv(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
     """L*u*v* medians across the sharpened ribbon. Used in profile_luv."""
     start, end = extend_axis(axis_start, axis_end, params.extend)
@@ -72,6 +77,7 @@ def ribbon_luv(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params
     return np.median(luv, axis=0)
 
 
+# Praca: pkt 4.3.4 „Redukcja do profilu jednowymiarowego”
 def profile_luv(image_rgb: np.ndarray, axis_start: Point, axis_end: Point, params: ProfileParams) -> np.ndarray:
     """Ribbon resampled to a fixed number of columns. Used in profile."""
     columns = ribbon_luv(image_rgb, axis_start, axis_end, params)

@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.1 „Struktura aplikacji”; pkt 4.6.3 „Komunikacja z serwerem”
 import 'dart:ui';
 
 // (x, y, w, h) in px like CvRect: E. Rafajłowicz, W. Rafajłowicz, A. Rusiecki, Algorytmy przetwarzania

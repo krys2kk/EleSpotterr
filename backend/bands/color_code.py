@@ -1,5 +1,6 @@
 """Band colours -> resistance (IEC 60062) and reading direction (HiRes, AlHamidi et al. 2026).
 Used by reader.py and training (labels, scoring)."""
+# Praca: pkt 4.4.3 „Zamiana kolorów na wartość”; pkt 2.2.1 „Norma IEC 60062”
 
 from __future__ import annotations
 
@@ -94,6 +95,7 @@ def decode(colours: list[str], reversed_: bool = False) -> Optional[Reading]:
     return Reading(bands, ohms, tolerance, tempco, reversed_)
 
 
+# Praca: pkt 4.4.4 „Ustalanie kierunku odczytu”
 def tolerance_at_end(centres: Optional[list[float]]) -> Optional[bool]:
     """Which end has the larger gap (tolerance band). Used in choose_direction."""
     if centres is None or len(centres) not in (4, 5):
@@ -126,6 +128,7 @@ def format_resistance(ohms: float) -> str:
     return f"{ohms:g}"
 
 
+# Praca: pkt 4.4.3 „Zamiana kolorów na wartość”; pkt 2.2.2 „Szeregi wartości E24 i E96 - Norma IEC 60063”
 def mantissa3(ohms: float) -> int:
     """Significant digits as 100..999. Used in is_standard_value."""
     m = round(ohms / 10 ** math.floor(math.log10(ohms)) * 100)

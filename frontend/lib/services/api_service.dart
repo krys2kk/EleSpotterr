@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.3 „Komunikacja z serwerem”
 // Photo -> backend over HTTP (R. Rose, Flutter i Dart. Receptury, Helion 2024, recipe 13.6). Used by home_screen.dart.
 
 import 'dart:async';

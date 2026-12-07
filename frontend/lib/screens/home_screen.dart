@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.1 „Struktura aplikacji”; pkt 4.6.2 „Pozyskanie zdjęcia”; pkt 4.6.3 „Komunikacja z serwerem”
 import 'dart:io';
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,5 @@
 """Random crop distortions mimicking real photos. Used by profiles.py (profile banks)."""
+# Praca: podrozdz. 5.4 „Augmentacja danych”
 
 from __future__ import annotations
 

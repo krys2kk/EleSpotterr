@@ -1,5 +1,6 @@
 """Band NN inference (ONNX) and greedy decoding (Graves et al. 2006; Pai 2026, p. 149).
 Used by reader.py, training/evaluate.py, training/calibrate.py."""
+# Praca: pkt 4.4.1 „Uruchamianie modelu w środowisku produkcyjnym”; podrozdz. 5.9 „Eksport i wdrożenie modelu”
 
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ class Band:
     prob: float     # peak prob. in the run
 
 
+# Praca: pkt 4.4.2 „Złożenie wyjścia sieci w paski”
 def greedy_decode(log_probs: np.ndarray, classes: tuple[str, ...]) -> list[Band]:
     """Log-probs -> bands (argmax per column, runs merged, blank dropped). Used in reader.py and train.py."""
     best = log_probs.argmax(axis=1)

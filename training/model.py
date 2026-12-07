@@ -1,5 +1,6 @@
 """BandNet: 1-D conv + BiGRU over the profile (CRNN, Shi et al.; TCN, Bai et al.; CTC, Graves et al.).
 Used by train.py."""
+# Praca: pkt 5.2.1 „Ogólna budowa”
 
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ class ModelParams:
         return asdict(self)
 
 
+# Praca: pkt 5.2.2 „Bloki rezydualne z konwolucją dylatowaną”
 class ResidualBlock(nn.Module):
     def __init__(self, channels: int, kernel: int, dilation: int, dropout: float):
         super().__init__()
@@ -56,12 +58,14 @@ class BandNet(nn.Module):
         self.blocks = nn.Sequential(*[ResidualBlock(p.channels, p.kernel, 2 ** i, p.dropout) for i in range(p.blocks)])
         self.gru = nn.GRU(p.channels, p.gru, batch_first=True, bidirectional=True) if p.gru else None
         self.head = nn.Conv1d(2 * p.gru if p.gru else p.channels, p.classes, 1)
+        # Praca: pkt 5.2.5 „Inicjalizacja warstwy wyjściowej”
         if p.zero_init_head:
             nn.init.zeros_(self.head.weight)
             nn.init.zeros_(self.head.bias)
         self.register_buffer("input_mean", torch.zeros(1, p.in_channels, 1))
         self.register_buffer("input_std", torch.ones(1, p.in_channels, 1))
 
+    # Praca: pkt 5.2.4 „Normalizacja wejścia”
     def set_input_scaling(self, profiles) -> None:
         """Stores per-channel mean/std of train profiles. Used in train.fit."""
         x = torch.as_tensor(profiles).float().transpose(-2, -1).reshape(-1, self.input_mean.shape[1])
@@ -77,11 +81,13 @@ class BandNet(nn.Module):
         return torch.log_softmax(self.head(h), dim=1).transpose(1, 2)
 
 
+# Praca: pkt 5.5.1 „Entropia krzyżowa dla każdej kolumny”
 def frame_loss(log_probs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
     """Per-column cross-entropy vs marked bands. Used in train.py."""
     return -(targets * log_probs).sum(-1).mean()
 
 
+# Praca: pkt 5.5.2 „Kierunek odczytu a etykiety”; pkt 5.5.3 „Porównanie z funkcją straty CTC”
 def ctc_loss_either_direction(log_probs: torch.Tensor, targets: list[torch.Tensor], mode: str = "mixture") -> torch.Tensor:
     """CTC loss vs the label in either direction. Used in train.py (loss "ctc")."""
     ctc = nn.CTCLoss(blank=0, reduction="none", zero_infinity=(mode == "min"))

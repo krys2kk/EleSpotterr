@@ -1,4 +1,5 @@
 """FastAPI app: /health and /identify endpoints. Used by uvicorn (backend.api:app) and backend/__init__.py."""
+# Praca: pkt 4.1.1 „Usługa HTTP”; podrozdz. 3.5 „Interfejs programistyczny”
 
 import logging
 

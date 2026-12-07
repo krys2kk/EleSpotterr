@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 5.5.3 „Porównanie z funkcją straty CTC”; pkt 5.2.5 „Inicjalizacja warstwy wyjściowej”
 import math
 import sys
 from pathlib import Path

@@ -1,5 +1,6 @@
 """Warnings about photo quality, never change the reading (Avila, Ahmad 2026, p. 17).
 Used by reader.py and training/calibrate.py."""
+# Praca: podrozdz. 4.5 „Kontrola jakości odczytu”
 
 from __future__ import annotations
 

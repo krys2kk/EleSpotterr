@@ -1,4 +1,5 @@
 """ONNX export gives the same output as the PyTorch model. Run by pytest."""
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; podrozdz. 5.9 „Eksport i wdrożenie modelu”
 
 import sys
 from pathlib import Path

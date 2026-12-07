@@ -1,4 +1,5 @@
 """Photo -> components: VLM answer, band reading for banded THT resistors. Used by api.py."""
+# Praca: podrozdz. 3.3 „Potok przetwarzania”
 
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ log = logging.getLogger(__name__)
 _client = None
 
 
+# Praca: pkt 4.1.4 „Konfiguracja i obsługa kluczy API”
 def _get_client():
     global _client
     if _client is None:
@@ -36,6 +38,7 @@ class VlmUnavailable(RuntimeError):
     """No Gemini model answered. Raised in _ask_vlm, handled in api.py."""
 
 
+# Praca: podrozdz. 3.5 „Interfejs programistyczny”
 STATUS_MAX_AGE_S = 60.0
 FAILED_STATUS_MAX_AGE_S = 10.0  # a network blip must not lock a model out for a whole minute
 _status: dict[str, str] = {}
@@ -62,6 +65,7 @@ def gemini_status(max_age_s: float = STATUS_MAX_AGE_S) -> dict[str, str]:
         return dict(status)
 
 
+# Praca: pkt 4.1.4 „Konfiguracja i obsługa kluczy API”
 def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
     """Asks Gemini models in order, skipping unreachable ones (Avila, Ahmad 2026, pp. 32-33). Used in identify."""
     status = gemini_status()
@@ -81,6 +85,7 @@ def _ask_vlm(image_bytes: bytes, mime_type: str) -> vlm.VlmResponse:
     raise VlmUnavailable("; ".join(errors))
 
 
+# Praca: podrozdz. 3.6 „Model danych”
 def _rect(box: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
     """Corners -> (x, y, w, h) like CvRect (Rafajłowicz 2009, p. 46). Used in _to_response."""
     x1, y1, x2, y2 = box

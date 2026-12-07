@@ -1,4 +1,5 @@
 """Grouped cross-validation on board photos -> training/runs/emulator_cv.md. Run from the command line."""
+# Praca: pkt 6.3.3 „Zdjęcia rezystorów z płytek z wieloma komponentami”
 
 from __future__ import annotations
 

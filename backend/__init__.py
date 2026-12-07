@@ -1,4 +1,5 @@
 """Starts the backend (run_server) or backend + Flutter app (run_full_stack); used by uvicorn / python -c."""
+# Praca: pkt 4.1.1 „Usługa HTTP”
 
 import os
 import shutil

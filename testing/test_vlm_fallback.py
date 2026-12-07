@@ -1,4 +1,5 @@
 """Gemini fallback, cached model check and /health, /identify answers. Run by pytest."""
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 4.1.4 „Konfiguracja i obsługa kluczy API”; podrozdz. 3.5 „Interfejs programistyczny”
 
 import sys
 from pathlib import Path

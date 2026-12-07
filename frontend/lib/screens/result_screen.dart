@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.4 „Prezentacja wyników”
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;

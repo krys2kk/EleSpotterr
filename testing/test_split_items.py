@@ -1,4 +1,5 @@
 """split_items keeps only the requested photo sets. Run by pytest."""
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 5.3.3 „Podział na zbiory”
 import sys
 from pathlib import Path
 from types import SimpleNamespace

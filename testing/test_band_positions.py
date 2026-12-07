@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 5.3.4 „Etykietowanie”; podrozdz. 5.4 „Augmentacja danych”; pkt 5.5.1 „Entropia krzyżowa dla każdej kolumny”
 import json
 import sys
 from collections import Counter

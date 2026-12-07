@@ -1,4 +1,5 @@
 """Gemini query and parsing of its line answers (Pai 2026, p. 153). Used by pipeline.py and training/vlm_cache.py."""
+# Praca: podrozdz. 4.2 „Integracja z modelem wizyjno-językowym”
 
 from __future__ import annotations
 
@@ -12,9 +13,11 @@ from google import genai
 from google.genai import types
 from collections.abc import Sequence
 
+# Praca: pkt 4.2.4 „Wersjonowanie promptu”
 PROMPT_VERSION = "v3-lines"
 
 # few-shot examples at the end (Pai, p. 35)
+# Praca: pkt 4.2.1 „Konstrukcja promptu”
 PROMPT = """List every electronic component in the image, one line each, no other text. Make sure to list them all:
 type|value|tech|box|axis
 type: Resistor, Capacitor, LED, Diode, Transistor, IC, Potentiometer, ...
@@ -30,6 +33,7 @@ IC|LM358|THT|500 200 640 300
 Transistor|TO-92|THT|700 420 740 470"""
 
 
+# Praca: pkt 4.1.4 „Konfiguracja i obsługa kluczy API”
 @dataclass(frozen=True)
 class VlmConfig:
     # 3.8-flash: better axes on boards than 3.5-flash (checked by hand); no MINIMAL thinking;
@@ -59,6 +63,7 @@ FALLBACK_CONFIGS = (DEFAULT_CONFIG, VlmConfig(model="gemini-3.5-flash", thinking
 CHECK_TIMEOUT_S = 5.0
 
 
+# Praca: podrozdz. 3.5 „Interfejs programistyczny”
 def check_model(client: genai.Client, model: str, timeout_s: float = CHECK_TIMEOUT_S) -> None:
     """Model reachable with this key (metadata only, no tokens). Used in pipeline.gemini_status."""
     client.models.get(model=model, config=types.GetModelConfig(
@@ -101,6 +106,7 @@ def query(client: genai.Client, image_bytes: bytes, mime_type: str, config: VlmC
     return VlmResponse(raw_text=response.text or "", model=config.model, latency_s=latency, usage=usage)
 
 
+# Praca: pkt 4.2.2 „Format odpowiedzi”; pkt 4.2.3 „Parsowanie i przeliczanie współrzędnych”
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 # max overshoot of an axis end past its box (fraction); good axes ~10 %, wrong frame 50 %+
 AXIS_BOX_TOLERANCE = 0.15
@@ -168,6 +174,7 @@ def _parse_lines(text: str) -> list[_RawItem]:
 
 
 # Gemini grid 0-1000, x and y normalised separately; values > 1000 = answer in px
+# Praca: pkt 4.2.3 „Parsowanie i przeliczanie współrzędnych”
 MODEL_GRID_MAX = 1000.0
 
 

@@ -1,3 +1,4 @@
+// Praca: pkt 4.6.1 „Struktura aplikacji”
 import 'package:flutter/material.dart';
 import 'package:frontend/screens/home_screen.dart';
 

@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; podrozdz. 3.6 „Model danych”; pkt 4.2.1 „Konstrukcja promptu”
 import sys
 from pathlib import Path
 

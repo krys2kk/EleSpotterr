@@ -1,4 +1,5 @@
 """Image checks, loading and value formatting. Used by api.py and pipeline.py."""
+# Praca: pkt 4.1.2 „Walidacja i przygotowanie zdjęcia”
 
 import io
 from typing import Tuple
@@ -46,6 +47,7 @@ def _detect_mime_from_bytes(data: bytes) -> str | None:
 _PREFIXES = ((1e12, "T"), (1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "µ"), (1e-9, "n"), (1e-12, "p"))
 
 
+# Praca: pkt 4.2.1 „Konstrukcja promptu”
 def format_value(value: str) -> str:
     """VLM value in base units -> SI prefix ("1500" -> "1.5k"). Used in pipeline.py."""
     text = (value or "").strip()

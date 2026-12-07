@@ -1,3 +1,4 @@
+# Praca: podrozdz. 6.2 „Testy jednostkowe”; pkt 4.4.3 „Zamiana kolorów na wartość”; pkt 4.4.4 „Ustalanie kierunku odczytu”
 import sys
 from pathlib import Path
 

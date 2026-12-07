@@ -1,4 +1,5 @@
 """Two-stage BandNet training, export to backend/models (--export). Run from the command line; fit used by search.py."""
+# Praca: podrozdz. 5.6 „Przebieg treningu”
 
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ from training.positions import frame_targets
 from training.profiles import Item, bank, labelled_items
 
 
+# Praca: pkt 5.6.2 „Hiperparametry”
 @dataclass(frozen=True)
 class TrainParams:
     epochs: int = 150
@@ -91,6 +93,7 @@ def predict(model: BandNet, profiles: np.ndarray) -> np.ndarray:
         return model(torch.from_numpy(profiles)).numpy()
 
 
+# Praca: pkt 5.3.3 „Podział na zbiory”
 def split_items(items: list[Item], use_emulator: bool = True,
                 sources: tuple[str, ...] = ("archive", "ozcan")) -> tuple[list[Item], list[Item]]:
     """Train/val items of the chosen photo sets. Used in main, search.py, emulator_cv.py."""
@@ -150,6 +153,7 @@ def _stage1_key(config: RunConfig, archive: list[Item], val_items: list[Item]) -
     return hashlib.sha1(json.dumps({"v": 2, "config": settings, "items": items}, sort_keys=True).encode()).hexdigest()[:16]
 
 
+# Praca: pkt 5.6.3 „Kryterium zatrzymania i wybór modelu”
 def _selection_key(metrics: dict, loss: float, kind: str) -> tuple:
     """Stage-1 epoch ranking. Used in fit."""
     if kind == "frames":
@@ -161,6 +165,7 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
     """Trains stage 1 (photo sets) and stage 2 (board photos) -> model, metrics, history.
     Used in main, search.py, emulator_cv.py."""
     tp = config.train
+    # Praca: pkt 5.6.4 „Powtarzalność”
     torch.manual_seed(tp.seed)
     rng = np.random.default_rng(tp.seed)
     if tp.loss == "frames":
@@ -236,6 +241,7 @@ def fit(config: RunConfig, train_items: list[Item], val_items: list[Item], verbo
     return model, final_metrics, history
 
 
+# Praca: podrozdz. 5.9 „Eksport i wdrożenie modelu”
 def export(model: BandNet, config: RunConfig, metrics: dict, thresholds: dict, model_dir: Path = MODEL_DIR) -> None:
     model_dir.mkdir(parents=True, exist_ok=True)
     model.eval()

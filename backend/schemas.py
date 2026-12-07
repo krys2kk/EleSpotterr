@@ -1,3 +1,4 @@
+# Praca: podrozdz. 3.6 „Model danych”; pkt 4.1.3 „Walidacja danych i schematy odpowiedzi”
 from pydantic import BaseModel, Field
 from typing import Optional
 
