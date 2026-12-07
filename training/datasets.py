@@ -35,7 +35,7 @@ OZCAN_PER_CLASS = 20             # photos per folder
 OZCAN_SPLIT = (10, 2, 8)         # train / val / test, as barrettotte (5 / 1 / 4)
 OZCAN_EXTRA_PER_CLASS = 14       # 2nd draw from the rest, train only (1st draw unchanged)
 
-SPLIT_SEED = 20261012
+SPLIT_SEED = 67
 DEV_PER_CLASS = 6
 BACKGROUNDS = ("wood", "paper", "notepad", "glossy cover", "printed page")  # photo index % 5
 EXCLUDED_CLASSES = ("4B-1R-T5",)  # not marked in the hand review; removed everywhere, test incl.
