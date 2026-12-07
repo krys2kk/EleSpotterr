@@ -54,25 +54,25 @@ class ApiService {
     } on SocketException catch (e) {
       debugPrint('ApiService.checkHealth: $e');
       throw const ServerUnavailableException(
-          'Serwer EleSpotter nie odpowiada. Sprawdź, czy backend jest uruchomiony.');
+          'The EleSpotter server is not responding. Check that the backend is running.');
     } on TimeoutException {
       throw const ServerUnavailableException(
-          'Serwer EleSpotter nie odpowiedział na sprawdzenie stanu.');
+          'The EleSpotter server did not answer the health check.');
     } on http.ClientException catch (e) {
       debugPrint('ApiService.checkHealth: $e');
       throw const ServerUnavailableException(
-          'Serwer EleSpotter nie odpowiada. Sprawdź, czy backend jest uruchomiony.');
+          'The EleSpotter server is not responding. Check that the backend is running.');
     }
     if (response.statusCode != 200) {
       throw ServerUnavailableException(
-          'Serwer EleSpotter działa nieprawidłowo (kod ${response.statusCode}).');
+          'The EleSpotter server is not working properly (code ${response.statusCode}).');
     }
     final dynamic body = jsonDecode(response.body);
     final gemini = body is Map<String, dynamic> ? body['gemini'] : null;
     if (gemini is Map<String, dynamic> && gemini['available'] == false) {
       debugPrint('ApiService.checkHealth: Gemini unavailable: ${gemini['models']}');
       throw const VisionModelUnavailableException(
-          'Serwer działa, ale nie ma połączenia z usługą Gemini. Spróbuj ponownie za chwilę.');
+          'The server is running but cannot reach Gemini. Try again in a moment.');
     }
   }
 
@@ -89,19 +89,19 @@ class ApiService {
       if (response.statusCode == 503) {
         debugPrint('ApiService.identify 503: ${response.body}');
         throw const VisionModelUnavailableException(
-            'Żaden model Gemini nie odpowiedział (przeciążenie lub brak połączenia). Spróbuj ponownie za chwilę.');
+            'No Gemini model answered (overload or no connection). Try again in a moment.');
       }
       if (response.statusCode != 200) {
         debugPrint(
           'ApiService.identifyComponents error: '
           'status=${response.statusCode}, body=${response.body}',
         );
-        throw ApiException('Błąd serwera: ${response.statusCode}');
+        throw ApiException('Server error: ${response.statusCode}');
       }
 
       final dynamic body = jsonDecode(response.body);
       if (body is! List) {
-        throw const FormatException('Nieprawidłowy format odpowiedzi API');
+        throw const FormatException('Invalid API response format');
       }
 
       return body
@@ -110,10 +110,10 @@ class ApiService {
           .toList(growable: false);
     } on TimeoutException {
       throw const ApiException(
-          'Serwer nie zwrócił wyniku w ciągu 2 minut. Spróbuj ponownie.');
+          'The server returned no result within 2 minutes. Try again.');
     } on SocketException {
       throw const ServerUnavailableException(
-          'Połączenie z serwerem EleSpotter zostało przerwane.');
+          'The connection to the EleSpotter server was lost.');
     } catch (e, stack) {
       debugPrint('ApiService.identifyComponents exception: $e\n$stack');
       rethrow;

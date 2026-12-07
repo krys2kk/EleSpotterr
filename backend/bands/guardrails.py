@@ -77,12 +77,12 @@ def warnings(geometry: Geometry, confidence: float, thresholds: dict) -> list[st
     t = {**DEFAULT_THRESHOLDS, **thresholds}
     out = []
     if geometry.axis_px < MIN_AXIS_PX:
-        out.append(f"rezystor ma na zdjęciu tylko {geometry.axis_px:.0f} px długości (zalecane co najmniej "
-                   f"{MIN_AXIS_PX} px) — zrób zdjęcie z bliższej odległości")
+        out.append(f"the resistor is only {geometry.axis_px:.0f} px long in the photo (at least "
+                   f"{MIN_AXIS_PX} px recommended) — take the photo from closer up")
     if geometry.tilt_deg is not None and geometry.tilt_deg > MAX_TILT_DEG:
-        out.append(f"rezystor sfotografowany pod dużym kątem (ok. {geometry.tilt_deg:.0f}°) — fotografuj go z góry")
+        out.append(f"the resistor was photographed at a steep angle (approx. {geometry.tilt_deg:.0f}°) — photograph it from above")
     if geometry.sharpness < t["min_sharpness"]:
-        out.append("zdjęcie rezystora jest nieostre")
+        out.append("the photo of the resistor is blurry")
     if confidence < t["low_confidence"]:
-        out.append("odczyt kolorów pasków jest niepewny")
+        out.append("the band colour reading is uncertain")
     return out

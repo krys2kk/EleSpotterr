@@ -62,11 +62,11 @@ class _ResultScreenState extends State<ResultScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (value.isNotEmpty)
-              Text('${_looksLikeValue(value) ? 'Wartość' : 'Oznaczenie'}: $value'),
+              Text('${_looksLikeValue(value) ? 'Value' : 'Marking'}: $value'),
             if (c.bands != null && c.bands!.isNotEmpty)
-              Text('Paski: ${c.bands!.map(_bandName).join(', ')}'),
+              Text('Bands: ${c.bands!.join(', ')}'),
             if ((c.technology ?? '').trim().isNotEmpty)
-              Text('Technologia: ${(c.technology ?? '').trim()}'),
+              Text('Technology: ${(c.technology ?? '').trim()}'),
             if ((c.valueWarning ?? '').trim().isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
@@ -79,7 +79,7 @@ class _ResultScreenState extends State<ResultScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Zamknij'),
+            child: const Text('Close'),
           ),
         ],
       ),
@@ -90,10 +90,10 @@ class _ResultScreenState extends State<ResultScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Wynik analizy'),
+        title: const Text('Analysis result'),
         actions: [
           IconButton(
-            tooltip: 'Wróć do startu',
+            tooltip: 'Back to start',
             icon: const Icon(Icons.home),
             onPressed: () {
               Navigator.of(context).pushAndRemoveUntil(
@@ -110,7 +110,7 @@ class _ResultScreenState extends State<ResultScreen> {
           height: 48,
           child: Center(
             child: Text(
-              'Kliknij obramowanie, aby zobaczyć szczegóły komponentu',
+              'Tap a frame to see the component details',
               style: Theme.of(context).textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
@@ -184,14 +184,6 @@ class _ResultScreenState extends State<ResultScreen> {
     );
   }
 }
-
-const _bandNames = {
-  'black': 'czarny', 'brown': 'brązowy', 'red': 'czerwony', 'orange': 'pomarańczowy',
-  'yellow': 'żółty', 'green': 'zielony', 'blue': 'niebieski', 'violet': 'fioletowy',
-  'gray': 'szary', 'white': 'biały', 'gold': 'złoty', 'silver': 'srebrny',
-};
-
-String _bandName(String colour) => _bandNames[colour] ?? colour;
 
 // nominal value with SI prefix ("1.5k", "100µ") vs part number / package ("LM358", "TO-92") in the same field
 final _valuePattern = RegExp(r'^-?[0-9]+(\.[0-9]+)?[TGMkmµunp]?$');

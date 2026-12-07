@@ -22,8 +22,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   /// Error text shown to the user. Used in the photo handlers.
   String _errorMessage(Object e) {
     if (e is ApiException) return e.message;
-    if (e is SocketException) return 'Brak połączenia z siecią. Sprawdź sieć i spróbuj ponownie.';
-    return 'Nie udało się przetworzyć zdjęcia: $e';
+    if (e is SocketException) return 'No network connection. Check your network and try again.';
+    return 'Could not process the photo: $e';
   }
 
   @override
@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 context: context,
                 color: primaryColor,
                 icon: Icons.camera_alt,
-                label: "Zrób zdjęcie",
+                label: "Take a photo",
                 alignment: Alignment.bottomLeft,
                 onTap: () async {
                   final cameraService = CameraService();
@@ -112,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 context: context,
                 color: secondaryColor,
                 icon: Icons.photo_library,
-                label: "Wybierz zdjęcie z galerii",
+                label: "Choose a photo from the gallery",
                 alignment: Alignment.topRight,
                 onTap: () async {
                   final cameraService = CameraService();

@@ -9,11 +9,11 @@
 	<key>CFBundleDisplayName</key>
 	<string>Frontend</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Aplikacja potrzebuje dostępu do aparatu, aby zrobić zdjęcie do analizy komponentów.</string>
+	<string>The app needs camera access to take a photo of the components to analyse.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Aplikacja potrzebuje dostępu do galerii, aby wybrać zdjęcie do analizy komponentów.</string>
+	<string>The app needs gallery access to choose a photo of the components to analyse.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Aplikacja może zapisywać obrazy w galerii (opcjonalnie).</string>
+	<string>The app may save images to the gallery (optional).</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

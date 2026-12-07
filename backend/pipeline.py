@@ -103,9 +103,9 @@ def _to_response(d: vlm.Detection, image_rgb: np.ndarray) -> IdResponse:
         component.value = result.reading.value_str
         component.bands = result.reading.bands
     else:  # graceful degradation (Avila, Ahmad, p. 19)
-        warnings.insert(0, "nie udało się odczytać pasków, pokazano wartość odczytaną przez model wizyjny")
+        warnings.insert(0, "the bands could not be read, the value from the vision model is shown")
     if warnings:
-        component.value_warning = "Odczyt może być niedokładny: " + "; ".join(warnings) + "."
+        component.value_warning = "The reading may be inaccurate: " + "; ".join(warnings) + "."
     return component
 
 
